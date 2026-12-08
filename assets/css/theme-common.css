@@ -1,0 +1,166 @@
+html[data-theme="dark"] {
+  --bg: #111315;
+  --surface: #171a1d;
+  --text: #eef2f5;
+  --text-muted: #a8b0b8;
+  --border: #2a2f35;
+  --primary: #f1f3f5;
+  --primary-dark: #ffffff;
+  --primary-soft: #1f2429;
+  --primary-text: #0f1113;
+  --accent: #8ccff2;
+  --accent-soft: rgba(140, 207, 242, 0.22);
+  --accent-ink: #8ccff2;
+}
+
+html[data-theme="dark"] body {
+  color-scheme: dark;
+}
+
+html[data-theme="dark"] .topbar,
+html[data-theme="dark"] .site-foot {
+  background: rgba(17, 19, 21, 0.9);
+}
+
+html[data-theme="dark"] .nav-overlay {
+  background: var(--bg);
+}
+
+html[data-theme="dark"] .foot-brand img,
+html[data-theme="dark"] .logo img {
+  filter: brightness(0) invert(1);
+}
+
+html[data-theme="dark"] .card .ico img,
+html[data-theme="dark"] .tile .gl img {
+  filter: brightness(0) invert(1);
+}
+
+html[data-theme="dark"] .win-bar {
+  background: #1c2024;
+}
+
+html {
+  transition: background-color .35s ease, color .35s ease;
+}
+
+body,
+.topbar,
+.site-foot,
+.nav-overlay,
+.card,
+.dash-main,
+.prep {
+  transition: background-color .35s ease, color .35s ease, border-color .35s ease;
+}
+
+.top-start {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.top-start .menu-btn {
+  justify-self: auto;
+}
+
+.top-cta.is-active {
+  color: var(--accent-ink, #3D84A8);
+  font-weight: inherit;
+  cursor: default;
+  pointer-events: none;
+}
+
+.theme-btn,
+.theme-float {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  color: var(--text);
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  cursor: pointer;
+  padding: 0;
+}
+
+.theme-btn:hover,
+.theme-float:hover {
+  color: var(--accent-ink);
+}
+
+.theme-btn svg,
+.theme-float svg {
+  width: 20px;
+  height: 20px;
+  display: block;
+  transform-origin: center;
+  transition: transform .35s cubic-bezier(.22, 1, .36, 1), opacity .25s ease;
+}
+
+.theme-btn.is-switching svg,
+.theme-float.is-switching svg {
+  animation: theme-flip .45s cubic-bezier(.22, 1, .36, 1) both;
+}
+
+@keyframes theme-flip {
+  0% { opacity: 1; transform: rotate(0deg) scale(1); }
+  45% { opacity: 0; transform: rotate(-90deg) scale(.7); }
+  55% { opacity: 0; transform: rotate(90deg) scale(.7); }
+  100% { opacity: 1; transform: rotate(0deg) scale(1); }
+}
+
+.theme-float {
+  position: fixed;
+  top: calc(14px + env(safe-area-inset-top, 0px));
+  left: 14px;
+  z-index: 1200;
+  background: transparent;
+}
+
+.nav-logout {
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: none;
+  font: inherit;
+  font-size: .78rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.nav-logout:hover { color: var(--text); }
+
+/* أقسام لوحة التحكم: تصغير خفيف مثل زوم المتصفح 80% */
+html[data-dash-zoom] {
+  zoom: 0.8;
+}
+/* السايد منيو + شات الدعم يبقون بحجمهم الطبيعي */
+html[data-dash-zoom] .nav-overlay,
+html[data-dash-zoom] .falk-support-root {
+  zoom: 1.25; /* 1 ÷ 0.8 */
+}
+@supports not (zoom: 1) {
+  html[data-dash-zoom] {
+    font-size: 80%;
+  }
+  html[data-dash-zoom] .nav-overlay,
+  html[data-dash-zoom] .falk-support-root {
+    font-size: 125%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html, body, .topbar, .site-foot, .nav-overlay, .card, .dash-main, .prep,
+  .theme-btn svg, .theme-float svg {
+    transition: none;
+  }
+  .theme-btn.is-switching svg,
+  .theme-float.is-switching svg {
+    animation: none;
+  }
+}

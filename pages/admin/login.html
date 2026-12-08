@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <script>(function(){document.documentElement.setAttribute('data-force-theme','light');document.documentElement.setAttribute('data-theme','light');})();</script>
+  <title>دخول الإدارة | FirsBi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/admin.css">
+  <style>
+    body {
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      background: var(--bg);
+    }
+    .box {
+      width: min(400px, 100%);
+      text-align: center;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px 22px 22px;
+      box-shadow: var(--shadow);
+    }
+    .logo {
+      display: inline-flex;
+      margin-bottom: 18px;
+    }
+    .logo img {
+      height: 34px;
+      width: auto;
+    }
+    h1 {
+      font-size: clamp(1.35rem, 3vw, 1.6rem);
+      font-weight: 700;
+      letter-spacing: -.02em;
+      line-height: 1.25;
+    }
+    .sub {
+      margin-top: 8px;
+      color: var(--text-muted);
+      font-size: .88rem;
+    }
+    form {
+      margin-top: 24px;
+      text-align: start;
+      display: grid;
+      gap: 16px;
+    }
+    .msg {
+      min-height: 1.4em;
+      margin-top: 4px;
+      font-size: .86rem;
+      color: var(--error);
+      text-align: center;
+    }
+    .msg.ok { color: var(--success); }
+    .foot {
+      margin-top: 18px;
+      color: var(--text-muted);
+      font-size: .78rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <a class="logo" href="/" aria-label="FirsBi"><img src="/images/brand/logoo.png?v=3" alt="FirsBi"></a>
+    <h1>مركز التشغيل</h1>
+    <p class="sub">دخول الأدمن أو موظفي الدعم</p>
+
+    <form id="form" autocomplete="on">
+      <div class="field">
+        <label for="email">الإيميل</label>
+        <input id="email" name="email" type="email" inputmode="email" autocomplete="username" required placeholder="admin@example.com">
+      </div>
+      <div class="field">
+        <label for="password">كلمة المرور</label>
+        <input id="password" name="password" type="password" autocomplete="current-password" required placeholder="••••••••">
+      </div>
+      <button class="btn" id="go" type="submit" style="width:100%">دخول</button>
+      <p class="msg" id="msg" role="status"></p>
+    </form>
+    <p class="foot">الدخول مخصص للإدارة فقط · FirsBi</p>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1/dist/umd/supabase.min.js"></script>
+  <script src="/js/admin-common.js"></script>
+  <script>
+    (async function () {
+      const msg = document.getElementById('msg');
+      const go = document.getElementById('go');
+      const emailEl = document.getElementById('email');
+      const passEl = document.getElementById('password');
+
+      function setMsg(t, ok) {
+        msg.textContent = t || '';
+        msg.classList.toggle('ok', !!ok);
+      }
+
+      if (FalkAdmin.getToken()) {
+        const check = await FalkAdmin.api('/me');
+        if (check.data && check.data.ok) {
+          location.replace('/admin/');
+          return;
+        }
+      }
+
+      let client = null;
+      try {
+        const cfg = await FalkAdmin.api('/config');
+        if (!cfg.data || !cfg.data.ok) {
+          setMsg((cfg.data && cfg.data.message) || 'إعدادات السيرفر غير مكتملة.');
+          go.disabled = true;
+          return;
+        }
+        client = window.supabase.createClient(cfg.data.supabaseUrl, cfg.data.publishableKey, {
+          auth: { persistSession: false, autoRefreshToken: false }
+        });
+      } catch (e) {
+        setMsg('ما قدرنا نتصل بالسيرفر.');
+        go.disabled = true;
+        return;
+      }
+
+      document.getElementById('form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const email = emailEl.value.trim().toLowerCase();
+        const password = passEl.value;
+        if (!email || !password) {
+          setMsg('اكتب الإيميل وكلمة المرور.');
+          return;
+        }
+
+        go.disabled = true;
+        setMsg('جاري الدخول...');
+
+        try {
+          const { data, error } = await client.auth.signInWithPassword({ email, password });
+          if (error || !data || !data.session) {
+            setMsg('بيانات الدخول غير صحيحة.');
+            go.disabled = false;
+            return;
+          }
+
+          FalkAdmin.setSession(data.session.access_token, email);
+          const me = await FalkAdmin.api('/me');
+          if (!me.data || !me.data.ok) {
+            FalkAdmin.clearSession();
+            setMsg((me.data && me.data.message) || 'هذا الحساب مو مصرّح له.');
+            go.disabled = false;
+            return;
+          }
+
+          setMsg('تم. ندخلك الحين.', true);
+          location.replace('/admin/');
+        } catch (err) {
+          setMsg('صار خلل مؤقت. جرّب مرة ثانية.');
+          go.disabled = false;
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

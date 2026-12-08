@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-dash-zoom>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <script>(function(){document.documentElement.setAttribute('data-force-theme','light');document.documentElement.setAttribute('data-theme','light');})();</script>
+  <title>التسويق | FirsBi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/theme-common.css">
+  <style>
+    :root { --bg:#F9F7F2; --surface:#FFFFFF; --text:#0A0A0A; --text-muted:#6B6B6B; --border:#E4E0D8; --primary:#111111; --accent:#8ccff2; --accent-ink:#3D84A8; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    html { -webkit-text-size-adjust:100%; overflow-x:clip; scroll-behavior:smooth; }
+    body { font-family:"Cairo","Segoe UI",Tahoma,Arial,sans-serif; background:var(--bg); color:var(--text); min-height:100vh; min-height:100dvh; display:flex; flex-direction:column; overflow-x:clip; line-height:1.7; }
+    button { font-family:inherit; font-weight:600; }
+    a { color:inherit; }
+    :focus-visible { outline:2px solid var(--accent-ink); outline-offset:2px; border-radius:8px; }
+
+    .topbar { position:relative; z-index:20; width:100%; padding:calc(14px + env(safe-area-inset-top,0px)) 20px 14px; background:rgba(249,247,242,.92); border-bottom:1px solid var(--border); backdrop-filter:blur(10px); }
+    .topbar-inner { display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:12px; width:min(1120px,100%); margin-inline:auto; direction:ltr; }
+    .menu-btn { justify-self:start; width:44px; height:44px; display:grid; place-items:center; align-content:center; gap:3px; background:none; border:none; cursor:pointer; }
+    .menu-btn span { display:block; width:22px; height:1.5px; background:var(--text); }
+    .brand { justify-self:center; display:grid; place-items:center; text-decoration:none; }
+    .brand img { display:block; max-width:min(160px,42vw); height:auto; max-height:42px; }
+    @media (min-width:900px){ .brand img { max-height:48px; } }
+    .top-cta { justify-self:end; display:inline-flex; align-items:center; min-height:44px; padding:0 4px; font-size:clamp(.82rem,1.4vw,.95rem); color:var(--text); text-decoration:none; direction:rtl; white-space:nowrap; }
+    .top-cta:hover { color:var(--accent-ink); }
+
+    .nav-overlay { position:fixed; inset:0; z-index:1000; display:flex; flex-direction:column; width:100%; height:100dvh; padding:calc(20px + env(safe-area-inset-top,0px)) max(20px,calc(50vw - 560px)) calc(20px + env(safe-area-inset-bottom,0px)); background:var(--bg); overflow-y:auto; overscroll-behavior:contain; visibility:hidden; pointer-events:none; clip-path:inset(0 0 100%); }
+    .nav-overlay.open { visibility:visible; pointer-events:auto; animation:menu-open .55s cubic-bezier(.22,1,.36,1) both; }
+    .nav-overlay.closing { visibility:visible; pointer-events:none; animation:menu-close .45s cubic-bezier(.4,0,.2,1) both; }
+    @keyframes menu-open { from{clip-path:inset(0 0 100%)} to{clip-path:inset(0)} }
+    @keyframes menu-close { from{clip-path:inset(0)} to{clip-path:inset(0 0 100%)} }
+    .nav-overlay-top { display:flex; align-items:center; justify-content:space-between; gap:20px; padding-bottom:16px; border-bottom:1px solid var(--border); font-size:.8rem; color:var(--text-muted); }
+    .nav-close { display:grid; place-items:center; min-width:44px; min-height:44px; margin-inline-start:auto; background:none; border:none; cursor:pointer; color:var(--text); }
+    .nav-close svg { width:22px; height:22px; }
+    .nav-body { flex:1; display:grid; grid-template-columns:minmax(0,1fr); gap:28px; padding:24px 0; align-items:center; }
+    @media (min-width:860px){ .nav-body { grid-template-columns:minmax(0,1.4fr) minmax(0,1fr); gap:72px; } }
+    .nav-list { list-style:none; display:flex; flex-direction:column; justify-content:center; }
+    .nav-list a { --order:0; display:grid; grid-template-columns:auto minmax(0,1fr) auto; align-items:center; gap:14px; padding:6px 0; color:var(--text); text-decoration:none; font-weight:700; font-size:clamp(1.35rem,3vw,2.2rem); line-height:1.4; opacity:0; transform:translateY(18px); }
+    .nav-overlay.open .nav-list a { animation:menu-link .5s cubic-bezier(.22,1,.36,1) both; animation-delay:calc(var(--order)*45ms + 120ms); }
+    @keyframes menu-link { from{opacity:0;transform:translateY(18px)} to{opacity:1;transform:none} }
+    .nav-list a:hover, .nav-list a.active { color:var(--accent-ink); }
+    .nav-list .num { font-weight:400; font-size:.85rem; color:var(--text-muted); min-width:1.6em; font-variant-numeric:tabular-nums; }
+    .nav-list .menu-arrow { width:22px; height:22px; opacity:0; transform:translate(4px,4px); transition:opacity .2s ease, transform .2s ease; }
+    .nav-list a:hover .menu-arrow { opacity:1; transform:none; }
+    .nav-side { display:flex; flex-direction:column; align-items:flex-start; gap:14px; text-align:start; }
+    .nav-side .eyebrow-plain { font-size:1rem; color:var(--text-muted); }
+    .nav-side h2 { font-size:clamp(1.9rem,3.8vw,3rem); line-height:1.25; }
+    .nav-wa { color:var(--accent-ink); text-decoration:none; font-size:.95rem; }
+    .nav-wa:hover { text-decoration:underline; }
+    @media (min-width:860px){ .nav-side { padding-inline-start:40px; border-inline-start:1px solid var(--border); } }
+    .nav-bottom { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:14px 24px; padding-top:16px; border-top:1px solid var(--border); font-size:.82rem; color:var(--text-muted); }
+    .nav-socials { display:flex; flex-wrap:wrap; gap:8px 18px; }
+    .nav-socials a { color:var(--text-muted); text-decoration:none; }
+    .nav-socials a:hover { color:var(--accent-ink); }
+
+    .site-foot { position:relative; z-index:1; width:100%; padding:28px 20px calc(24px + env(safe-area-inset-bottom,0px)); background:rgba(249,247,242,.92); border-top:1px solid var(--border); }
+    .foot-inner { width:min(1120px,100%); margin-inline:auto; }
+    .foot-top { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:16px 24px; padding-bottom:20px; border-bottom:1px solid var(--border); }
+    .foot-brand img { display:block; max-height:36px; width:auto; max-width:140px; }
+    .foot-links { display:flex; flex-wrap:wrap; align-items:center; gap:14px 22px; font-size:.95rem; }
+    .foot-links span { color:var(--text-muted); }
+    .foot-links a { color:var(--text); text-decoration:none; }
+    .foot-links a:hover { color:var(--accent-ink); }
+    .foot-bottom { display:grid; gap:10px; padding-top:18px; font-size:.88rem; color:var(--text-muted); text-align:center; }
+    .foot-bottom a { color:var(--text-muted); text-decoration:none; }
+    .foot-bottom a:hover { color:var(--accent-ink); }
+    @media (min-width:760px){ .foot-bottom { grid-template-columns:1fr auto 1fr; align-items:center; text-align:start; } .foot-bottom .foot-mail { text-align:center; } .foot-bottom .foot-place { text-align:end; } }
+
+    /* ===== التسويق: فهرس مع معاينة + صفحة لكل قسم برسم خاص ===== */
+    .dash-main { flex:1; width:100%; background:var(--surface); padding:clamp(32px,6vw,72px) 20px clamp(48px,8vw,96px); }
+    .wrap { width:min(1120px,100%); margin-inline:auto; }
+    .kicker { display:block; margin-bottom:8px; font-size:.9rem; color:var(--text-muted); }
+    .wrap h1 { font-size:clamp(2.2rem,5.5vw,3.6rem); line-height:1.2; letter-spacing:-.02em; }
+    .sub { margin-top:10px; max-width:32em; color:var(--text-muted); font-size:1.08rem; }
+    .grid { display:grid; gap:16px; margin-top:clamp(28px,5vw,48px); grid-template-columns:minmax(0,1fr); }
+    @media (min-width:680px){ .grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px; } }
+    @media (min-width:1020px){ .grid { grid-template-columns:repeat(3,minmax(0,1fr)); } }
+    .card { display:flex; flex-direction:column; overflow:hidden; border:1px solid var(--border); border-radius:22px; background:var(--surface); color:var(--text); text-decoration:none; transition:border-color .3s, transform .4s cubic-bezier(.22,1,.36,1); }
+    .card:hover, .card:focus-visible { border-color:var(--text); transform:translateY(-4px); }
+    .thumb { display:grid; align-items:center; height:250px; overflow:hidden; background:var(--bg); border-bottom:1px solid var(--border); pointer-events:none; }
+    .thumb .fig { zoom:.82; min-height:0; border:none; background:none; padding:20px; }
+    .thumb .fcap { display:none; }
+    .thumb .a, .thumb .trk i, .thumb .tl .p { animation:none; }
+    .card:hover .thumb .trk i { animation:grow .9s cubic-bezier(.22,1,.36,1) both; }
+    .card:hover .thumb .tl .p { animation:ph 3s linear infinite; }
+    .cb { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:6px 12px; padding:18px 20px 20px; }
+    .cb .no { grid-column:1/-1; font-size:.82rem; color:var(--text-muted); font-variant-numeric:tabular-nums; }
+    .cb .tt { display:block; justify-self:start; font-size:1.3rem; font-weight:700; line-height:1.4; }
+    .cb small { grid-column:1; font-size:.92rem; color:var(--text-muted); line-height:1.6; }
+    .cb .ar { grid-row:2/4; grid-column:2; display:grid; place-items:center; width:38px; height:38px; border:1px solid var(--border); border-radius:50%; color:var(--text); transition:background .25s, color .25s, border-color .25s; }
+    .card:hover .ar { background:var(--text); color:var(--surface); border-color:var(--text); }
+
+    .fig { min-height:320px; padding:24px; border:1px solid var(--border); border-radius:20px; background:var(--bg); display:grid; align-content:center; gap:14px; }
+    .fcap { font-size:.78rem; color:var(--text-muted); }
+    .a { animation:rise .6s cubic-bezier(.22,1,.36,1) both; animation-delay:calc(var(--i,0)*90ms); }
+    @keyframes rise { from { opacity:0; transform:translateY(12px); } to { opacity:1; transform:none; } }
+    @keyframes grow { from { transform:scaleX(0); } to { transform:scaleX(1); } }
+    @keyframes ph { from { left:0; } to { left:20%; } }
+    mark { background:rgba(140,207,242,.55); color:inherit; padding-inline:.15em; border-radius:3px; }
+    .tg { display:inline-block; margin-inline-start:8px; padding:1px 9px; border-radius:99px; background:var(--surface); border:1px solid var(--border); font-size:.72rem; color:var(--accent-ink); white-space:nowrap; }
+    .flow { position:relative; display:grid; gap:8px; text-align:center; }
+    .flow.n3 { grid-template-columns:repeat(3,1fr); } .flow.n4 { grid-template-columns:repeat(4,1fr); }
+    .flow::before { content:""; position:absolute; top:21px; inset-inline:12%; height:2px; background:var(--border); }
+    .st { position:relative; display:grid; gap:4px; justify-items:center; }
+    .st .c { display:grid; place-items:center; width:44px; height:44px; border-radius:50%; background:var(--surface); border:2px solid var(--accent-ink); font-weight:700; color:var(--accent-ink); }
+    .st b { font-size:.95rem; } .st small { font-size:.78rem; color:var(--text-muted); line-height:1.5; }
+    .post, .prof, .rev { padding:16px; border-radius:14px; background:var(--surface); border:1px solid var(--border); }
+    .post .img { height:84px; border-radius:10px; background:linear-gradient(135deg,var(--border),var(--bg)); margin-bottom:12px; }
+    .post p { font-size:.95rem; line-height:1.9; }
+    .ln { height:8px; margin:6px 0; border-radius:99px; background:var(--border); } .ln.s { width:60%; }
+    .tags { margin-top:10px; display:flex; flex-wrap:wrap; align-items:center; gap:6px; }
+    .tags i { font-style:normal; padding:2px 10px; border-radius:99px; background:var(--bg); font-size:.82rem; color:var(--accent-ink); }
+    .stars { display:flex; align-items:center; gap:4px; } .stars svg { width:24px; height:24px; fill:var(--accent-ink); } .stars b { margin-inline-end:10px; font-size:2rem; line-height:1; }
+    .rev p { margin-top:10px; line-height:1.8; } .rev small { color:var(--text-muted); }
+    .who { display:flex; align-items:center; gap:10px; margin-top:10px; font-size:.85rem; color:var(--text-muted); }
+    .who i { display:grid; place-items:center; width:30px; height:30px; border-radius:50%; background:var(--accent); color:#0A0A0A; font-style:normal; font-weight:700; }
+    .prof .hd { display:flex; align-items:center; gap:14px; }
+    .av { flex:none; width:64px; height:64px; border-radius:50%; background:var(--accent); display:grid; place-items:center; font-weight:700; color:#0A0A0A; border:3px solid var(--surface); box-shadow:0 0 0 1.5px var(--border); }
+    .prof .lk { display:inline-block; margin-top:8px; padding:3px 12px; border-radius:99px; background:var(--bg); border:1px solid var(--border); font-size:.82rem; color:var(--accent-ink); }
+    .hlts { display:flex; gap:14px; margin-top:14px; }
+    .hlts span { display:grid; justify-items:center; gap:4px; font-size:.72rem; color:var(--text-muted); }
+    .hlts i { width:44px; height:44px; border-radius:50%; border:1.5px solid var(--border); background:var(--bg); }
+    .brow { display:grid; grid-template-columns:6.5em minmax(0,1fr); align-items:center; gap:12px; font-size:.9rem; }
+    .trk { height:14px; border-radius:99px; background:var(--border); overflow:hidden; }
+    .trk i { display:block; height:100%; width:var(--w); border-radius:99px; background:var(--accent-ink); transform-origin:right; animation:grow .9s cubic-bezier(.22,1,.36,1) both; animation-delay:calc(var(--i,0)*120ms + .15s); }
+    .cmp { width:100%; border-collapse:separate; border-spacing:0; font-size:.88rem; text-align:center; }
+    .cmp th, .cmp td { padding:10px 4px; border-bottom:1px solid var(--border); }
+    .cmp td:first-child, .cmp th:first-child { text-align:start; color:var(--text-muted); }
+    .cmp .last td { font-weight:700; color:var(--text); background:rgba(140,207,242,.35); }
+    .cmp .hl { background:rgba(140,207,242,.35); } .cmp .y { color:var(--accent-ink); font-weight:700; } .cmp .no { color:var(--text-muted); }
+    .tl { position:relative; display:grid; grid-template-columns:20% 1fr; height:46px; border-radius:10px; overflow:hidden; background:var(--surface); border:1px solid var(--border); }
+    .tl span { display:grid; place-items:center; font-size:.8rem; color:var(--text-muted); } .tl .h { background:var(--accent); color:#0A0A0A; font-weight:700; }
+    .tl .p { position:absolute; top:0; bottom:0; width:2px; background:var(--text); animation:ph 3s linear infinite; }
+    .tk { display:grid; grid-template-columns:20% 1fr; font-size:.75rem; color:var(--text-muted); } .tk span { display:flex; justify-content:space-between; } .tk span:last-child { justify-content:flex-end; } .tk b { font-weight:400; }
+    .bad { color:var(--text-muted); text-decoration:line-through; } .good { font-weight:700; }
+    .src { display:flex; flex-wrap:wrap; gap:8px; } .src span { padding:6px 14px; border-radius:99px; border:1px solid var(--border); background:var(--surface); font-size:.88rem; }
+    .dn { text-align:center; color:var(--accent-ink); font-size:1.3rem; line-height:1; }
+    .eq { padding:12px 16px; border-radius:12px; background:var(--accent); color:#0A0A0A; font-weight:700; text-align:center; }
+    .res { text-align:center; font-weight:700; }
+    .wk { display:grid; grid-template-columns:7em repeat(7,1fr); gap:8px 6px; align-items:center; font-size:.82rem; }
+    .wk .dh { text-align:center; color:var(--text-muted); } .wk .rl { color:var(--text-muted); }
+    .wk i { justify-self:center; width:20px; height:20px; border-radius:6px; background:var(--border); } .wk i.on { background:var(--accent-ink); }
+
+    .lh { margin-bottom:clamp(24px,4vw,40px); }
+    .crumb { display:flex; justify-content:space-between; gap:12px; margin-bottom:16px; font-size:.9rem; color:var(--text-muted); }
+    .crumb a { color:var(--text); text-decoration:none; border-bottom:1px solid var(--border); } .crumb a:hover { color:var(--accent-ink); border-color:var(--accent-ink); }
+    .cols { display:grid; gap:32px; grid-template-columns:minmax(0,1fr); }
+    @media (min-width:980px){ .cols { grid-template-columns:minmax(0,1.2fr) minmax(0,1fr); gap:56px; align-items:start; } }
+    .vid-box { position:relative; aspect-ratio:16/9; border-radius:14px; overflow:hidden; background:#0A0A0A; margin-bottom:20px; }
+    .vid-box video, .vid-box iframe { position:absolute; inset:0; width:100%; height:100%; border:0; background:#000; }
+    .vid-empty { position:absolute; inset:0; display:grid; place-content:center; justify-items:center; gap:10px; text-align:center; color:#fff; padding:16px; }
+    .vid-empty svg { width:48px; height:48px; color:var(--accent); } .vid-empty small { opacity:.5; }
+    .lead { font-size:1.2rem; line-height:1.9; margin-bottom:24px; }
+    .steps { list-style:none; border-top:1px solid var(--border); }
+    .steps li { display:grid; grid-template-columns:2.2em minmax(0,1fr); padding:18px 0; border-bottom:1px solid var(--border); }
+    .steps .n { color:var(--accent-ink); font-variant-numeric:tabular-nums; padding-top:.3em; }
+    .steps h3 { font-size:1.15rem; margin-bottom:4px; } .steps p { color:var(--text-muted); }
+    .ex { margin-top:22px; padding-inline-start:14px; border-inline-start:2px solid var(--accent); }
+    .ex small { display:block; font-size:.8rem; color:var(--text-muted); }
+    .sum { margin-top:26px; font-size:1.2rem; font-weight:700; line-height:1.8; }
+    .pager { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:clamp(40px,7vw,72px); padding-top:20px; border-top:1px solid var(--text); }
+    .pager a { display:grid; gap:2px; color:var(--text); text-decoration:none; } .pager small { font-size:.82rem; color:var(--text-muted); }
+    .pager b { transition:color .2s; } .pager a:hover b { color:var(--accent-ink); } .pager .nx { text-align:end; }
+
+    ::view-transition-old(root) { animation:vt-out .25s ease both; }
+    ::view-transition-new(root) { animation:vt-in .5s cubic-bezier(.22,1,.36,1) both; }
+    ::view-transition-group(ttl) { animation-duration:.55s; animation-timing-function:cubic-bezier(.22,1,.36,1); }
+    @keyframes vt-out { to { opacity:0; } } @keyframes vt-in { from { opacity:0; transform:translateY(14px); } }
+    @media (prefers-reduced-motion: reduce) { .a, .trk i, .tl .p { animation:none; } ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation:none !important; } .nav-overlay.open { animation:none; clip-path:inset(0); } .nav-overlay.closing { animation:none; clip-path:inset(0 0 100%); } .nav-overlay.open .nav-list a { animation:none; opacity:1; transform:none; } }
+  </style>
+</head>
+<body data-page="marketing">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <button class="menu-btn" id="menuBtn" type="button" aria-label="فتح القائمة" aria-expanded="false" aria-controls="navOverlay"><span></span><span></span></button>
+      <a class="brand" href="/dashboard.html" aria-label="اللوحة"><img src="/images/brand/logoo.png?v=3" alt="شعار الموقع"></a>
+      <a class="top-cta" href="/dashboard.html">لوحة التحكم</a>
+    </div>
+  </header>
+
+  <nav class="nav-overlay" id="navOverlay" role="dialog" aria-modal="true" aria-label="قائمة الموقع" aria-hidden="true">
+    <div class="nav-overlay-top">
+      <p>FirsBi · من الفكرة إلى متجرك</p>
+      <button class="nav-close" id="navClose" type="button" aria-label="إغلاق القائمة">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <div class="nav-body">
+      <ul class="nav-list" id="navList"></ul>
+      <div class="nav-side">
+        <p class="eyebrow-plain">تحتاج مساعدة؟</p>
+        <h2>إحنا معك.</h2>
+        <a class="nav-wa" href="https://wa.me/" target="_blank" rel="noopener">تواصل واتساب ↖</a>
+      </div>
+    </div>
+    <div class="nav-bottom">
+      <p>© 2026 FirsBi</p>
+      <div class="nav-socials"><a href="#" target="_blank" rel="noopener">Instagram</a><a href="#" target="_blank" rel="noopener">Behance</a></div>
+    </div>
+  </nav>
+
+  <main class="dash-main" id="app"></main>
+
+  <footer class="site-foot">
+    <div class="foot-inner">
+      <div class="foot-top">
+        <a class="foot-brand" href="/dashboard.html" aria-label="اللوحة"><img src="/images/brand/logoo.png?v=3" alt="شعار الموقع"></a>
+        <div class="foot-links">
+          <span>من الفكرة إلى متجرك</span>
+          <a href="#" target="_blank" rel="noopener">Instagram ↗</a>
+          <a href="#" target="_blank" rel="noopener">Behance ↗</a>
+        </div>
+      </div>
+      <div class="foot-bottom">
+        <p>© 2026 FirsBi. كل الحقوق محفوظة</p>
+        <a class="foot-mail" href="mailto:support@example.com">support@example.com</a>
+        <p class="foot-place">السعودية</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+  (function(){
+    /* كل الدروس هنا. لإضافة فيديو: ضع الرابط في الحقل v للدرس (ملف mp4 مثل "videos/hooks.mp4" أو رابط يوتيوب/فيميو). الفارغ يظهر مكان الفيديو. */
+    var D = [
+      {"id": "caption", "t": "الكابشن والهاشتاقات", "i": "الكابشن يكمّل الفيديو، والهاشتاق يوصّله للناس الصح.", "l": "الكابشن هو النص المكتوب مع المنشور، والهاشتاقات هي الكلمات التي تساعد الناس على إيجاد محتواك. معاً يحددان من يشاهد منشورك ومن يتفاعل معه.", "p": [["ابدأ بسطر يوقف المتصفح", "أغلب الناس يقرؤون السطر الأول فقط قبل أن يقرروا الاستمرار. اجعله سؤالاً أو وعداً أو معلومة مفاجئة."], ["اختم بطلب واضح", "اطلب من المشاهد شيئاً واحداً: احفظ المنشور، اكتب رأيك، أو راسلنا. الطلب الواضح يرفع التفاعل."], ["هاشتاقات قليلة ودقيقة", "استخدم من ٣ إلى ٥ هاشتاقات مرتبطة بمنتجك وجمهورك. هذا أفضل من ثلاثين هاشتاقاً عاماً لا تستهدف أحداً."]], "x": ["مثال لأول سطر", "«ما كنت أعرف أن هذه الغلطة تضيّع عليك مبيعات»"], "s": "سطر أول قوي، وطلب واضح، وهاشتاقات قليلة.", "v": ""},
+      {"id": "reviews", "t": "تقييمات العملاء", "i": "كلمة من عميل راضي تقنع أكثر من ألف إعلان.", "l": "التقييم الجيد يعمل كشهادة من شخص حقيقي. العميل الجديد يصدّق عميلاً مثله أكثر مما يصدّق إعلانك.", "p": [["اطلب التقييم في الوقت المناسب", "أفضل وقت بعد وصول الطلب بيومين، حين يكون العميل جرّب المنتج ولا يزال متحمساً."], ["انشرها بإذن العميل", "شارك الرسائل والصور في المنشورات والستوري بعد موافقة صاحبها، وأخفِ بياناته الشخصية."], ["رتّبها في مكان ثابت", "احفظ أفضل التقييمات في هايلايت مخصص، ليجدها كل زائر جديد بسهولة."]], "x": null, "s": "اجعل عملاءك هم من يتحدث عن متجرك.", "v": ""},
+      {"id": "profile", "t": "الملف الشخصي", "i": "ثلاث ثواني، والزائر يقرر يتابعك أو يطلع.", "l": "الملف الشخصي هو واجهة متجرك. الزائر يقرر في ثوانٍ قليلة هل يتابعك أم يغادر، لذلك يجب أن يكون كل شيء فيه واضحاً.", "p": [["صورة واضحة", "استخدم شعارك بخلفية بسيطة، وتأكد أنه مقروء حتى بالحجم الصغير."], ["بايو من سطر واحد", "اكتب ماذا تقدّم ولمن، مثل: «عطور سعودية فاخرة للهدايا». وتجنب العبارات العامة."], ["رابط واحد مرتب", "ضع رابط المتجر فقط أو صفحة تجمع روابطك، ورتّب الهايلايت بعناوين قصيرة."]], "x": null, "s": "من يدخل حسابك يجب أن يفهم من أنت في ثلاث ثوانٍ.", "v": ""},
+      {"id": "algorithm", "t": "فهم الخوارزمية", "i": "الخوارزمية ما تكرهك، هي تكافئ اللي يبقّي الناس.", "l": "الخوارزمية هي النظام الذي يقرر لمن يُعرض منشورك. هي لا تعاقبك، بل تعرض أكثر ما يُبقي الناس داخل التطبيق.", "p": [["وقت المشاهدة", "كلما شاهد الناس فيديوك لوقت أطول أو أعادوه، زاد عرضه لغيرهم."], ["الحفظ والمشاركة", "هذه إشارات أقوى من الإعجاب، لأنها تعني أن المحتوى مفيد فعلاً."], ["التفاعل المبكر", "ردّ على التعليقات في الساعة الأولى بعد النشر، فهذا يساعد المنشور على الانتشار."]], "x": null, "s": "اصنع محتوى يستحق أن يُحفظ ويُشارك.", "v": ""},
+      {"id": "account", "t": "نوع الحساب", "i": "اختر النوع حسب هدفك، مو حسب اللي يستخدمه الجميع.", "l": "كثيرون يظنون أن الحساب التجاري هو الأفضل للمتجر تلقائياً، وهذا غير صحيح دائماً. تيك توك لم يؤكد أن نوع الحساب يغيّر وصول الفيديو، فالذي يحدد الوصول هو جودة المحتوى. الفرق الحقيقي في الأدوات التي تحصل عليها وفي ما تخسره.", "p": [["متى يفيدك الحساب الشخصي", "يعطيك مكتبة الأصوات الكاملة، فتقدر تستخدم الأصوات الرائجة، ويتيح لك برامج دخل المبدعين ويمكن جعله خاصاً. مناسب إذا كان هدفك نمواً عضوياً ومحتوى يشبه ما ينشره الناس، مع تعزيز محدود للفيديوهات."], ["متى يفيدك الحساب التجاري", "يعطيك الإعلانات الكاملة وأدوات المتجر والتواصل، لكن مكتبة الأصوات فيه تجارية فقط، وهو عام دائماً ولا يشارك في برامج دخل المبدعين. مناسب إذا كنت تعتمد على الإعلانات المدفوعة أو تحتاج أدوات المبيعات."], ["كيف تختار", "ابدأ بالشخصي إن كان هدفك بناء متابعين بالمحتوى، وانتقل للتجاري حين تبدأ بالإعلانات. وبعض أصحاب المتاجر يجمعون الاثنين: حساب شخصي للمحتوى وحساب تجاري مرتبط به للإعلانات."]], "x": ["مثال", "متجر عطور يبدأ بحساب شخصي ينشر محتوى بالأصوات الرائجة، وحين يقرر الإعلان يربط حساباً تجارياً."], "s": "اختر حسب هدفك: نمو بالمحتوى فالشخصي، وإعلانات ومبيعات فالتجاري.", "v": ""},
+      {"id": "hooks", "t": "الهوكات", "i": "الهوك هو أول ٣ ثواني، وفيها يتقرر كل شي.", "l": "الهوك هو أول ثلاث ثوانٍ من الفيديو. في هذه الثواني يقرر المشاهد هل يكمل أم يمرر إلى الفيديو التالي.", "p": [["ابدأ بسؤال", "اسأل عن مشكلة يعيشها المشاهد، مثل: «لماذا مبيعاتك متوقفة؟»."], ["قدّم وعداً واضحاً", "حدد ما سيحصل عليه إن أكمل، مثل: «ثلاث طرق تضاعف بها متابعيك»."], ["اكسر التوقع", "ابدأ بمعلومة مفاجئة أو بداية قصة قصيرة تجعل المشاهد يريد معرفة النهاية."]], "x": ["قبل وبعد", "«مرحباً، اليوم سأتحدث عن التسويق» ← «٣ أخطاء تقتل مبيعاتك»"], "s": "لا تبدأ بالتعريف بنفسك، ابدأ بما يهم المشاهد.", "v": ""},
+      {"id": "ideas", "t": "اختيار الأفكار", "i": "الفكرة الحلوة تطلع من العميل، مو من فراغ.", "l": "أصعب ما في المحتوى هو الفكرة التالية. الحل أن تأخذ أفكارك من الواقع بدل انتظار الإلهام.", "p": [["اسمع عملاءك", "اجمع الأسئلة المتكررة في الرسائل والتعليقات، فكل سؤال يصلح أن يكون فيديو."], ["راقب المنافسين", "انظر إلى المنشورات الأكثر تفاعلاً عندهم، وقدّم الفكرة بأسلوبك أنت."], ["فكرة = مشكلة + حل", "اختر مشكلة واحدة يواجهها العميل وأظهر كيف تحلها، وسجّلها في دفتر أفكار."]], "x": null, "s": "اكتب كل فكرة فور ظهورها، ولا تعتمد على الذاكرة.", "v": ""},
+      {"id": "seasons", "t": "المواسم", "i": "الموسم يرفع الطلب، والتجهيز المبكر يسبق المنافسين.", "l": "المواسم أوقات يرتفع فيها الطلب، وتخطيطك لها مبكراً يمنحك أفضلية على المنافسين.", "p": [["اعرف مواسمك", "رمضان والعيد واليوم الوطني ويوم التأسيس والجمعة البيضاء، واختر ما يناسب منتجك."], ["جهّز قبل شهر", "صوّر المحتوى وجهّز العروض قبل الموسم بأسابيع، لا في أسبوعه."], ["اربط منتجك بالمناسبة", "قدّم المنتج كحل حقيقي للموسم، مثل هدية للعيد، ولا تفرضه فرضاً."]], "x": null, "s": "ضع تقويماً للمواسم في بداية السنة.", "v": ""},
+      {"id": "tips", "t": "نصائح مهمة", "i": "آخر المحطة: العادات الصغيرة اللي تفرق.", "l": "في النهاية، العادات الصغيرة المتكررة هي التي تصنع الفرق بين حساب ينمو وحساب يتوقف.", "p": [["انشر بانتظام", "حدد عدداً ثابتاً كل أسبوع، وراجع أرقامك في اليوم نفسه."], ["كن نفسك", "تحدث بأسلوبك ولا تنسخ غيرك، فالناس تتابع الشخصية قبل المحتوى."], ["جرّب وقِس", "جرّب أفكاراً مختلفة، وكرّر ما ينجح، واترك ما لا ينجح."]], "x": null, "s": "ابدأ اليوم، وحسّن مع الوقت.", "v": ""}
+    ];
+    var app = document.getElementById("app"), cur = "";
+    var ar = function(n){ return String(n).replace(/\d/g,function(d){return "٠١٢٣٤٥٦٧٨٩"[d];}); };
+    var pad = function(k){ return ar(k+1<10 ? "0"+(k+1) : k+1); };
+    var A = function(i){ return ' class="a" style="--i:'+i+'"'; };
+    var STAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>';
+    function flow(n, arr){ return '<div class="flow '+n+'">'+arr.map(function(s,i){ return '<div class="st a" style="--i:'+i+'"><span class="c">'+ar(i+1)+'</span><b>'+s[0]+'</b><small>'+s[1]+'</small></div>'; }).join("")+'</div>'; }
+    function bars(arr){ return arr.map(function(b,i){ return '<div class="brow"><span>'+b[0]+'</span><div class="trk"><i style="--w:'+b[1]+'%;--i:'+i+'"></i></div></div>'; }).join(""); }
+    function cmp(){
+      var rows = [["مكتبة الأصوات","كاملة","تجارية فقط"],["الإعلانات","تعزيز محدود","كاملة"],["أدوات المتجر والتواصل","أقل","أكثر"],["برامج دخل المبدعين","متاحة","غير متاحة"],["خصوصية الحساب","يمكن جعله خاصاً","عام دائماً"],["يناسبك إذا","نمو بالمحتوى","إعلانات ومبيعات"]];
+      return '<table class="cmp"><tr><th></th><th>شخصي</th><th>تجاري</th></tr>'+rows.map(function(r,i){
+        return '<tr'+(i===rows.length-1?' class="last"':'')+'><td>'+r[0]+'</td><td>'+r[1]+'</td><td>'+r[2]+'</td></tr>'; }).join("")+'</table><p class="fcap">تيك توك لم يؤكد أن نوع الحساب يغيّر وصول الفيديو</p>';
+    }
+    function week(){
+      var days = ["س","ح","ن","ث","ر","خ","ج"], rows = [["نشر محتوى",[0,1,0,1,0,1,0]],["رد على التعليقات",[1,1,1,1,1,1,1]],["مراجعة الأرقام",[0,0,0,0,0,0,1]]];
+      return '<div class="wk"><span></span>'+days.map(function(d){ return '<span class="dh">'+d+'</span>'; }).join("")+rows.map(function(r){ return '<span class="rl">'+r[0]+'</span>'+r[1].map(function(v){ return '<i class="'+(v?'on':'')+'"></i>'; }).join(""); }).join("")+'</div><p class="fcap">مثال لجدول أسبوعي بسيط</p>';
+    }
+    var VIS = {
+      caption: function(){ return '<div class="post a"><div class="img"></div><p><mark>ما كنت أعرف أن هذه الغلطة تضيّع عليك مبيعات</mark><span class="tg">السطر الأول</span></p><div class="ln"></div><div class="ln s"></div><p>احفظ المنشور وراسلنا<span class="tg">طلب واضح</span></p><div class="tags"><i>#عطور</i><i>#هدايا</i><i>#السعودية</i><span class="tg">٣ – ٥ هاشتاقات</span></div></div>'; },
+      reviews: function(){ return '<div class="stars a">'+'<b>٤٫٩</b>'+STAR+STAR+STAR+STAR+STAR+'</div><div class="rev a" style="--i:2"><p>«وصلني الطلب بسرعة والجودة فوق التوقع.»</p><div class="who"><i>ع</i><span>عميل · مثال توضيحي</span></div></div><p class="fcap">كلمة من عميل حقيقي تقنع أكثر من الإعلان</p>'; },
+      profile: function(){ return '<div class="prof a"><div class="hd"><span class="av">شعار</span><div><b>اسم المتجر</b><br><mark>عطور سعودية فاخرة للهدايا</mark><br><span class="lk">رابط المتجر</span></div></div><div class="hlts"><span><i></i>عروض</span><span><i></i>تقييمات</span><span><i></i>طريقة الطلب</span><span><i></i>الشحن</span></div></div><p class="fcap">صورة واضحة، بايو بسطر، رابط واحد، هايلايت مرتب</p>'; },
+      algorithm: function(){ return bars([["وقت المشاهدة",95],["الحفظ",84],["المشاركة",78],["التعليق",52],["الإعجاب",28]])+'<p class="fcap">قوة الإشارة، رسم توضيحي للفكرة وليس أرقاماً دقيقة</p>'; },
+      account: cmp,
+      hooks: function(){ return '<div class="tl a" dir="ltr"><span class="h">الهوك</span><span>باقي الفيديو</span><i class="p"></i></div><div class="tk" dir="ltr"><span><b>0s</b><b>3s</b></span><span><b>15s</b></span></div><p class="bad a" style="--i:1">«مرحباً، اليوم سأتحدث عن التسويق»</p><p class="good a" style="--i:2"><mark>«٣ أخطاء تقتل مبيعاتك»</mark></p>'; },
+      ideas: function(){ return '<div class="src a"><span>أسئلة العملاء</span><span>المنافسون</span><span>دفتر الأفكار</span></div><div class="dn">↓</div><div class="eq a" style="--i:1">مشكلة العميل + حلّك</div><div class="dn">↓</div><div class="res a" style="--i:2">فكرة فيديو جديدة</div>'; },
+      seasons: function(){ return flow("n4",[["قبل شهر","خطّط"],["قبل أسبوعين","صوّر وجهّز"],["قبل أسبوع","انشر تشويقاً"],["الموسم","بِع"]])+'<div class="src"><span>رمضان</span><span>العيد</span><span>اليوم الوطني</span><span>يوم التأسيس</span><span>الجمعة البيضاء</span></div>'; },
+      tips: week
+    };
+    function vid(u, t){
+      u = (u || "").trim(); var m;
+      if (!u) return '<div class="vid-empty"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="24" cy="24" r="22"/><path d="M20 16l13 8-13 8z"/></svg><b>'+t+'</b><small>يضاف الفيديو هنا</small></div>';
+      if (m = u.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|shorts\/|embed\/))([\w-]{6,})/)) return '<iframe src="https://www.youtube.com/embed/'+m[1]+'?rel=0" title="'+t+'" loading="lazy" allow="accelerometer; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';
+      if (m = u.match(/vimeo\.com\/(\d+)/)) return '<iframe src="https://player.vimeo.com/video/'+m[1]+'" title="'+t+'" loading="lazy" allow="fullscreen; picture-in-picture" allowfullscreen></iframe>';
+      return '<video controls playsinline preload="metadata" src="'+u+'"></video>';
+    }
+    function hub(from){
+      document.title = "التسويق | FirsBi";
+      app.innerHTML = '<div class="wrap"><h1>التسويق</h1><p class="sub">السوشال ميديا ما تعرض منتجك فقط، بل تبني علاقة مع عميلك كل يوم. ومن يظهر بانتظام بمحتوى مفيد يكون أول اسم يتذكره العميل عند قرار الشراء.</p>'+
+        '<div class="grid">'+D.map(function(d,k){
+          return '<a class="card" href="#'+d.id+'" data-go="'+d.id+'"><div class="thumb" aria-hidden="true"><div class="fig">'+VIS[d.id]()+'</div></div>'+
+            '<div class="cb"><span class="no">الدرس '+pad(k)+'</span><span class="tt">'+d.t+'</span><span class="ar" aria-hidden="true">←</span><small>'+d.i+'</small></div></a>';
+        }).join("")+'</div></div>';
+      if (from) { var a = app.querySelector('[data-go="'+from+'"] .tt'); if (a) a.style.viewTransitionName = "ttl"; }
+    }
+    function lesson(k){
+      var d = D[k], pv = D[k-1], nx = D[k+1];
+      document.title = d.t + " | التسويق | FirsBi";
+      app.innerHTML = '<div class="wrap"><div class="lh"><div class="crumb"><a href="#" data-go="">→ إلى كل الأقسام</a></div><h1 style="view-transition-name:ttl">'+d.t+'</h1><p class="sub">'+d.i+'</p></div>'+
+        '<div class="cols"><div><div class="vid-box">'+vid(d.v, d.t)+'</div><div class="fig">'+VIS[d.id]()+'</div></div>'+
+        '<div><p class="lead">'+d.l+'</p><ol class="steps">'+d.p.map(function(p,j){ return '<li><span class="n">'+ar(j+1)+'</span><div><h3>'+p[0]+'</h3><p>'+p[1]+'</p></div></li>'; }).join("")+'</ol>'+
+        (d.x ? '<div class="ex"><small>'+d.x[0]+'</small>'+d.x[1]+'</div>' : '')+'<p class="sum"><mark>'+d.s+'</mark></p></div></div>'+
+        '<nav class="pager" aria-label="التنقل بين الدروس">'+
+        (pv ? '<a href="#'+pv.id+'" data-go="'+pv.id+'"><small>القسم السابق</small><b>'+pv.t+'</b></a>' : '<a href="#" data-go=""><small>العودة</small><b>كل الأقسام</b></a>')+
+        (nx ? '<a class="nx" href="#'+nx.id+'" data-go="'+nx.id+'"><small>القسم التالي</small><b>'+nx.t+'</b></a>' : '<a class="nx" href="#" data-go=""><small>انتهيت</small><b>كل الأقسام</b></a>')+'</nav></div>';
+    }
+    function render(id, from){
+      var k = -1; D.forEach(function(d,i){ if (d.id === id) k = i; });
+      if (k < 0) { hub(from); cur = ""; } else { lesson(k); cur = id; }
+      window.scrollTo(0,0);
+    }
+    function nav(id, push){
+      var from = cur, run = function(){ if (push) { try { history.pushState(null, "", id ? "#"+id : location.pathname+location.search); } catch(e) { location.hash = id; } } render(id, from); };
+      if (document.startViewTransition && !(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)) { var vt = document.startViewTransition(run); vt.ready.catch(function(){}); vt.finished.catch(function(){}); } else run();
+    }
+    app.addEventListener("click", function(e){
+      var a = e.target.closest("[data-go]"); if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return;
+      e.preventDefault();
+      var tt = a.querySelector(".tt"); if (tt) tt.style.viewTransitionName = "ttl";
+      nav(a.getAttribute("data-go"), true);
+    });
+    window.addEventListener("popstate", function(){ nav(location.hash.replace("#",""), false); });
+    window.addEventListener("hashchange", function(){ var id = location.hash.replace("#",""); if (id !== cur) nav(id, false); });
+    render(location.hash.replace("#",""));
+  })();
+  </script>
+  <script src="/js/section-common.js"></script>
+  <script src="/js/theme-common.js"></script>
+</body>
+</html>

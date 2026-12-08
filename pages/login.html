@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <script>(function(){document.documentElement.setAttribute('data-force-theme','light');document.documentElement.setAttribute('data-theme','light');})();</script>
+  <title>تسجيل دخول | FirsBi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/theme-common.css">
+  <style>
+    :root {
+      --bg: #F9F7F2;
+      --text: #0A0A0A;
+      --text-muted: #6B6B6B;
+      --border: #E4E0D8;
+      --primary: #111111;
+      --primary-text: #FFFFFF;
+      --error: #BD102B;
+      --success: #2F6B4F;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      font-family: "Cairo", "Segoe UI", Tahoma, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      min-height: 100dvh;
+      line-height: 1.6;
+    }
+    button, input { font-family: inherit; }
+    a { color: inherit; text-decoration: none; }
+
+    .login-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: calc(18px + env(safe-area-inset-top, 0px)) 24px 12px;
+      direction: ltr;
+    }
+    .login-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 44px;
+      border: none;
+      background: none;
+      color: var(--text);
+      font-size: .82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .login-back svg { width: 16px; height: 16px; }
+    .login-back:hover { opacity: .7; }
+    .login-logo img {
+      display: block;
+      max-height: 36px;
+      width: auto;
+      max-width: 120px;
+    }
+
+    .login-main {
+      width: min(420px, calc(100% - 40px));
+      margin: 18vh auto 64px;
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+      text-align: center;
+    }
+    @media (max-height: 700px) {
+      .login-main { margin-top: 10vh; }
+    }
+    .login-title {
+      font-size: clamp(1.55rem, 4vw, 1.9rem);
+      font-weight: 700;
+      letter-spacing: -.02em;
+      line-height: 1.3;
+    }
+    .login-sub {
+      margin-top: 10px;
+      color: var(--text-muted);
+      font-size: .95rem;
+    }
+
+    .login-form { margin-top: 36px; text-align: start; }
+    .login-field { margin-top: 26px; }
+    .login-label {
+      display: block;
+      margin-bottom: 10px;
+      font-size: .72rem;
+      font-weight: 700;
+      letter-spacing: .08em;
+      color: var(--text-muted);
+    }
+    .login-input {
+      width: 100%;
+      height: 44px;
+      padding: 0 2px 8px;
+      border: none;
+      border-bottom: 1px solid var(--border);
+      background: transparent;
+      color: var(--text);
+      font-size: 1rem;
+      outline: none;
+    }
+    .login-input::placeholder { color: #b0b0b0; }
+    .login-input:focus { border-bottom-color: var(--text); }
+    .login-input.is-error { border-bottom-color: var(--error); }
+
+    .pin-boxes {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 8px;
+      direction: ltr;
+    }
+    .pin-boxes input {
+      width: 100%;
+      aspect-ratio: 1;
+      max-height: 52px;
+      text-align: center;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--text);
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid var(--border);
+      outline: none;
+    }
+    .pin-boxes input:focus { border-bottom-color: var(--text); }
+    .pin-boxes.is-shake { animation: pin-shake .38s ease; }
+    .pin-boxes.is-shake input { border-bottom-color: var(--error); }
+    @keyframes pin-shake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-5px); }
+      40% { transform: translateX(5px); }
+      60% { transform: translateX(-3px); }
+      80% { transform: translateX(3px); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .pin-boxes.is-shake { animation: none; }
+    }
+
+    .login-msg {
+      margin-top: 14px;
+      min-height: 1.3em;
+      font-size: .88rem;
+      text-align: center;
+      color: var(--text-muted);
+    }
+    .login-msg.error { color: var(--error); }
+    .login-msg.success { color: var(--success); }
+
+    .login-go {
+      width: 100%;
+      margin-top: 28px;
+      min-height: 48px;
+      border: none;
+      border-radius: 2px;
+      background: var(--primary);
+      color: var(--primary-text);
+      font-size: .95rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .login-go:hover { background: #000; }
+    .login-go:disabled { opacity: .55; cursor: not-allowed; }
+
+    .login-switch {
+      margin-top: 22px;
+      font-size: .9rem;
+      color: var(--text-muted);
+    }
+    .login-switch a { font-weight: 700; color: var(--text); }
+    .login-switch a:hover { opacity: .75; }
+    .login-help {
+      display: block;
+      margin-top: 28px;
+      font-size: .72rem;
+      font-weight: 700;
+      letter-spacing: .08em;
+      color: var(--text-muted);
+    }
+    .login-help:hover { color: var(--text); }
+    .login-step[hidden] { display: none; }
+  </style>
+</head>
+<body>
+  <header class="login-top">
+    <button class="login-back" id="backBtn" type="button" aria-label="رجوع">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+      <span>رجوع</span>
+    </button>
+    <a class="login-logo" href="/" aria-label="الصفحة الرئيسية">
+      <img src="/images/brand/logoo.png?v=3" alt="FirsBi">
+    </a>
+  </header>
+
+  <main class="login-main">
+    <h1 class="login-title">تسجيل دخول</h1>
+    <p class="login-sub" id="loginSub">حياك الله .. كمل معانا مكان ماوقفت</p>
+
+    <form class="login-form" id="loginForm" novalidate>
+      <div class="login-step" id="stepEmail">
+        <div class="login-field">
+          <label class="login-label" for="email">الإيميل</label>
+          <input class="login-input" id="email" type="email" placeholder="name@email.com"
+                 autocomplete="email" spellcheck="false" required>
+        </div>
+        <button class="login-go" id="goBtn" type="submit">تسجيل دخول</button>
+      </div>
+
+      <div class="login-step" id="stepPin" hidden>
+        <div class="login-field">
+          <span class="login-label" id="pinLabel">كلمة المرور · 6 أرقام</span>
+          <div class="pin-boxes" id="pinBoxes" role="group" aria-labelledby="pinLabel"></div>
+          <input type="hidden" id="pin" value="">
+        </div>
+      </div>
+
+      <p class="login-msg" id="message" role="status" aria-live="polite"></p>
+    </form>
+
+    <p class="login-switch">أول مرة هنا؟ <a href="/?activate=1">أنشئ حساب</a></p>
+    <a class="login-help" href="https://wa.me/" target="_blank" rel="noopener">محتاج مساعدة؟</a>
+  </main>
+
+  <script>
+    const MSG = {
+      emptyEmail: 'اكتب الإيميل أول.',
+      badEmail: 'تأكد من الإيميل، شكله مو صحيح.',
+      emptyPin: 'اكتب كلمة المرور من 6 أرقام.',
+      badPin: 'كلمة مرورك خاطئة ، تأكد منه وجرب مرة ثانية.',
+      noAccount: 'ما لقينا حساب بهذا الإيميل. تأكد منه أو فعّل حساب جديد.',
+      server: 'السيرفر مو متصل الحين. جرّب بعد شوي.',
+      success: 'تم! نكمل معك الحين.'
+    };
+
+    const emailInput = document.getElementById('email');
+    const pinHidden = document.getElementById('pin');
+    const pinBoxes = document.getElementById('pinBoxes');
+    const stepEmail = document.getElementById('stepEmail');
+    const stepPin = document.getElementById('stepPin');
+    const loginSub = document.getElementById('loginSub');
+    const message = document.getElementById('message');
+    const form = document.getElementById('loginForm');
+
+    let step = 'email';
+    let busy = false;
+
+    function setMessage(text, type) {
+      message.textContent = text || '';
+      message.className = 'login-msg' + (type ? ' ' + type : '');
+    }
+
+    function isValidEmail(value) {
+      const email = String(value || '').trim();
+      if (email.length < 6 || email.length > 254 || email.includes('..')) return false;
+      return /^[a-z0-9._%+-]+@[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)+$/i.test(email);
+    }
+
+    function getDeviceId() {
+      try {
+        let id = localStorage.getItem('falkDeviceId');
+        if (!id) {
+          id = (crypto.randomUUID && crypto.randomUUID()) ||
+            ('dev-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 10));
+          localStorage.setItem('falkDeviceId', id);
+        }
+        return id;
+      } catch (e) {
+        return 'dev-fallback';
+      }
+    }
+
+    function syncOnboardingFlag(onboarded) {
+      try {
+        if (onboarded) {
+          localStorage.setItem('falkOnboarding', JSON.stringify({ done: true, at: new Date().toISOString() }));
+        } else {
+          localStorage.removeItem('falkOnboarding');
+        }
+      } catch (e) {}
+    }
+
+    function afterAuthPath(onboarded) {
+      syncOnboardingFlag(!!onboarded);
+      return onboarded ? '/dashboard.html' : '/onboarding.html';
+    }
+
+    function saveActivation(extra) {
+      try {
+        localStorage.setItem('falkActivation', JSON.stringify({
+          ok: true,
+          at: new Date().toISOString(),
+          deviceId: getDeviceId(),
+          ...(extra || {})
+        }));
+      } catch (e) {}
+    }
+
+    function buildPinUI() {
+      const boxes = [];
+      pinBoxes.innerHTML = '';
+      for (let i = 0; i < 6; i++) {
+        const inp = document.createElement('input');
+        inp.type = 'text';
+        inp.inputMode = 'numeric';
+        inp.maxLength = 1;
+        inp.autocomplete = 'one-time-code';
+        inp.setAttribute('aria-label', 'خانة ' + (i + 1) + ' من 6');
+        pinBoxes.appendChild(inp);
+        boxes.push(inp);
+      }
+
+      function sync() {
+        pinHidden.value = boxes.map(b => b.value).join('');
+        if (/^\d{6}$/.test(pinHidden.value)) submitLogin();
+      }
+
+      function fill(digits) {
+        const t = String(digits || '').replace(/\D/g, '').slice(0, 6);
+        boxes.forEach((b, i) => { b.value = t[i] || ''; });
+        sync();
+        boxes[Math.min(t.length, 5)].focus();
+      }
+
+      boxes.forEach((box, i) => {
+        box.addEventListener('input', () => {
+          const d = box.value.replace(/\D/g, '');
+          if (d.length > 1) { fill(d); return; }
+          box.value = d.slice(-1);
+          sync();
+          if (box.value && i < 5) boxes[i + 1].focus();
+        });
+        box.addEventListener('keydown', e => {
+          if (e.key === 'Backspace' && !box.value && i > 0) {
+            boxes[i - 1].focus();
+            boxes[i - 1].value = '';
+            pinHidden.value = boxes.map(b => b.value).join('');
+            e.preventDefault();
+          }
+          if (e.key === 'ArrowLeft' && i > 0) boxes[i - 1].focus();
+          if (e.key === 'ArrowRight' && i < 5) boxes[i + 1].focus();
+          if (e.key === 'Escape') location.href = '/';
+        });
+        box.addEventListener('paste', e => {
+          e.preventDefault();
+          fill((e.clipboardData || window.clipboardData).getData('text'));
+        });
+      });
+
+      return {
+        clear() {
+          boxes.forEach(b => { b.value = ''; });
+          pinHidden.value = '';
+        },
+        focus() { boxes[0].focus(); },
+        shake() {
+          pinBoxes.classList.remove('is-shake');
+          void pinBoxes.offsetWidth;
+          pinBoxes.classList.add('is-shake');
+          const done = () => pinBoxes.classList.remove('is-shake');
+          pinBoxes.addEventListener('animationend', done, { once: true });
+          setTimeout(done, 450);
+        }
+      };
+    }
+
+    const pinUI = buildPinUI();
+
+    function showEmailStep() {
+      step = 'email';
+      stepPin.hidden = true;
+      stepEmail.hidden = false;
+      loginSub.textContent = 'حياك الله .. كمل معانا مكان ماوقفت';
+      pinUI.clear();
+      setMessage('', '');
+      emailInput.focus();
+    }
+
+    function showPinStep() {
+      step = 'pin';
+      stepEmail.hidden = true;
+      stepPin.hidden = false;
+      loginSub.textContent = 'اكتب كلمة المرور من 6 أرقام';
+      setMessage('', '');
+      pinUI.clear();
+      setTimeout(() => pinUI.focus(), 60);
+    }
+
+    function failPin(msg) {
+      pinUI.shake();
+      pinUI.clear();
+      pinUI.focus();
+      setMessage(msg, 'error');
+    }
+
+    async function submitLogin() {
+      if (busy) return;
+      const email = emailInput.value.trim().toLowerCase();
+      const pin = pinHidden.value.trim();
+      if (!/^\d{6}$/.test(pin)) {
+        setMessage(MSG.emptyPin, 'error');
+        return;
+      }
+
+      busy = true;
+      try {
+        const res = await fetch('/api/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email, pin, deviceId: getDeviceId() })
+        });
+        let data = {};
+        try { data = await res.json(); } catch (e) {}
+        busy = false;
+
+        if (data && data.ok) {
+          saveActivation({ type: data.type || 'normal', email: data.email || email });
+          setMessage(MSG.success, 'success');
+          const next = afterAuthPath(data.onboarded);
+          setTimeout(() => { location.href = next; }, 500);
+          return;
+        }
+
+        if (data && data.error === 'invalid') failPin(data.message || MSG.noAccount);
+        else if (data && data.error === 'rate') failPin(data.message || 'حاولت مرات كثيرة. انتظر شوي.');
+        else if (!res.status || res.status >= 500) failPin(MSG.server);
+        else failPin(data.message || MSG.badPin);
+      } catch (e) {
+        busy = false;
+        failPin(MSG.server);
+      }
+    }
+
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      if (step !== 'email') return;
+
+      const email = emailInput.value.trim();
+      if (!email) {
+        emailInput.classList.add('is-error');
+        setMessage(MSG.emptyEmail, 'error');
+        emailInput.focus();
+        return;
+      }
+      if (!isValidEmail(email)) {
+        emailInput.classList.add('is-error');
+        setMessage(MSG.badEmail, 'error');
+        emailInput.focus();
+        return;
+      }
+      emailInput.classList.remove('is-error');
+      showPinStep();
+    });
+
+    emailInput.addEventListener('input', () => emailInput.classList.remove('is-error'));
+
+    document.getElementById('backBtn').addEventListener('click', () => {
+      if (step === 'pin') {
+        showEmailStep();
+        return;
+      }
+      if (history.length > 1) history.back();
+      else location.href = '/';
+    });
+  </script>
+  <script src="/js/theme-common.js"></script>
+</body>
+</html>

@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-dash-zoom>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <script>(function(){try{var t=localStorage.getItem('falkTheme');if(!t){t=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+  <title>لوحتك | FirsBi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/theme-common.css">
+  <style>
+    :root {
+      --bg: #F9F7F2; --surface: #FFFFFF; --text: #0A0A0A; --text-muted: #6B6B6B;
+      --border: #E4E0D8; --primary: #111111; --accent: #8ccff2; --accent-ink: #3D84A8; --success: #2F6B4F;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { -webkit-text-size-adjust: 100%; overflow-x: clip; }
+    body {
+      font-family: "Cairo", "Segoe UI", Tahoma, Arial, sans-serif; background: var(--bg); color: var(--text);
+      min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; overflow-x: clip; line-height: 1.7;
+    }
+    button { font-family: inherit; font-weight: 600; }
+    a { color: inherit; }
+    :focus-visible { outline: 2px solid var(--accent-ink); outline-offset: 2px; border-radius: 8px; }
+
+    /* ===== topbar ===== */
+    .topbar {
+      position: relative; z-index: 20; width: 100%;
+      padding: calc(14px + env(safe-area-inset-top, 0px)) 20px 14px;
+      background: rgba(249,247,242,.92); border-bottom: 1px solid var(--border); backdrop-filter: blur(10px);
+    }
+    .topbar-inner {
+      display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 12px;
+      width: min(1120px, 100%); margin-inline: auto; direction: ltr;
+    }
+    .menu-btn { justify-self: start; width: 44px; height: 44px; display: grid; place-items: center; align-content: center; gap: 3px; background: none; border: none; cursor: pointer; }
+    .menu-btn span { display: block; width: 22px; height: 1.5px; background: var(--text); }
+    .brand { justify-self: center; display: grid; place-items: center; text-decoration: none; }
+    .brand img { display: block; max-width: min(160px, 42vw); height: auto; max-height: 42px; }
+    @media (min-width: 900px) { .brand img { max-height: 48px; } }
+    .top-cta { justify-self: end; display: inline-flex; align-items: center; min-height: 44px; padding: 0 4px; font-size: clamp(.82rem,1.4vw,.95rem); color: var(--text); text-decoration: none; direction: rtl; white-space: nowrap; }
+    .top-cta:hover { color: var(--accent-ink); }
+
+    /* ===== overlay menu ===== */
+    .nav-overlay {
+      position: fixed; inset: 0; z-index: 1000; display: flex; flex-direction: column; width: 100%; height: 100dvh;
+      padding: calc(20px + env(safe-area-inset-top, 0px)) max(20px, calc(50vw - 560px)) calc(20px + env(safe-area-inset-bottom, 0px));
+      background: var(--bg); overflow-y: auto; overscroll-behavior: contain;
+      visibility: hidden; pointer-events: none; clip-path: inset(0 0 100%);
+    }
+    .nav-overlay.open { visibility: visible; pointer-events: auto; animation: menu-open .55s cubic-bezier(.22,1,.36,1) both; }
+    .nav-overlay.closing { visibility: visible; pointer-events: none; animation: menu-close .45s cubic-bezier(.4,0,.2,1) both; }
+    @keyframes menu-open { from { clip-path: inset(0 0 100%); } to { clip-path: inset(0); } }
+    @keyframes menu-close { from { clip-path: inset(0); } to { clip-path: inset(0 0 100%); } }
+    .nav-overlay-top { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding-bottom: 16px; border-bottom: 1px solid var(--border); font-size: .8rem; color: var(--text-muted); }
+    .nav-close { display: grid; place-items: center; min-width: 44px; min-height: 44px; margin-inline-start: auto; background: none; border: none; cursor: pointer; color: var(--text); }
+    .nav-close svg { width: 22px; height: 22px; }
+    .nav-body { flex: 1; display: grid; grid-template-columns: minmax(0,1fr); gap: 28px; padding: 24px 0; align-items: center; }
+    @media (min-width: 860px) { .nav-body { grid-template-columns: minmax(0,1.4fr) minmax(0,1fr); gap: 72px; } }
+    .nav-list { list-style: none; display: flex; flex-direction: column; justify-content: center; }
+    .nav-list a {
+      --order: 0; display: grid; grid-template-columns: auto minmax(0,1fr) auto; align-items: center; gap: 14px; padding: 6px 0;
+      color: var(--text); text-decoration: none; font-weight: 700; font-size: clamp(1.35rem,3vw,2.2rem); line-height: 1.4;
+      opacity: 0; transform: translateY(18px);
+    }
+    .nav-overlay.open .nav-list a { animation: menu-link .5s cubic-bezier(.22,1,.36,1) both; animation-delay: calc(var(--order) * 45ms + 120ms); }
+    @keyframes menu-link { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+    .nav-list a:hover, .nav-list a.active { color: var(--accent-ink); }
+    .nav-list .num { font-weight: 400; font-size: .85rem; color: var(--text-muted); min-width: 1.6em; font-variant-numeric: tabular-nums; }
+    .nav-list .menu-arrow { width: 22px; height: 22px; opacity: 0; transform: translate(4px,4px); transition: opacity .2s ease, transform .2s ease; }
+    .nav-list a:hover .menu-arrow { opacity: 1; transform: none; }
+    .nav-side { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; text-align: start; }
+    .nav-side .eyebrow-plain { font-size: 1rem; color: var(--text-muted); }
+    .nav-side h2 { font-size: clamp(1.9rem,3.8vw,3rem); line-height: 1.25; }
+    .nav-wa { color: var(--accent-ink); text-decoration: none; font-size: .95rem; }
+    .nav-wa:hover { text-decoration: underline; }
+    @media (min-width: 860px) { .nav-side { padding-inline-start: 40px; border-inline-start: 1px solid var(--border); } }
+    .nav-bottom { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 24px; padding-top: 16px; border-top: 1px solid var(--border); font-size: .82rem; color: var(--text-muted); }
+    .nav-socials { display: flex; flex-wrap: wrap; gap: 8px 18px; }
+    .nav-socials a { color: var(--text-muted); text-decoration: none; }
+    .nav-socials a:hover { color: var(--accent-ink); }
+
+    /* ===== page ===== */
+    .dash-main { flex: 1; width: 100%; background: var(--surface); padding: clamp(40px,8vw,96px) 20px clamp(40px,7vw,88px); }
+    .page { width: min(880px, 100%); margin-inline: auto; }
+    .num { font-variant-numeric: tabular-nums; }
+
+    .hero { text-align: center; }
+    .hero .sub { margin: 0 auto; max-width: 30em; color: var(--text-muted); font-size: clamp(1rem,1.6vw,1.12rem); }
+
+    .label { display: block; margin: clamp(44px,8vw,72px) 0 16px; font-size: .9rem; font-weight: 600; color: var(--text-muted); }
+
+    /* page cards */
+    .cards { display: grid; gap: 14px; margin-top: clamp(32px,6vw,52px); }
+    @media (min-width: 720px) { .cards { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 16px; } }
+    .card {
+      position: relative; display: flex; flex-direction: column; gap: 6px; min-height: 190px; padding: 24px;
+      text-decoration: none; color: var(--text); background: var(--bg); border: 1px solid var(--border); border-radius: 24px;
+      transition: border-color .2s ease, transform .25s ease;
+    }
+    .card:hover { border-color: var(--text); transform: translateY(-3px); }
+    .card .top { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 18px; }
+    .card .ico {
+      width: 44px; height: 44px; display: grid; place-items: center; overflow: hidden;
+      background: none; border: none;
+    }
+    .card .ico svg { width: 22px; height: 22px; }
+    .card .ico img { width: 32px; height: 32px; object-fit: contain; display: block; }
+    .card .tag { font-size: .8rem; color: var(--text-muted); }
+    .card h2 { font-size: 1.35rem; font-weight: 700; line-height: 1.4; }
+    .card p { font-size: .94rem; color: var(--text-muted); line-height: 1.7; }
+    .card .arrow { position: absolute; bottom: 22px; inset-inline-end: 22px; width: 22px; height: 22px; color: var(--text-muted); transition: transform .25s ease, color .2s ease; }
+    .card:hover .arrow { transform: translate(-3px,-3px); color: var(--text); }
+    .card.skip .tag { color: var(--success); }
+
+    /* perks strip */
+    .strip { display: grid; border-top: 1px solid var(--border); }
+    .strip-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 0; border-bottom: 1px solid var(--border); }
+    .strip-row b { display: block; font-size: 1.02rem; font-weight: 600; }
+    .strip-row small { display: block; font-size: .88rem; color: var(--text-muted); }
+    .strip-row a { flex: none; font-size: .92rem; color: var(--accent-ink); text-decoration: none; }
+    .strip-row a:hover { text-decoration: underline; }
+    .edit { display: block; width: fit-content; margin: 28px auto 0; font-size: .9rem; color: var(--text-muted); text-decoration: none; }
+    .edit:hover { color: var(--text); }
+
+    /* ===== footer ===== */
+    .site-foot { position: relative; z-index: 1; width: 100%; padding: 28px 20px calc(24px + env(safe-area-inset-bottom, 0px)); background: rgba(249,247,242,.92); border-top: 1px solid var(--border); }
+    .foot-inner { width: min(1120px,100%); margin-inline: auto; }
+    .foot-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 24px; padding-bottom: 20px; border-bottom: 1px solid var(--border); }
+    .foot-brand img { display: block; max-height: 36px; width: auto; max-width: 140px; }
+    .foot-links { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; font-size: .95rem; }
+    .foot-links span { color: var(--text-muted); }
+    .foot-links a { color: var(--text); text-decoration: none; }
+    .foot-links a:hover { color: var(--accent-ink); }
+    .foot-bottom { display: grid; gap: 10px; padding-top: 18px; font-size: .88rem; color: var(--text-muted); text-align: center; }
+    .foot-bottom a { color: var(--text-muted); text-decoration: none; }
+    .foot-bottom a:hover { color: var(--accent-ink); }
+    @media (min-width: 760px) {
+      .foot-bottom { grid-template-columns: 1fr auto 1fr; align-items: center; text-align: start; }
+      .foot-bottom .foot-mail { text-align: center; }
+      .foot-bottom .foot-place { text-align: end; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .nav-overlay.open { animation: none; clip-path: inset(0); }
+      .nav-overlay.closing { animation: none; clip-path: inset(0 0 100%); }
+      .nav-overlay.open .nav-list a { animation: none; opacity: 1; transform: none; }
+      .card, .card .arrow { transition: none; }
+    }
+  </style>
+</head>
+<body data-page="dashboard">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <button class="menu-btn" id="menuBtn" type="button" aria-label="فتح القائمة" aria-expanded="false" aria-controls="navOverlay"><span></span><span></span></button>
+      <a class="brand" href="/dashboard.html" aria-label="اللوحة"><img src="/images/brand/logoo.png?v=3" alt="شعار الموقع"></a>
+      <span class="top-cta is-active" aria-current="page">لوحة التحكم</span>
+    </div>
+  </header>
+
+  <nav class="nav-overlay" id="navOverlay" role="dialog" aria-modal="true" aria-label="قائمة الموقع" aria-hidden="true">
+    <div class="nav-overlay-top">
+      <p>FirsBi · من الفكرة إلى متجرك</p>
+      <button class="nav-close" id="navClose" type="button" aria-label="إغلاق القائمة">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <div class="nav-body">
+      <ul class="nav-list" id="navList"></ul>
+      <div class="nav-side">
+        <p class="eyebrow-plain">تحتاج مساعدة؟</p>
+        <h2>إحنا معك.</h2>
+        <a class="nav-wa" href="https://wa.me/" target="_blank" rel="noopener">تواصل واتساب ↖</a>
+      </div>
+    </div>
+    <div class="nav-bottom">
+      <p>© 2026 FirsBi</p>
+      <div class="nav-socials"><a href="#" target="_blank" rel="noopener">Instagram</a><a href="#" target="_blank" rel="noopener">Behance</a></div>
+    </div>
+  </nav>
+
+  <main class="dash-main" aria-label="محتوى اللوحة">
+    <div class="page">
+
+      <header class="hero">
+        <p class="sub" id="heroSub"></p>
+      </header>
+
+      <div class="cards" id="cards"></div>
+
+      <span class="label">مزاياك</span>
+      <div class="strip">
+        <div class="strip-row"><div><b>خصم 30% على خدمات التصميم</b><small>الهوية والشعار وتصاميم المنشورات</small></div><a href="https://wa.me/" target="_blank" rel="noopener">اطلب الخدمة ↖</a></div>
+        <div class="strip-row"><div><b>متابعة واستفسارات</b><small id="supportTxt">لمدة 30 يوم بعد الشراء</small></div><a href="https://wa.me/" target="_blank" rel="noopener">اسأل الحين ↖</a></div>
+      </div>
+
+      <a class="edit" href="/onboarding.html?edit=1">عدّل إجاباتي</a>
+    </div>
+  </main>
+
+  <footer class="site-foot">
+    <div class="foot-inner">
+      <div class="foot-top">
+        <a class="foot-brand" href="/dashboard.html" aria-label="اللوحة"><img src="/images/brand/logoo.png?v=3" alt="شعار الموقع"></a>
+        <div class="foot-links">
+          <span>من الفكرة إلى متجرك</span>
+          <a href="#" target="_blank" rel="noopener">Instagram ↗</a>
+          <a href="#" target="_blank" rel="noopener">Behance ↗</a>
+        </div>
+      </div>
+      <div class="foot-bottom">
+        <p>© 2026 FirsBi. كل الحقوق محفوظة</p>
+        <a class="foot-mail" href="mailto:support@example.com">support@example.com</a>
+        <p class="foot-place">السعودية</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/js/section-common.js"></script>
+  <script>
+    const $ = id => document.getElementById(id);
+    const PAGES = [
+      { id: 'docs',      title: 'الوثائق الحكومية', href: '/documents.html', logo: '/images/icons/docs.png' },
+      { id: 'product',   title: 'اختيار المنتج', href: '/product.html', logo: '/images/icons/products.png' },
+      { id: 'salla',     title: 'متجر سلة', href: '/salla.html', logo: '/images/icons/salla.png' },
+      { id: 'design',    title: 'التصميم', href: '/design.html', logo: '/images/icons/design.png' },
+      { id: 'marketing', title: 'التسويق', href: '/marketing.html', logo: '/images/icons/marketing.png' },
+      { id: 'tools',     title: 'الأدوات', href: '/tools.html', logo: '/images/icons/Calculator.png' }
+    ];
+    const ARROW = '<svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 18 6 6M6 17V6h11"/></svg>';
+
+    const read = k => { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } };
+    const A = (read('falkOnboarding') || {}).answers || {};
+    const act = read('falkActivation') || {};
+    const SOC = A.social || {};
+    const haveN = Object.values(SOC).filter(s => s && s.has === 'yes').length;
+
+    // personalised line + whether the user already knows this topic
+    const INFO = {
+      docs:      { skip: A.freelance === 'yes', note: A.freelance === 'yes' ? 'عندك وثيقتك، نراجع معك ربطها بالمتجر.' : 'وثيقة العمل الحر والمركز السعودي للأعمال، نبدأ معك من الصفر.' },
+      product:   { skip: false, note: 'نساعدك تختار منتجك المناسب لجمهورك وسوقك.' },
+      salla:     { skip: A.salla === 'pro', note: { beginner: 'نفتح متجرك في سلة خطوة بخطوة.', mid: 'نرتّب إعدادات متجرك اللي تفرق في المبيعات.', pro: 'تعرفها، مراجعة سريعة للإعدادات.' }[A.salla] || 'فتح وتجهيز متجرك في سلة.' },
+      design:    { skip: A.design === 'pro', note: { beginner: 'هوية جاهزة وقوالب سهلة بدون خبرة.', mid: 'أدوات تقوّي شكل متجرك وتوحّد ألوانه.', pro: 'هويتك جاهزة، نركّز على التسويق.' }[A.design] || 'هوية متجرك وتصاميمه.' },
+      marketing: { skip: haveN === 3, note: haveN ? 'نجهّز حساباتك ونبدأ المحتوى اللي يجيب أول عملائك.' : 'نساعدك تفتح أول حساب ونبدأ المحتوى.' },
+      tools:     { skip: false, note: 'حاسبات وقوالب وأدوات تسهّل شغلك اليومي.' }
+    };
+
+    $('heroSub').textContent = 'كل قسم فيه خطوات واضحة تأخذك من الفكرة لين أول طلب.';
+
+    const box = $('cards');
+    PAGES.forEach((p, i) => {
+      const info = INFO[p.id] || { skip: false, note: '' };
+      const a = document.createElement('a');
+      a.href = p.href;
+      a.className = 'card' + (info.skip ? ' skip' : '');
+      const ico = p.logo
+        ? '<img src="' + p.logo + '" alt="">'
+        : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' + (p.icon || '') + '</svg>';
+      a.innerHTML = '<div class="top"><span class="ico">' + ico + '</span><span class="tag"></span></div><h2></h2><p></p>' + ARROW;
+      if (p.logo) a.querySelector('.ico img').alt = p.title;
+      a.querySelector('.tag').textContent = info.skip ? 'تعرفها ✓' : String(i + 1).padStart(2, '0');
+      a.querySelector('h2').textContent = p.title;
+      a.querySelector('p').textContent = info.note;
+      box.appendChild(a);
+    });
+
+    // support countdown
+    const start = act.at ? new Date(act.at).getTime() : NaN;
+    if (!isNaN(start)) {
+      const left = Math.max(0, 30 - Math.floor((Date.now() - start) / 86400000));
+      $('supportTxt').textContent = left > 0 ? 'باقي ' + left + ' يوم من المتابعة' : 'انتهت مدة المتابعة، وتقدر تتواصل معنا لأي استفسار';
+    }
+  </script>
+  <script src="/js/theme-common.js"></script>
+</body>
+</html>

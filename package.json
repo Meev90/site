@@ -1,0 +1,18 @@
+{
+  "name": "falk-site",
+  "version": "1.0.0",
+  "private": true,
+  "description": "FirsBi — موقع ثابت + تفعيل سيريال",
+  "main": "server/index.js",
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node server/index.js"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.120.0",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "express-rate-limit": "^7.5.0",
+    "multer": "^2.5.0"
+  }
+}

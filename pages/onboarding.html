@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <script>(function(){document.documentElement.setAttribute('data-force-theme','light');document.documentElement.setAttribute('data-theme','light');})();</script>
+  <title>تعرّفنا عليك | FirsBi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/theme-common.css">
+  <style>
+    :root {
+      --bg: #F9F7F2; --surface: #FFFFFF; --text: #0A0A0A; --text-muted: #6B6B6B;
+      --border: #E4E0D8; --primary: #111111; --accent: #8ccff2; --accent-soft: rgba(140,207,242,.22);
+      --accent-ink: #3D84A8; --success: #2F6B4F; --error: #BD102B;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { -webkit-text-size-adjust: 100%; overflow-x: clip; }
+    body {
+      font-family: "Cairo", "Segoe UI", Tahoma, Arial, sans-serif; background: var(--bg); color: var(--text);
+      min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; overflow-x: clip; line-height: 1.7;
+    }
+    button, input { font-family: inherit; font-weight: 600; }
+    :focus-visible { outline: 2px solid var(--accent-ink); outline-offset: 2px; border-radius: 8px; }
+
+    /* ===== logo ===== */
+    .logo { display: flex; justify-content: center; padding: calc(28px + env(safe-area-inset-top, 0px)) 20px 0; }
+    .logo img { display: block; width: auto; height: auto; max-width: min(150px, 40vw); max-height: 44px; }
+    @media (min-width: 900px) { .logo img { max-height: 52px; } }
+
+    /* ===== layout ===== */
+    .dash-main { flex: 1; width: 100%; display: flex; align-items: center; justify-content: center; padding: clamp(24px,5vw,56px) 24px calc(clamp(32px,6vw,72px) + env(safe-area-inset-bottom, 0px)); }
+    .col { width: min(600px, 100%); margin-block: auto; }
+    .view[hidden] { display: none; }
+    .num { font-variant-numeric: tabular-nums; }
+
+    /* progress */
+    .pg-top { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 10px; font-size: .85rem; color: var(--text-muted); }
+    .pg-line { height: 2px; background: var(--border); border-radius: 2px; overflow: hidden; margin-bottom: clamp(32px,6vw,52px); }
+    .pg-line i { display: block; height: 100%; width: 0; background: var(--text); transition: width .5s cubic-bezier(.22,1,.36,1); }
+
+    /* question */
+    .q, .res > h1, .res > .lead { text-align: center; }
+    .q .list { text-align: start; }
+    .res > .lead { margin-inline: auto; max-width: 30em; }
+    .q.enter { animation: rise .4s cubic-bezier(.22,1,.36,1) both; }
+    @keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+    .q h1 { font-size: clamp(1.9rem,4.6vw,2.8rem); font-weight: 700; line-height: 1.3; letter-spacing: -.01em; }
+    .lead { margin-top: 10px; font-size: 1.02rem; color: var(--text-muted); line-height: 1.8; }
+    .list { margin-top: clamp(24px,4vw,36px); border-top: 1px solid var(--border); }
+    .row { display: flex; align-items: center; gap: 16px; width: 100%; min-height: 72px; padding: 14px 2px; text-align: start; color: var(--text); background: none; border: none; border-bottom: 1px solid var(--border); cursor: pointer; transition: padding .25s ease; }
+    .row:hover { padding-inline-start: 10px; }
+    .row .k { flex: none; width: 1.4em; font-size: .85rem; font-weight: 400; color: var(--text-muted); }
+    .row .t { flex: 1; min-width: 0; }
+    .row .t b { display: block; font-size: 1.12rem; font-weight: 600; line-height: 1.5; }
+    .row .t small { display: block; font-size: .88rem; font-weight: 400; color: var(--text-muted); line-height: 1.5; }
+    .row .r { flex: none; width: 22px; height: 22px; display: grid; place-items: center; border: 1.5px solid #CFC9BE; border-radius: 50%; transition: all .2s ease; }
+    .row .r svg { width: 12px; height: 12px; opacity: 0; color: #fff; }
+    .row:hover .r { border-color: var(--text); }
+    .row[aria-pressed="true"] .r { background: var(--text); border-color: var(--text); }
+    .row[aria-pressed="true"] .r svg { opacity: 1; }
+
+    /* social */
+    .srow { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding: 16px 2px; border-bottom: 1px solid var(--border); }
+    .srow b { font-size: 1.08rem; font-weight: 600; }
+    .seg { display: inline-flex; gap: 4px; padding: 3px; background: #EFECE5; border-radius: 999px; }
+    .seg button { min-width: 62px; min-height: 36px; padding: 0 16px; font-size: .9rem; color: var(--text-muted); background: none; border: none; border-radius: 999px; cursor: pointer; transition: all .2s ease; }
+    .seg button[aria-pressed="true"] { color: var(--text); background: var(--surface); box-shadow: 0 1px 3px rgba(0,0,0,.1); }
+    .handle { display: none; flex: 0 0 100%; height: 44px; padding: 0 2px; font-size: 1rem; color: var(--text); background: none; border: none; border-bottom: 1.5px solid var(--text); direction: ltr; text-align: left; }
+    .handle.show { display: block; }
+    .handle:focus { outline: none; border-color: var(--accent-ink); }
+    .handle::placeholder { color: #B9B4A9; }
+
+    /* actions */
+    .hint { min-height: 1.5em; margin-top: 16px; text-align: center; font-size: .9rem; color: var(--error); }
+    .actions { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; margin-top: 8px; }
+    .btn { min-height: 54px; min-width: min(260px, 100%); padding: 0 30px; font-size: 1rem; color: #fff; background: var(--primary); border: none; border-radius: 999px; cursor: pointer; transition: background .2s ease, transform .15s ease; }
+    .btn:hover { background: #000; }
+    .btn:active { transform: scale(.98); }
+    .btn[hidden] { display: none; }
+    .link { min-height: 44px; padding: 0; font-size: .95rem; color: var(--text-muted); background: none; border: none; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; }
+    .link:hover { color: var(--text); }
+    .link[hidden] { display: none; }
+    .kbd { margin-top: 22px; text-align: center; font-size: .8rem; color: #A8A399; }
+    @media (hover: none) { .kbd { display: none; } }
+
+    /* result */
+    .res h1 { font-size: clamp(1.9rem,4.6vw,2.8rem); font-weight: 700; line-height: 1.3; letter-spacing: -.01em; }
+    .res .list { margin-top: 30px; }
+    .step { display: flex; align-items: flex-start; gap: 18px; padding: 22px 2px; border-bottom: 1px solid var(--border); animation: rise .5s cubic-bezier(.22,1,.36,1) both; }
+    .step .n { flex: none; width: 1.6em; padding-top: 3px; font-size: .9rem; color: var(--text-muted); }
+    .step .c { flex: 1; min-width: 0; }
+    .step .c b { display: block; font-size: 1.15rem; font-weight: 600; line-height: 1.5; }
+    .step .c p { margin-top: 2px; font-size: .94rem; color: var(--text-muted); line-height: 1.75; }
+    .step .s { flex: none; padding-top: 4px; font-size: .82rem; color: var(--text-muted); white-space: nowrap; }
+    .step.go .n { color: var(--text); font-weight: 700; }
+    .step.go .s { color: var(--accent-ink); font-weight: 700; }
+    .step.skip .c b { color: var(--text-muted); font-weight: 400; text-decoration: line-through; text-decoration-color: #CFC9BE; }
+    .step.skip .c p { display: none; }
+    .step.skip .s { color: var(--success); }
+    /* prep loading */
+    .prep {
+      position: fixed; inset: 0; z-index: 40;
+      display: grid; place-items: center; padding: 24px;
+      background: var(--bg); color: var(--text);
+    }
+    .prep[hidden] { display: none; }
+    .prep-inner { width: min(420px, 100%); text-align: center; }
+    .prep-title {
+      font-size: clamp(1.1rem, 2.4vw, 1.25rem); font-weight: 700; line-height: 1.7;
+      min-height: 1.7em; transition: opacity .35s ease;
+    }
+    .prep-sub {
+      margin-top: 6px; font-size: clamp(.95rem, 2vw, 1.05rem); font-weight: 400;
+      color: var(--text-muted); line-height: 1.7; min-height: 1.7em; transition: opacity .35s ease;
+    }
+    .prep-title.is-fading, .prep-sub.is-fading { opacity: 0; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .q.enter { animation: none; }
+      .pg-line i, .row, .prep-title, .prep-sub { transition: none; }
+      .prep-title.is-fading, .prep-sub.is-fading { opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+<div class="logo" id="pageLogo"><img src="/images/brand/logoo.png?v=3" alt="شعار الموقع"></div>
+
+  <main class="dash-main" aria-label="محتوى اللوحة">
+
+    <section class="col view" id="viewOb" hidden>
+      <div class="pg-top"><span class="num" id="pgNum"></span><span id="pgName"></span></div>
+      <div class="pg-line" role="progressbar" aria-label="التقدم" aria-valuemin="0" aria-valuemax="4" id="pgBar"><i id="pgFill"></i></div>
+      <div class="q" id="q">
+        <h1 id="qTitle"></h1>
+        <p class="lead" id="qLead"></p>
+        <div class="list" id="qOpts"></div>
+      </div>
+      <p class="hint" id="hint" role="status"></p>
+      <div class="actions">
+        <button class="btn" id="btnNext" type="button" hidden>جهّز مساري</button>
+        <button class="link" id="btnBack" type="button" hidden>رجوع</button>
+      </div>
+      <p class="kbd" id="kbd">تقدر تختار بالأرقام من لوحة المفاتيح</p>
+    </section>
+
+  </main>
+
+  <div class="prep" id="prep" hidden>
+    <div class="prep-inner" aria-live="polite">
+      <p class="prep-title" id="prepTitle">نجهّز مسارك</p>
+      <p class="prep-sub" id="prepSub">نرتّب لك الخطوات الحين</p>
+    </div>
+  </div>
+
+
+
+  <script>
+    const ONBOARD_KEY = 'falkOnboarding';
+    const $ = id => document.getElementById(id);
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const allowEdit = /edit=1/.test(location.search);
+
+    function getDeviceId() {
+      try {
+        let id = localStorage.getItem('falkDeviceId');
+        if (!id) {
+          id = (crypto.randomUUID && crypto.randomUUID()) ||
+            ('dev-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 10));
+          localStorage.setItem('falkDeviceId', id);
+        }
+        return id;
+      } catch (e) {
+        return '';
+      }
+    }
+
+    function isActivatedLocally() {
+      try {
+        const a = JSON.parse(localStorage.getItem('falkActivation') || 'null');
+        return !!(a && a.ok);
+      } catch (e) {
+        return false;
+      }
+    }
+
+    function readOb() {
+      try { return JSON.parse(localStorage.getItem(ONBOARD_KEY) || 'null'); }
+      catch (e) { return null; }
+    }
+
+    function saveOb(done, answersData) {
+      try {
+        localStorage.setItem(ONBOARD_KEY, JSON.stringify({
+          done: !!done,
+          at: new Date().toISOString(),
+          answers: answersData
+        }));
+      } catch (e) {}
+    }
+
+    function markOnboardedLocal(answersData) {
+      const prev = readOb();
+      saveOb(true, answersData || (prev && prev.answers) || {});
+    }
+
+    // ===== gate =====
+    if (!isActivatedLocally()) {
+      location.replace('/index.html');
+    } else {
+      fetch('/api/status', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ deviceId: getDeviceId() })
+      })
+        .then(r => r.json())
+        .then(d => {
+          if (!d || !d.activated) {
+            try { localStorage.removeItem('falkActivation'); } catch (e) {}
+            location.replace('/index.html');
+            return;
+          }
+          if (d.onboarded && !allowEdit) {
+            markOnboardedLocal();
+            location.replace('/dashboard.html');
+          }
+        })
+        .catch(function () {});
+    }
+
+    // ===== questions =====
+    const SOCIALS = { snapchat: 'سناب شات', instagram: 'إنستغرام', tiktok: 'تيك توك' };
+    const CHECKSVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+    const ST = [
+      { key: 'freelance', name: 'الوثيقة', title: 'هل أصدرت وثيقة عمل حر؟', lead: 'الوثيقة تخلي متجرك نظامي وموثوق عند العملاء.',
+        opts: [['yes', 'نعم، عندي', 'جاهزة وأقدر أستخدمها'], ['no', 'لا، للحين', 'نبدأ معك بإصدارها']] },
+      { key: 'salla', name: 'سلة', title: 'كم تعرف منصة سلة؟', lead: 'عشان نعرف من وين نبدأ معك داخل المتجر.',
+        opts: [['beginner', 'مبتدئ', 'أول مرة أفتح متجر'], ['mid', 'متوسط', 'جربتها وأعرف الأساسيات'], ['pro', 'محترف', 'أديرها بثقة']] },
+      { key: 'design', name: 'التصميم', title: 'وش مستواك في التصميم؟', lead: 'كانفا، فوتوشوب، أو اليستريتور.',
+        opts: [['beginner', 'مبتدئ', 'ما صممت قبل'], ['mid', 'متوسط', 'أصمم أشياء بسيطة'], ['pro', 'محترف', 'أصمم هويتي بنفسي']] },
+      { key: 'social', name: 'التواصل', title: 'هل لمتجرك حسابات تواصل؟', lead: 'اللي عندك نربطه بمسارك، واللي ما عندك نساعدك تفتحه.' }
+    ];
+    const TOTAL = ST.length;
+
+    let step = 0;
+    let finishing = false;
+    let answers = {
+      freelance: null,
+      salla: null,
+      design: null,
+      social: {
+        snapchat: { has: null, handle: '' },
+        instagram: { has: null, handle: '' },
+        tiktok: { has: null, handle: '' }
+      }
+    };
+
+    const setHint = t => { $('hint').textContent = t || ''; };
+    const socialValid = () => Object.values(answers.social).every(s => s.has !== null && (s.has !== 'yes' || s.handle));
+    const pad = n => String(n).padStart(2, '0');
+
+    function setProgress(done) {
+      $('pgFill').style.width = (done / TOTAL * 100) + '%';
+      $('pgBar').setAttribute('aria-valuenow', done);
+    }
+
+    function showStep(animate) {
+      const s = ST[step];
+      $('pgNum').textContent = pad(step + 1) + ' / ' + pad(TOTAL);
+      $('pgName').textContent = s.name;
+      setProgress(step + 1);
+      $('qTitle').textContent = s.title;
+      $('qLead').textContent = s.lead;
+      const q = $('q');
+      if (animate !== false && !reduceMotion) {
+        q.classList.remove('enter');
+        void q.offsetWidth;
+        q.classList.add('enter');
+      }
+      const box = $('qOpts');
+      box.innerHTML = '';
+
+      if (s.key !== 'social') {
+        s.opts.forEach(([val, title, desc], i) => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'row';
+          b.dataset.i = i;
+          b.setAttribute('aria-pressed', answers[s.key] === val ? 'true' : 'false');
+          b.innerHTML = '<span class="k num"></span><span class="t"><b></b><small></small></span><span class="r">' + CHECKSVG + '</span>';
+          b.querySelector('.k').textContent = i + 1;
+          b.querySelector('b').textContent = title;
+          b.querySelector('small').textContent = desc;
+          b.addEventListener('click', () => choose(s.key, val, b));
+          box.appendChild(b);
+        });
+        $('btnNext').hidden = true;
+        $('kbd').hidden = false;
+      } else {
+        Object.entries(SOCIALS).forEach(([key, name]) => {
+          const st = answers.social[key];
+          const row = document.createElement('div');
+          row.className = 'srow';
+          row.innerHTML = '<b></b><div class="seg"><button type="button" data-v="yes">عندي</button><button type="button" data-v="no">ما عندي</button></div>' +
+            '<input class="handle" type="text" placeholder="@username" autocomplete="off" spellcheck="false">';
+          row.querySelector('b').textContent = name;
+          const input = row.querySelector('input');
+          input.setAttribute('aria-label', 'حساب ' + name);
+          input.value = st.handle || '';
+          const sync = () => {
+            row.querySelectorAll('[data-v]').forEach(b => b.setAttribute('aria-pressed', st.has === b.dataset.v ? 'true' : 'false'));
+            input.classList.toggle('show', st.has === 'yes');
+          };
+          row.querySelectorAll('[data-v]').forEach(b => b.addEventListener('click', () => {
+            st.has = b.dataset.v;
+            if (st.has !== 'yes') { st.handle = ''; input.value = ''; }
+            setHint('');
+            sync();
+            if (st.has === 'yes') setTimeout(() => input.focus(), 50);
+          }));
+          input.addEventListener('input', () => { st.handle = input.value.trim(); setHint(''); });
+          sync();
+          box.appendChild(row);
+        });
+        $('btnNext').hidden = false;
+        $('kbd').hidden = true;
+      }
+      $('btnBack').hidden = step === 0;
+      setHint('');
+    }
+
+    function choose(key, val, btn) {
+      answers[key] = val;
+      setHint('');
+      saveOb(false, answers);
+      $('qOpts').querySelectorAll('.row').forEach(o => o.setAttribute('aria-pressed', o === btn ? 'true' : 'false'));
+      setTimeout(() => { step++; showStep(); }, reduceMotion ? 0 : 320);
+    }
+
+    document.addEventListener('keydown', e => {
+      if ($('viewOb').hidden || finishing || ST[step].key === 'social') return;
+      if (e.target && e.target.tagName === 'INPUT') return;
+      const b = $('qOpts').querySelector('.row[data-i="' + (Number(e.key) - 1) + '"]');
+      if (b) b.click();
+    });
+
+    function storeNameFromDraft() {
+      try {
+        const d = JSON.parse(localStorage.getItem('storeDraft') || 'null');
+        return (d && d.name) ? String(d.name).trim() : '';
+      } catch (e) { return ''; }
+    }
+
+    async function saveOnboardingToServer() {
+      const social = {};
+      const handles = {};
+      Object.keys(SOCIALS).forEach(key => {
+        const st = answers.social[key] || {};
+        social[key] = st.has;
+        handles[key] = st.handle || '';
+      });
+      const res = await fetch('/api/onboarding', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          deviceId: getDeviceId(),
+          storeName: storeNameFromDraft(),
+          social,
+          handles
+        })
+      });
+      let data = {};
+      try { data = await res.json(); } catch (e) {}
+      if (!res.ok || !data.ok) {
+        throw new Error((data && data.message) || 'save_failed');
+      }
+      return data;
+    }
+
+    $('btnBack').addEventListener('click', () => {
+      if (finishing || step === 0) return;
+      step--;
+      showStep();
+    });
+
+    $('btnNext').addEventListener('click', async () => {
+      if (finishing) return;
+      if (!socialValid()) {
+        setHint('جاوب على كل المنصات، واكتب اسم الحساب إذا اخترت نعم.');
+        return;
+      }
+
+      finishing = true;
+      $('btnNext').disabled = true;
+      setHint('');
+      saveOb(true, answers);
+
+      try {
+        await saveOnboardingToServer();
+        runPrep();
+      } catch (e) {
+        finishing = false;
+        $('btnNext').disabled = false;
+        saveOb(false, answers);
+        setHint('ما حفظنا إجاباتك. تأكد إن السيرفر شغال وجرّب مرة ثانية.');
+      }
+    });
+
+    // ===== prep → dashboard =====
+    const PREP_LINES = [
+      { title: 'نجهّز مسارك', sub: 'نرتّب لك الخطوات الحين' },
+      { title: 'نضبط الأولويات', sub: 'حسب إجاباتك' },
+      { title: 'مسارك صار جاهز', sub: 'ثواني ونودّيك للوحة' }
+    ];
+    let prepTimer = null;
+    let prepFadeTimer = null;
+
+    function clearPrepTimers() {
+      if (prepTimer) { clearTimeout(prepTimer); prepTimer = null; }
+      if (prepFadeTimer) { clearTimeout(prepFadeTimer); prepFadeTimer = null; }
+    }
+
+    function runPrep() {
+      clearPrepTimers();
+      $('viewOb').hidden = true;
+      const logo = $('pageLogo');
+      if (logo) logo.hidden = true;
+      $('prep').hidden = false;
+
+      let i = 0;
+      const title = $('prepTitle');
+      const sub = $('prepSub');
+      const apply = () => {
+        title.textContent = PREP_LINES[i].title;
+        sub.textContent = PREP_LINES[i].sub;
+        title.classList.remove('is-fading');
+        sub.classList.remove('is-fading');
+      };
+      apply();
+
+      const holdMs = reduceMotion ? 350 : 1000;
+      const fadeMs = reduceMotion ? 0 : 280;
+
+      const cycle = () => {
+        i += 1;
+        if (i >= PREP_LINES.length) {
+          prepTimer = setTimeout(() => { location.replace('/dashboard.html'); }, reduceMotion ? 150 : 450);
+          return;
+        }
+        if (reduceMotion) {
+          apply();
+          prepTimer = setTimeout(cycle, holdMs);
+          return;
+        }
+        title.classList.add('is-fading');
+        sub.classList.add('is-fading');
+        prepFadeTimer = setTimeout(() => {
+          apply();
+          prepTimer = setTimeout(cycle, holdMs);
+        }, fadeMs);
+      };
+
+      prepTimer = setTimeout(cycle, holdMs);
+    }
+
+    const existing = readOb();
+    if (existing && existing.answers && !existing.done) {
+      answers = Object.assign(answers, existing.answers);
+      if (existing.answers.social) {
+        answers.social = Object.assign(answers.social, existing.answers.social);
+      }
+    }
+    $('viewOb').hidden = false;
+    showStep(false);
+  </script>
+  <script src="/js/theme-common.js"></script>
+</body>
+</html>

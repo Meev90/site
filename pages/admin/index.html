@@ -1,0 +1,1044 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <script>(function(){document.documentElement.setAttribute('data-force-theme','light');document.documentElement.setAttribute('data-theme','light');})();</script>
+  <title>لوحة الإدارة | FirsBi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body>
+  <div class="ad-shell">
+    <aside class="ad-side" aria-label="قائمة الإدارة">
+      <div class="ad-brand">
+        <img src="/images/brand/logoo.png?v=3" alt="FirsBi">
+        <div><b>FirsBi</b><small>مركز التشغيل</small></div>
+      </div>
+      <nav class="ad-nav" id="sideNav"></nav>
+      <div class="ad-side-foot">
+        <div>
+          <div class="who" id="whoEmail"></div>
+          <span class="role" id="whoRole"></span>
+        </div>
+        <button type="button" id="logoutBtn">تسجيل خروج</button>
+      </div>
+    </aside>
+
+    <div class="ad-drawer" id="drawer" aria-hidden="true">
+      <div class="ad-drawer-panel">
+        <div class="ad-brand">
+          <img src="/images/brand/logoo.png?v=3" alt="FirsBi">
+          <div><b>FirsBi</b><small>مركز التشغيل</small></div>
+        </div>
+        <nav class="ad-nav" id="drawerNav"></nav>
+        <div class="ad-side-foot">
+          <div>
+            <div class="who" id="whoEmailMobile"></div>
+            <span class="role" id="whoRoleMobile"></span>
+          </div>
+          <button type="button" id="logoutBtnMobile">تسجيل خروج</button>
+        </div>
+      </div>
+    </div>
+
+    <main class="ad-main">
+      <div class="ad-top">
+        <div>
+          <h1 id="pageTitle">نظرة عامة</h1>
+          <p id="pageSub">ملخص التشغيل</p>
+        </div>
+        <button class="ad-menu-btn" id="menuBtn" type="button" aria-label="القائمة"><span></span></button>
+      </div>
+
+      <section class="view" id="view-overview">
+        <div class="stats" id="statsGrid"></div>
+        <div class="overview-grid">
+          <div class="panel">
+            <div class="panel-head">
+              <div><h2>أقسام اللوحة</h2></div>
+            </div>
+            <div class="overview-links" id="overviewLinks"></div>
+          </div>
+          <div class="panel">
+            <div class="panel-head">
+              <div><h2>محادثات مفتوحة</h2></div>
+              <button type="button" class="btn ghost" data-jump="chat" style="min-height:32px;padding:0 12px;font-size:.78rem">فتح الدردشة</button>
+            </div>
+            <div class="overview-list" id="overviewChats"></div>
+          </div>
+          <div class="panel">
+            <div class="panel-head">
+              <div><h2>آخر الحسابات</h2></div>
+              <button type="button" class="btn ghost" data-jump="accounts" style="min-height:32px;padding:0 12px;font-size:.78rem">كل الحسابات</button>
+            </div>
+            <div class="table-wrap"><table><thead><tr><th>الإيميل</th><th>المتجر</th><th>الحالة</th></tr></thead><tbody id="overviewAccounts"></tbody></table></div>
+          </div>
+          <div class="panel">
+            <div class="panel-head">
+              <div><h2>السيريالات</h2></div>
+              <button type="button" class="btn ghost" data-jump="serials" style="min-height:32px;padding:0 12px;font-size:.78rem">إدارة</button>
+            </div>
+            <div class="overview-list" id="overviewSerials"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="view" id="view-chat" hidden>
+        <div class="chat-layout">
+          <div class="chat-list">
+            <div class="chat-list-head"><h2>المحادثات</h2><button class="btn ghost" type="button" id="refreshChat" style="min-height:34px;padding:0 12px;font-size:.8rem">تحديث</button></div>
+            <div class="chat-items" id="chatItems"></div>
+          </div>
+          <div class="chat-room">
+            <div class="chat-room-head">
+              <div>
+                <h2 id="chatTitle">اختر محادثة</h2>
+                <p class="muted" id="chatMeta" style="font-size:.8rem"></p>
+              </div>
+              <div class="chat-room-actions">
+                <button class="btn ghost" type="button" id="reopenThreadBtn" hidden style="min-height:34px;padding:0 12px;font-size:.8rem">إعادة فتح</button>
+                <button class="btn danger" type="button" id="closeThreadBtn" hidden style="min-height:34px;padding:0 12px;font-size:.8rem">إقفال</button>
+                <button class="btn danger" type="button" id="deleteThreadBtn" hidden style="min-height:34px;padding:0 12px;font-size:.8rem">حذف</button>
+              </div>
+            </div>
+            <div class="chat-msgs" id="chatMsgs"><div class="empty">ما اخترت محادثة بعد.</div></div>
+            <div class="chat-shortcuts" id="chatShortcutsWrap" hidden>
+              <div class="chat-shortcuts-head">
+                <span>اختصارات جاهزة</span>
+                <button type="button" class="btn ghost" id="editShortcutsBtn" style="min-height:30px;padding:0 10px;font-size:.75rem">تعديل</button>
+              </div>
+              <div class="chat-shortcuts-list" id="chatShortcutsList"></div>
+            </div>
+            <form class="chat-compose" id="chatForm" hidden>
+              <label class="chat-attach" title="إرفاق صورة">
+                <input type="file" id="chatFile" accept="image/jpeg,image/png,image/webp,image/gif">
+                صورة
+              </label>
+              <input id="chatInput" maxlength="1000" placeholder="اكتب ردك..." autocomplete="off">
+              <button class="btn" type="submit">إرسال</button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <div class="sheet" id="shortcutsSheet" hidden>
+        <div class="sheet-card">
+          <div class="sheet-head">
+            <h3>تعديل اختصارات الرد</h3>
+            <button type="button" class="btn ghost" id="closeShortcutsSheet" style="min-height:34px;padding:0 12px">إغلاق</button>
+          </div>
+          <p class="muted" style="font-size:.84rem;margin-bottom:12px">عدّل النص أو العنوان. فعّل «طلب جوال» إذا تبغى العميل يكتب رقم جواله مع الرسالة.</p>
+          <div id="shortcutsEditor" class="shortcuts-editor"></div>
+          <div class="form-actions" style="margin-top:14px;gap:8px;display:flex;flex-wrap:wrap">
+            <button type="button" class="btn ghost" id="addShortcutBtn">إضافة اختصار</button>
+            <button type="button" class="btn" id="saveShortcutsBtn">حفظ الاختصارات</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal" id="deleteConfirmModal" hidden>
+        <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="deleteConfirmTitle">
+          <h3 id="deleteConfirmTitle">حذف المحادثة؟</h3>
+          <p>تحذف المحادثة نهائيًا من قاعدة البيانات؟ ما تقدر ترجعها.</p>
+          <div class="modal-actions">
+            <button type="button" class="btn ghost" id="deleteConfirmCancel">تراجع</button>
+            <button type="button" class="btn danger" id="deleteConfirmOk">حذف نهائي</button>
+          </div>
+        </div>
+      </div>
+
+      <section class="view" id="view-serials" hidden>
+        <div class="toolbar">
+          <div class="field"><label for="newCode">سيريال (اختياري)</label><input id="newCode" placeholder="يتولّد تلقائي إذا فاضي"></div>
+          <div class="field" style="flex:0 1 120px"><label for="newMax">أجهزة</label><input id="newMax" type="number" min="1" max="20" value="2"></div>
+          <div class="field" style="flex:0 0 auto;align-self:end"><label>&nbsp;</label><button class="btn" id="addSerialBtn" type="button">إضافة سيريال</button></div>
+        </div>
+        <div class="table-wrap"><table><thead><tr><th>السيريال</th><th>الحالة</th><th>أجهزة</th><th>الحساب</th><th></th></tr></thead><tbody id="serialsBody"></tbody></table></div>
+      </section>
+
+      <section class="view" id="view-accounts" hidden>
+        <div class="stats" id="accountsStats" style="margin-bottom:14px"></div>
+        <div class="table-wrap"><table><thead><tr>
+          <th>الإيميل</th><th>المتجر</th><th>تاريخ التفعيل</th><th>المتابعة</th><th>إنستغرام</th><th>سناب</th><th>تيك توك</th><th>السيريال</th><th>الحالة</th>
+        </tr></thead><tbody id="accountsBody"></tbody></table></div>
+      </section>
+
+      <section class="view" id="view-activity" hidden>
+        <div class="stats" id="activityStats" style="margin-bottom:14px"></div>
+        <div class="table-wrap"><table><thead><tr>
+          <th>الإيميل</th><th>المتجر</th><th>الحالة</th><th>المتابعة</th><th>وقت التواجد</th><th>آخر ظهور</th>
+        </tr></thead><tbody id="activityBody"></tbody></table></div>
+      </section>
+
+      <section class="view" id="view-ratings" hidden>
+        <div class="stats" id="ratingsStats" style="margin-bottom:12px"></div>
+        <div class="table-wrap"><table><thead><tr>
+          <th>التقييم</th><th>الملاحظة</th><th>الموظف</th><th>العميل</th><th>التاريخ</th>
+        </tr></thead><tbody id="ratingsBody"></tbody></table></div>
+      </section>
+
+      <section class="view" id="view-staff" hidden>
+        <div class="toolbar">
+          <div class="field"><label for="staffName">الاسم</label><input id="staffName" placeholder="مثال: سارة"></div>
+          <div class="field"><label for="staffEmail">الإيميل</label><input id="staffEmail" type="email" placeholder="staff@example.com"></div>
+          <div class="field" style="flex:0 1 140px">
+            <label for="staffRole">الصلاحية</label>
+            <select id="staffRole"><option value="support">دعم</option><option value="admin">أدمن</option></select>
+          </div>
+          <div class="field"><label for="staffPass">كلمة مرور الدخول (اختياري)</label><input id="staffPass" type="password" placeholder="إذا حساب جديد"></div>
+          <div class="field" style="flex:0 0 auto;align-self:end"><label>&nbsp;</label><button class="btn" id="addStaffBtn" type="button">إضافة موظف</button></div>
+        </div>
+        <div class="table-wrap"><table><thead><tr><th>الاسم</th><th>الإيميل</th><th>الصلاحية</th><th>الحالة</th><th></th></tr></thead><tbody id="staffBody"></tbody></table></div>
+      </section>
+
+      <section class="view" id="view-settings" hidden>
+        <form class="form-card" id="settingsForm">
+          <div class="field"><label for="supportWhatsapp">رقم واتساب الدعم</label><input id="supportWhatsapp" inputmode="tel" placeholder="9665xxxxxxx" dir="ltr"></div>
+          <div class="field"><label for="supportNote">ملاحظة تظهر في ودجت الدعم</label><textarea id="supportNote" maxlength="280" placeholder="الدعم متاح من ٩ صباحًا إلى ٩ مساءً"></textarea></div>
+          <div class="form-actions"><button class="btn" type="submit">حفظ الإعدادات</button></div>
+        </form>
+      </section>
+    </main>
+  </div>
+
+  <script src="/js/admin-common.js"></script>
+  <script>
+    (async function () {
+      if (!FalkAdmin.getToken()) { location.replace('/admin/login.html'); return; }
+      const me = await FalkAdmin.api('/me');
+      if (!me.data || !me.data.ok) { location.replace('/admin/login.html'); return; }
+
+      const role = me.data.role || 'support';
+      const isAdmin = role === 'admin';
+      const email = me.data.email || '';
+      const name = me.data.name || email;
+      document.getElementById('whoEmail').textContent = name + ' · ' + email;
+      document.getElementById('whoEmailMobile').textContent = name + ' · ' + email;
+      document.getElementById('whoRole').textContent = isAdmin ? 'أدمن' : 'دعم';
+      document.getElementById('whoRoleMobile').textContent = isAdmin ? 'أدمن' : 'دعم';
+
+      const META = {
+        overview: ['نظرة عامة', 'ملخص التشغيل'],
+        chat: ['الدردشة', 'محادثات المستخدمين المباشرة'],
+        ratings: ['التقييمات', 'تقييمات العملاء لخدمة الدعم'],
+        serials: ['السيريالات', isAdmin ? 'إنشاء وإيقاف أكواد التفعيل' : 'عرض وإضافة أكواد التفعيل'],
+        accounts: ['الحسابات', 'عرض الحسابات ومتابعة 30 يوم'],
+        activity: ['النشاط', 'عرض نشاط العملاء ووقت التواجد'],
+        staff: ['الموظفين', 'إضافة صلاحيات الدعم والإدارة'],
+        settings: ['الإعدادات', 'واتساب وملاحظة الدعم']
+      };
+
+      const STAFF_VIEWS = { chat: 1, accounts: 1, serials: 1, activity: 1, ratings: 1 };
+      const NAV = isAdmin
+        ? [
+            { g: 'تشغيل', items: [['overview','نظرة عامة'],['chat','الدردشة'],['ratings','التقييمات']] },
+            { g: 'البيانات', items: [['serials','السيريالات'],['accounts','الحسابات'],['activity','النشاط']] },
+            { g: 'الفريق', items: [['staff','الموظفين'],['settings','الإعدادات']] }
+          ]
+        : [
+            { g: 'الدعم', items: [['chat','الدردشة'],['ratings','التقييمات']] },
+            { g: 'البيانات', items: [['serials','السيريالات'],['accounts','الحسابات'],['activity','النشاط']] }
+          ];
+
+      function buildNav(el) {
+        el.innerHTML = NAV.map(function (block) {
+          return '<div class="group">' + block.g + '</div>' + block.items.map(function (it) {
+            return '<button type="button" data-view="' + it[0] + '"><span>' + it[1] + '</span>' +
+              (it[0] === 'chat' ? '<span class="badge" id="chatBadge' + (el.id === 'sideNav' ? '' : 'M') + '" hidden>0</span>' : '') +
+              '</button>';
+          }).join('');
+        }).join('');
+      }
+      buildNav(document.getElementById('sideNav'));
+      buildNav(document.getElementById('drawerNav'));
+
+      const drawer = document.getElementById('drawer');
+      let current = isAdmin ? 'overview' : 'chat';
+      let chatState = { threadId: null, lastId: 0, timer: null };
+      let shortcuts = [];
+
+      function escapeHtml(s) {
+        return String(s || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function renderShortcutChips() {
+        const list = document.getElementById('chatShortcutsList');
+        if (!list) return;
+        if (!shortcuts.length) {
+          list.innerHTML = '<span class="muted" style="font-size:.8rem">ما في اختصارات بعد.</span>';
+          return;
+        }
+        list.innerHTML = shortcuts.map(function (s, i) {
+          return '<button type="button" class="chat-chip' + (s.action === 'phone_request' ? ' is-phone' : '') +
+            '" data-i="' + i + '" title="' + escapeHtml(s.text) + '">' + escapeHtml(s.label) + '</button>';
+        }).join('');
+        list.querySelectorAll('[data-i]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const item = shortcuts[Number(btn.dataset.i)];
+            if (item) sendStaffMessage(item.text, item.action === 'phone_request' ? 'phone_request' : 'text');
+          });
+        });
+      }
+
+      async function loadShortcuts() {
+        try {
+          const { data } = await FalkAdmin.api('/chat/shortcuts');
+          if (data && data.ok) shortcuts = data.shortcuts || [];
+        } catch (e) { shortcuts = []; }
+        renderShortcutChips();
+      }
+
+      function renderShortcutsEditor() {
+        const box = document.getElementById('shortcutsEditor');
+        box.innerHTML = shortcuts.map(function (s, i) {
+          return '<div class="shortcut-edit" data-i="' + i + '">' +
+            '<div class="shortcut-edit-row">' +
+              '<input data-f="label" value="' + escapeHtml(s.label) + '" placeholder="عنوان الاختصار" maxlength="40">' +
+              '<button type="button" class="btn danger" data-del="' + i + '" style="min-height:36px;padding:0 12px;font-size:.78rem">حذف</button>' +
+            '</div>' +
+            '<textarea data-f="text" maxlength="1000" placeholder="نص الرسالة">' + escapeHtml(s.text) + '</textarea>' +
+            '<label class="check"><input type="checkbox" data-f="phone"' + (s.action === 'phone_request' ? ' checked' : '') + '> طلب رقم جوال من العميل</label>' +
+          '</div>';
+        }).join('') || '<div class="empty">أضف اختصار من الزر تحت.</div>';
+
+        box.querySelectorAll('[data-del]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            shortcuts.splice(Number(btn.dataset.del), 1);
+            renderShortcutsEditor();
+          });
+        });
+      }
+
+      function readShortcutsEditor() {
+        const rows = Array.from(document.querySelectorAll('#shortcutsEditor .shortcut-edit'));
+        return rows.map(function (row, i) {
+          return {
+            id: (shortcuts[i] && shortcuts[i].id) || ('s' + (i + 1)),
+            label: (row.querySelector('[data-f="label"]').value || '').trim(),
+            text: (row.querySelector('[data-f="text"]').value || '').trim(),
+            action: row.querySelector('[data-f="phone"]').checked ? 'phone_request' : ''
+          };
+        }).filter(function (s) { return s.label && s.text; });
+      }
+
+      async function sendStaffMessage(body, kind) {
+        if (!chatState.threadId) return;
+        const text = String(body || '').trim();
+        if (!text) return;
+        const msgKind = kind === 'phone_request' ? 'phone_request' : 'text';
+        renderChatMessages([{ id: 'tmp-' + Date.now(), sender: 'staff', body: text, kind: msgKind, at: new Date().toISOString(), _tmp: true }], true);
+        const { data } = await FalkAdmin.api('/chat/threads/' + chatState.threadId + '/messages', {
+          method: 'POST',
+          body: JSON.stringify({ body: text, kind: msgKind })
+        });
+        if (!data.ok) { FalkAdmin.toast(data.message || 'فشل الإرسال', true); return; }
+        chatState.lastId = Math.max(chatState.lastId, 0);
+        renderChatMessages([data.message], true);
+      }
+
+      document.getElementById('editShortcutsBtn').addEventListener('click', function () {
+        renderShortcutsEditor();
+        document.getElementById('shortcutsSheet').hidden = false;
+      });
+      document.getElementById('closeShortcutsSheet').addEventListener('click', function () {
+        document.getElementById('shortcutsSheet').hidden = true;
+      });
+      document.getElementById('addShortcutBtn').addEventListener('click', function () {
+        shortcuts = readShortcutsEditor();
+        shortcuts.push({ id: 's' + Date.now(), label: 'اختصار جديد', text: '', action: '' });
+        renderShortcutsEditor();
+      });
+      document.getElementById('saveShortcutsBtn').addEventListener('click', async function () {
+        const next = readShortcutsEditor();
+        if (!next.length) { FalkAdmin.toast('أضف اختصار واحد على الأقل', true); return; }
+        const { data } = await FalkAdmin.api('/chat/shortcuts', {
+          method: 'PUT',
+          body: JSON.stringify({ shortcuts: next })
+        });
+        if (!data.ok) { FalkAdmin.toast(data.message || 'فشل الحفظ', true); return; }
+        shortcuts = data.shortcuts || next;
+        renderShortcutChips();
+        document.getElementById('shortcutsSheet').hidden = true;
+        FalkAdmin.toast('تم حفظ الاختصارات');
+      });
+      loadShortcuts();
+
+      function setBadges(n) {
+        ['chatBadge', 'chatBadgeM'].forEach(function (id) {
+          const el = document.getElementById(id);
+          if (!el) return;
+          if (n > 0) { el.hidden = false; el.textContent = String(n); }
+          else el.hidden = true;
+        });
+      }
+
+      function setNav(view) {
+        document.querySelectorAll('.ad-nav button[data-view]').forEach(function (b) {
+          b.classList.toggle('is-active', b.dataset.view === view);
+        });
+      }
+
+      function showView(view) {
+        if (!META[view]) return;
+        if (!isAdmin && !STAFF_VIEWS[view]) view = 'chat';
+        current = view;
+        Object.keys(META).forEach(function (id) {
+          const el = document.getElementById('view-' + id);
+          if (el) el.hidden = id !== view;
+        });
+        document.getElementById('pageTitle').textContent = META[view][0];
+        document.getElementById('pageSub').textContent = META[view][1];
+        const main = document.querySelector('.ad-main');
+        main.classList.toggle('is-chat', view === 'chat');
+        main.classList.toggle('is-overview', view === 'overview');
+        setNav(view);
+        drawer.classList.remove('open');
+        loadView(view);
+      }
+
+      document.querySelectorAll('.ad-nav').forEach(function (nav) {
+        nav.addEventListener('click', function (e) {
+          const b = e.target.closest('button[data-view]');
+          if (b) showView(b.dataset.view);
+        });
+      });
+      document.getElementById('menuBtn').addEventListener('click', function () {
+        drawer.classList.add('open'); drawer.setAttribute('aria-hidden', 'false');
+      });
+      drawer.addEventListener('click', function (e) {
+        if (e.target === drawer) { drawer.classList.remove('open'); drawer.setAttribute('aria-hidden', 'true'); }
+      });
+      function logout() { FalkAdmin.clearSession(); location.replace('/'); }
+      document.getElementById('logoutBtn').addEventListener('click', logout);
+      document.getElementById('logoutBtnMobile').addEventListener('click', logout);
+
+      function emptyRow(cols, text) { return '<tr><td colspan="' + cols + '" class="empty">' + text + '</td></tr>'; }
+
+      async function loadOverview() {
+        // طلبات أقل = لوحة أسرع
+        const [statsRes, chatRes, serialRes] = await Promise.all([
+          FalkAdmin.api('/stats'),
+          FalkAdmin.api('/chat/threads'),
+          FalkAdmin.api('/serials')
+        ]);
+        if (!statsRes.data.ok) { FalkAdmin.toast(statsRes.data.message || 'فشل الإحصائيات', true); return; }
+        const s = statsRes.data.stats;
+        const online = s.onlineNow || 0;
+        document.getElementById('statsGrid').innerHTML =
+          '<div class="stat"><b>' + (s.openChats || 0) + '</b><span>دردشة مفتوحة</span></div>' +
+          '<div class="stat"><b>' + s.serials + '</b><span>سيريالات</span></div>' +
+          '<div class="stat"><b>' + s.accounts + '</b><span>حسابات</span></div>' +
+          '<div class="stat"><b>' + s.unused + '</b><span>سيريالات متاحة</span></div>' +
+          '<div class="stat"><b>' + online + '</b><span>متصل الآن</span></div>';
+        setBadges(s.openChats || 0);
+
+        document.getElementById('overviewLinks').innerHTML = [
+          ['chat', 'الدردشة', 'محادثات الدعم المباشرة', s.openChats || 0, true],
+          ['serials', 'السيريالات', 'إنشاء وإيقاف الأكواد', s.serials || 0, false],
+          ['accounts', 'الحسابات', 'الحسابات وحسابات التواصل', s.accounts || 0, false],
+          ['activity', 'النشاط', 'العملاء النشيطين ووقت التواجد', online, false],
+          ['staff', 'الموظفين', 'صلاحيات الأدمن والدعم', null, false],
+          ['settings', 'الإعدادات', 'واتساب وملاحظة الدعم', null, false]
+        ].map(function (it) {
+          const badge = it[3] == null ? '' :
+            '<em class="' + (it[4] && it[3] ? 'hot' : '') + '">' + it[3] + '</em>';
+          return '<button type="button" class="overview-link" data-jump="' + it[0] + '">' +
+            '<div><b>' + it[1] + '</b><span>' + it[2] + '</span></div>' + badge +
+          '</button>';
+        }).join('');
+
+        const chats = ((chatRes.data && chatRes.data.threads) || [])
+          .filter(function (t) { return t.status === 'open'; })
+          .slice(0, 5);
+        document.getElementById('overviewChats').innerHTML = chats.length
+          ? chats.map(function (t) {
+              return '<div class="overview-row"><div><b>' + (t.visitorName || t.userEmail || 'زائر') + '</b>' +
+                '<small>' + (t.topicLabel || 'محادثة') + '</small></div>' +
+                '<span class="pill ok">مفتوحة</span></div>';
+            }).join('')
+          : '<div class="empty">ما في محادثات مفتوحة.</div>';
+
+        const accounts = ((serialRes.data && serialRes.data.serials) || [])
+          .filter(function (row) { return !!row.email; })
+          .slice(0, 5);
+        document.getElementById('overviewAccounts').innerHTML = accounts.length
+          ? accounts.map(function (a) {
+              return '<tr><td>' + a.email + '</td><td>' + (a.storeName || '—') + '</td><td>' +
+                FalkAdmin.statusPill(a.status) + '</td></tr>';
+            }).join('')
+          : emptyRow(3, 'ما في حسابات بعد.');
+
+        const serials = ((serialRes.data && serialRes.data.serials) || []).slice(0, 5);
+        document.getElementById('overviewSerials').innerHTML = serials.length
+          ? serials.map(function (row) {
+              return '<div class="overview-row"><div><b><code>' + row.code + '</code></b>' +
+                '<small>' + (row.email || 'غير مستخدم') + '</small></div>' +
+                FalkAdmin.statusPill(row.status) + '</div>';
+            }).join('')
+          : '<div class="empty">ما في سيريالات.</div>';
+      }
+
+      document.getElementById('view-overview').addEventListener('click', function (e) {
+        const btn = e.target.closest('[data-jump]');
+        if (!btn) return;
+        showView(btn.dataset.jump);
+      });
+
+      async function loadSerials() {
+        const toolbar = document.querySelector('#view-serials .toolbar');
+        if (toolbar) toolbar.hidden = false;
+        const { data } = await FalkAdmin.api('/serials');
+        const body = document.getElementById('serialsBody');
+        if (!data.ok) { body.innerHTML = emptyRow(5, data.message || 'تعذّر التحميل'); return; }
+        const rows = data.serials || [];
+        if (!rows.length) { body.innerHTML = emptyRow(5, 'ما في سيريالات.'); return; }
+        body.innerHTML = rows.map(function (s) {
+          const max = s.maxUses == null ? '∞' : s.maxUses;
+          const action = !isAdmin
+            ? '<span class="muted">عرض فقط</span>'
+            : (s.disabled
+              ? '<button type="button" data-act="enable" data-code="' + s.code + '">تفعيل</button>'
+              : '<button type="button" class="bad" data-act="disable" data-code="' + s.code + '">إيقاف</button>');
+          return '<tr><td><code>' + s.code + '</code></td><td>' + FalkAdmin.statusPill(s.status) + '</td><td>' + s.deviceCount + ' / ' + max + '</td><td class="muted">' + (s.email || '—') + '</td><td><div class="row-actions">' + action + '</div></td></tr>';
+        }).join('');
+      }
+
+      document.getElementById('serialsBody').addEventListener('click', async function (e) {
+        const btn = e.target.closest('button[data-act]');
+        if (!btn || !isAdmin) return;
+        const { data } = await FalkAdmin.api('/serials/' + encodeURIComponent(btn.dataset.code), {
+          method: 'PATCH', body: JSON.stringify({ disabled: btn.dataset.act === 'disable' })
+        });
+        if (!data.ok) { FalkAdmin.toast(data.message || 'فشل', true); return; }
+        FalkAdmin.toast('تم التحديث'); loadSerials();
+      });
+
+      document.getElementById('addSerialBtn').addEventListener('click', async function () {
+        const btn = document.getElementById('addSerialBtn');
+        btn.disabled = true;
+        const { data } = await FalkAdmin.api('/serials', {
+          method: 'POST',
+          body: JSON.stringify({
+            code: document.getElementById('newCode').value.trim() || undefined,
+            maxUses: Number(document.getElementById('newMax').value || 2)
+          })
+        });
+        btn.disabled = false;
+        if (!data.ok) { FalkAdmin.toast(data.message || 'فشل', true); return; }
+        document.getElementById('newCode').value = '';
+        FalkAdmin.toast('تمت إضافة ' + data.serial.code);
+        loadSerials();
+      });
+
+      function socialCell(v) {
+        if (!v) return '<span class="muted">—</span>';
+        return '<span class="pill ok">@' + String(v).replace(/^@/, '') + '</span>';
+      }
+
+      function formatDuration(sec) {
+        sec = Number(sec) || 0;
+        if (sec < 60) return sec + ' ث';
+        if (sec < 3600) return Math.round(sec / 60) + ' د';
+        const h = Math.floor(sec / 3600);
+        const m = Math.round((sec % 3600) / 60);
+        return h + 'س' + (m ? ' ' + m + 'د' : '');
+      }
+
+      function formatDay(iso) {
+        if (!iso) return '—';
+        try {
+          const d = new Date(iso);
+          if (Number.isNaN(d.getTime())) return '—';
+          return d.toLocaleDateString('ar-SA', { year: 'numeric', month: 'short', day: 'numeric' });
+        } catch (e) { return '—'; }
+      }
+
+      function followUpPill(row) {
+        if (row.followUpDays == null && !row.accountAt) {
+          return '<span class="muted">—</span>';
+        }
+        if (row.followUpActive) {
+          const cls = row.followUpDays <= 5 ? 'pill warn' : 'pill ok';
+          return '<span class="' + cls + '">' + row.followUpDays + ' يوم</span>';
+        }
+        return '<span class="pill">انتهت</span>';
+      }
+
+      async function loadAccounts() {
+        const { data } = await FalkAdmin.api('/accounts');
+        const body = document.getElementById('accountsBody');
+        const stats = document.getElementById('accountsStats');
+        if (!data.ok) {
+          body.innerHTML = emptyRow(9, data.message || 'تعذّر');
+          if (stats) stats.innerHTML = '';
+          return;
+        }
+        const rows = data.accounts || [];
+        const activeFu = rows.filter(function (a) { return a.followUpActive; }).length;
+        const ended = rows.filter(function (a) { return a.followUpExpired; }).length;
+        if (stats) {
+          stats.innerHTML =
+            '<div class="stat"><b>' + rows.length + '</b><span>حسابات</span></div>' +
+            '<div class="stat"><b>' + activeFu + '</b><span>تحت المتابعة</span></div>' +
+            '<div class="stat"><b>' + ended + '</b><span>انتهت المتابعة</span></div>' +
+            '<div class="stat"><b>30</b><span>يوم لكل تفعيل</span></div>';
+        }
+        body.innerHTML = rows.length ? rows.map(function (a) {
+          const s = a.social || {};
+          return '<tr>' +
+            '<td>' + a.email + '</td>' +
+            '<td>' + (a.storeName || '—') + '</td>' +
+            '<td class="muted">' + formatDay(a.accountAt) + '</td>' +
+            '<td>' + followUpPill(a) + '</td>' +
+            '<td>' + socialCell(s.instagram) + '</td>' +
+            '<td>' + socialCell(s.snapchat) + '</td>' +
+            '<td>' + socialCell(s.tiktok) + '</td>' +
+            '<td><code>' + a.serial + '</code></td>' +
+            '<td>' + FalkAdmin.statusPill(a.status) + '</td>' +
+          '</tr>';
+        }).join('') : emptyRow(9, 'ما في حسابات.');
+      }
+
+      async function loadActivity() {
+        const { data } = await FalkAdmin.api('/activity');
+        const body = document.getElementById('activityBody');
+        const stats = document.getElementById('activityStats');
+        if (!data.ok) {
+          body.innerHTML = emptyRow(6, data.message || 'تعذّر');
+          stats.innerHTML = '';
+          return;
+        }
+        const s = data.summary || {};
+        stats.innerHTML =
+          '<div class="stat"><b>' + (s.onlineNow || 0) + '</b><span>متصل الآن</span></div>' +
+          '<div class="stat"><b>' + (s.activeToday || 0) + '</b><span>نشط اليوم</span></div>' +
+          '<div class="stat"><b>' + (s.followUpNow || 0) + '</b><span>تحت المتابعة</span></div>' +
+          '<div class="stat"><b>' + (s.totalHours || 0) + '</b><span>ساعات تواجد</span></div>';
+        const rows = data.activity || [];
+        body.innerHTML = rows.length ? rows.map(function (r) {
+          const st = r.online
+            ? '<span class="pill ok">متصل</span>'
+            : (r.seenToday ? '<span class="pill warn">اليوم</span>' : '<span class="pill">غير نشط</span>');
+          return '<tr>' +
+            '<td>' + r.email + '</td>' +
+            '<td>' + (r.storeName || '—') + '</td>' +
+            '<td>' + st + '</td>' +
+            '<td>' + followUpPill(r) + '</td>' +
+            '<td>' + formatDuration(r.activeSeconds) + '</td>' +
+            '<td class="muted">' + (r.lastSeenAt ? FalkAdmin.fmtDate(r.lastSeenAt) : '—') + '</td>' +
+          '</tr>';
+        }).join('') : emptyRow(6, 'ما في نشاط بعد.');
+      }
+
+      function starsText(n) {
+        n = Number(n) || 0;
+        return '★'.repeat(n) + '☆'.repeat(Math.max(0, 5 - n)) + ' (' + n + ')';
+      }
+
+      async function loadRatings() {
+        const { data } = await FalkAdmin.api('/ratings');
+        const body = document.getElementById('ratingsBody');
+        const stats = document.getElementById('ratingsStats');
+        if (!data.ok) {
+          body.innerHTML = emptyRow(5, data.message || 'تعذّر');
+          stats.innerHTML = '';
+          return;
+        }
+        const s = data.summary || {};
+        stats.innerHTML =
+          '<div class="stat"><b>' + (s.count || 0) + '</b><span>تقييمات</span></div>' +
+          '<div class="stat"><b>' + (s.avg || 0) + '</b><span>متوسط النجوم</span></div>';
+        const rows = data.ratings || [];
+        body.innerHTML = rows.length ? rows.map(function (r) {
+          return '<tr>' +
+            '<td>' + starsText(r.rating) + '</td>' +
+            '<td>' + (r.note ? escapeHtml(r.note) : '<span class="muted">—</span>') + '</td>' +
+            '<td>' + (r.staffEmail || '—') + '</td>' +
+            '<td>' + (r.visitorName || r.userEmail || 'زائر') + '</td>' +
+            '<td class="muted">' + FalkAdmin.fmtDate(r.at) + '</td>' +
+          '</tr>';
+        }).join('') : emptyRow(5, 'ما في تقييمات بعد.');
+      }
+
+      async function loadStaff() {
+        const { data } = await FalkAdmin.api('/staff');
+        const body = document.getElementById('staffBody');
+        if (!data.ok) { body.innerHTML = emptyRow(5, data.message || 'تعذّر'); return; }
+        const rows = data.staff || [];
+        body.innerHTML = rows.map(function (s) {
+          const rolePill = s.role === 'admin' ? '<span class="pill info">أدمن</span>' : '<span class="pill">دعم</span>';
+          const st = s.active ? '<span class="pill ok">نشط</span>' : '<span class="pill bad">موقوف</span>';
+          const actions = s.source === 'env' ? '<span class="muted">من .env</span>' :
+            '<div class="row-actions"><button type="button" data-act="' + (s.active ? 'disable' : 'enable') + '" data-email="' + s.email + '">' + (s.active ? 'إيقاف' : 'تفعيل') + '</button></div>';
+          return '<tr><td>' + s.name + '</td><td>' + s.email + '</td><td>' + rolePill + '</td><td>' + st + '</td><td>' + actions + '</td></tr>';
+        }).join('');
+      }
+
+      document.getElementById('staffBody').addEventListener('click', async function (e) {
+        const btn = e.target.closest('button[data-act]');
+        if (!btn) return;
+        const { data } = await FalkAdmin.api('/staff/' + encodeURIComponent(btn.dataset.email), {
+          method: 'PATCH', body: JSON.stringify({ active: btn.dataset.act === 'enable' })
+        });
+        if (!data.ok) { FalkAdmin.toast(data.message || 'فشل', true); return; }
+        FalkAdmin.toast('تم التحديث'); loadStaff();
+      });
+
+      document.getElementById('addStaffBtn').addEventListener('click', async function () {
+        const btn = document.getElementById('addStaffBtn');
+        btn.disabled = true;
+        const { data } = await FalkAdmin.api('/staff', {
+          method: 'POST',
+          body: JSON.stringify({
+            name: document.getElementById('staffName').value.trim(),
+            email: document.getElementById('staffEmail').value.trim(),
+            role: document.getElementById('staffRole').value,
+            password: document.getElementById('staffPass').value
+          })
+        });
+        btn.disabled = false;
+        if (!data.ok) { FalkAdmin.toast(data.message || 'فشل', true); return; }
+        document.getElementById('staffName').value = '';
+        document.getElementById('staffEmail').value = '';
+        document.getElementById('staffPass').value = '';
+        FalkAdmin.toast('تمت إضافة الموظف');
+        loadStaff();
+      });
+
+      async function loadSettings() {
+        const { data } = await FalkAdmin.api('/settings');
+        if (!data.ok) { FalkAdmin.toast(data.message || 'فشل', true); return; }
+        document.getElementById('supportWhatsapp').value = data.settings.support_whatsapp || '';
+        document.getElementById('supportNote').value = data.settings.support_note || '';
+      }
+      document.getElementById('settingsForm').addEventListener('submit', async function (e) {
+        e.preventDefault();
+        const { data } = await FalkAdmin.api('/settings', {
+          method: 'PUT',
+          body: JSON.stringify({
+            support_whatsapp: document.getElementById('supportWhatsapp').value.trim(),
+            support_note: document.getElementById('supportNote').value.trim()
+          })
+        });
+        if (!data.ok) { FalkAdmin.toast(data.message || 'فشل', true); return; }
+        FalkAdmin.toast('تم الحفظ');
+      });
+
+      function renderChatMessages(list, append) {
+        const box = document.getElementById('chatMsgs');
+        if (!append) box.innerHTML = '';
+        if (!list.length && !append) { box.innerHTML = '<div class="empty">ما في رسائل بعد.</div>'; return; }
+        list.forEach(function (m) {
+          const numericId = typeof m.id === 'number' ? m.id : 0;
+          if (append && numericId && numericId <= chatState.lastId) return;
+          if (append && m.sender === 'staff' && !m._tmp) {
+            const temps = box.querySelectorAll('[data-tmp="1"]');
+            for (let i = 0; i < temps.length; i++) {
+              if (temps[i].dataset.body === (m.body || '')) { temps[i].remove(); break; }
+            }
+          }
+          const div = document.createElement('div');
+          div.className = 'bubble ' + (m.sender === 'staff' ? 'staff' : 'user');
+          if (m._tmp) { div.dataset.tmp = '1'; div.dataset.body = m.body || ''; }
+          if (m.kind === 'image' && m.imageUrl) {
+            const img = document.createElement('img');
+            img.src = m.imageUrl;
+            img.alt = 'صورة';
+            img.decoding = 'async';
+            img.style.cssText = 'display:block;max-width:220px;max-height:220px;border-radius:12px;object-fit:cover;cursor:zoom-in;margin-bottom:4px';
+            img.onclick = function () { window.open(m.imageUrl, '_blank', 'noopener'); };
+            div.appendChild(img);
+          } else {
+            div.appendChild(document.createTextNode(m.body || ''));
+            if (m.kind === 'phone_request') {
+              const hint = document.createElement('div');
+              hint.style.cssText = 'margin-top:6px;font-size:.78rem;opacity:.8';
+              hint.textContent = 'يظهر للعميل خانة لإدخال رقم الجوال';
+              div.appendChild(hint);
+            }
+          }
+          const t = document.createElement('time');
+          t.textContent = FalkAdmin.fmtDate(m.at);
+          div.appendChild(t);
+          box.appendChild(div);
+          if (numericId > chatState.lastId) chatState.lastId = numericId;
+        });
+        requestAnimationFrame(function () { box.scrollTop = box.scrollHeight; });
+      }
+
+      function applyThreadMeta(meta) {
+        if (!meta) return;
+        const open = meta.status === 'open';
+        document.getElementById('chatTitle').textContent = meta.visitorName || meta.userEmail || 'زائر';
+        var fuText = '';
+        if (meta.followUpActive && meta.followUpDays != null) {
+          fuText = ' · متبقي ' + meta.followUpDays + ' يوم متابعة';
+          if (meta.accountAt) fuText += ' (تفعيل ' + formatDay(meta.accountAt) + ')';
+        } else if (meta.followUpExpired) {
+          fuText = ' · انتهت المتابعة';
+        }
+        document.getElementById('chatMeta').textContent =
+          (meta.topicLabel ? meta.topicLabel + ' · ' : '') +
+          (open ? 'مفتوحة' : 'مقفلة') +
+          (meta.userEmail ? ' · ' + meta.userEmail : '') +
+          fuText +
+          ' · ' + FalkAdmin.fmtDate(meta.lastMessageAt);
+        document.getElementById('closeThreadBtn').hidden = !open;
+        document.getElementById('reopenThreadBtn').hidden = open;
+        document.getElementById('deleteThreadBtn').hidden = false;
+        document.getElementById('chatForm').hidden = !open;
+        document.getElementById('chatShortcutsWrap').hidden = !open;
+      }
+
+      async function openThread(id, meta) {
+        const same = chatState.threadId === id;
+        chatState.threadId = id;
+        if (!same) chatState.lastId = 0;
+        applyThreadMeta(meta);
+        document.querySelectorAll('.chat-item').forEach(function (el) {
+          el.classList.toggle('is-active', el.dataset.id === id);
+        });
+        if (same && document.getElementById('chatMsgs').querySelector('.bubble')) {
+          // تحديث خفيف: لا نعيد تحميل كل الرسائل
+          return;
+        }
+        const { data } = await FalkAdmin.api('/chat/threads/' + id + '/messages');
+        if (!data.ok) { FalkAdmin.toast(data.message || 'فشل', true); return; }
+        chatState.lastId = 0;
+        renderChatMessages(data.messages || [], false);
+      }
+
+      function threadsSignature(rows) {
+        return (rows || []).map(function (t) {
+          return t.id + ':' + t.status + ':' + (t.lastMessageAt || '') + ':' + (t.visitorName || '') + ':' + (t.topicLabel || '');
+        }).join('|');
+      }
+
+      function renderChatList(rows) {
+        const box = document.getElementById('chatItems');
+        const activeId = chatState.threadId;
+        if (!rows.length) {
+          box.innerHTML = '<div class="empty">ما في محادثات بعد.</div>';
+          return;
+        }
+        box.innerHTML = rows.map(function (t) {
+          var title = (t.visitorName || t.userEmail || 'زائر');
+          var topic = t.topicLabel ? ' · ' + t.topicLabel : '';
+          var badge;
+          if (t.activated && t.followUpActive && t.followUpDays != null) {
+            badge = '<span class="chat-fu' + (t.followUpDays <= 5 ? ' warn' : '') + '">' + t.followUpDays + ' يوم</span>';
+          } else if (t.activated && t.followUpExpired) {
+            badge = '<span class="chat-fu muted">انتهت</span>';
+          } else {
+            badge = '<span class="chat-fu muted">غير مفعل</span>';
+          }
+          var active = t.id === activeId ? ' is-active' : '';
+          return '<button type="button" class="chat-item' + active + '" data-id="' + t.id + '">' +
+            '<span class="chat-item-top"><b>' + escapeHtml(title) + '</b>' + badge + '</span>' +
+            '<small>' + (t.status === 'open' ? 'مفتوحة' : 'مقفلة') + topic + ' · ' + FalkAdmin.fmtDate(t.lastMessageAt) + '</small></button>';
+        }).join('');
+      }
+
+      // تفويض نقرة واحد بدل ربط مستمع لكل تحديث
+      document.getElementById('chatItems').addEventListener('click', function (e) {
+        const el = e.target.closest('.chat-item');
+        if (!el) return;
+        const t = (chatState.threads || []).find(function (x) { return x.id === el.dataset.id; });
+        if (t) openThread(el.dataset.id, t);
+      });
+
+      async function loadChat(opts) {
+        opts = opts || {};
+        const soft = !!opts.soft;
+        const { data } = await FalkAdmin.api('/chat/threads');
+        const box = document.getElementById('chatItems');
+        if (!data.ok) {
+          if (!soft) box.innerHTML = '<div class="empty">' + (data.message || 'تعذّر') + '</div>';
+          return;
+        }
+        const rows = data.threads || [];
+        chatState.threads = rows;
+        setBadges(rows.filter(function (t) { return t.status === 'open'; }).length);
+
+        const sig = threadsSignature(rows);
+        if (!(soft && chatState.listSig === sig)) {
+          chatState.listSig = sig;
+          renderChatList(rows);
+        } else {
+          // حدّث التحديد فقط بدون إعادة رسم القائمة
+          box.querySelectorAll('.chat-item').forEach(function (el) {
+            el.classList.toggle('is-active', el.dataset.id === chatState.threadId);
+          });
+        }
+
+        const activeId = chatState.threadId;
+        if (activeId) {
+          const t = rows.find(function (x) { return x.id === activeId; });
+          if (t) {
+            if (soft) applyThreadMeta(t);
+            else openThread(t.id, t);
+          } else if (!soft) {
+            chatState.threadId = null;
+            chatState.lastId = 0;
+          }
+        }
+      }
+
+      document.getElementById('refreshChat').addEventListener('click', loadChat);
+      document.getElementById('chatForm').addEventListener('submit', async function (e) {
+        e.preventDefault();
+        if (!chatState.threadId) return;
+        const input = document.getElementById('chatInput');
+        const body = input.value.trim();
+        if (!body) return;
+        input.value = '';
+        await sendStaffMessage(body, 'text');
+      });
+
+      document.getElementById('chatFile').addEventListener('change', async function () {
+        const file = this.files && this.files[0];
+        this.value = '';
+        if (!file || !chatState.threadId) return;
+        if (file.size > 4 * 1024 * 1024) {
+          FalkAdmin.toast('حجم الصورة كبير (أقصى 4 ميجا)', true);
+          return;
+        }
+        const fd = new FormData();
+        fd.append('image', file);
+        const token = FalkAdmin.getToken();
+        try {
+          const res = await fetch('/api/admin/chat/threads/' + chatState.threadId + '/upload', {
+            method: 'POST',
+            headers: token ? { Authorization: 'Bearer ' + token } : {},
+            body: fd
+          });
+          const data = await res.json();
+          if (!data.ok) {
+            FalkAdmin.toast(data.message || 'فشل رفع الصورة', true);
+            return;
+          }
+          renderChatMessages([data.message], true);
+        } catch (e) {
+          FalkAdmin.toast('فشل رفع الصورة', true);
+        }
+      });
+      document.getElementById('closeThreadBtn').addEventListener('click', async function () {
+        if (!chatState.threadId) return;
+        const { data } = await FalkAdmin.api('/chat/threads/' + chatState.threadId + '/close', { method: 'POST', body: '{}' });
+        if (!data.ok) { FalkAdmin.toast(data.message || 'فشل', true); return; }
+        FalkAdmin.toast('تم إقفال المحادثة');
+        loadChat();
+      });
+      document.getElementById('reopenThreadBtn').addEventListener('click', async function () {
+        if (!chatState.threadId) return;
+        const { data } = await FalkAdmin.api('/chat/threads/' + chatState.threadId + '/reopen', { method: 'POST', body: '{}' });
+        if (!data.ok) { FalkAdmin.toast(data.message || 'فشل إعادة الفتح', true); return; }
+        FalkAdmin.toast('تم إعادة فتح المحادثة');
+        loadChat();
+      });
+      function hideDeleteModal() {
+        document.getElementById('deleteConfirmModal').hidden = true;
+      }
+
+      async function confirmDeleteThread() {
+        const id = chatState.threadId;
+        if (!id) { hideDeleteModal(); return; }
+        hideDeleteModal();
+        const { data } = await FalkAdmin.api('/chat/threads/' + id, { method: 'DELETE' });
+        if (!data.ok) { FalkAdmin.toast(data.message || 'فشل الحذف', true); return; }
+        chatState.threadId = null;
+        chatState.lastId = 0;
+        document.getElementById('chatTitle').textContent = 'اختر محادثة';
+        document.getElementById('chatMeta').textContent = '';
+        document.getElementById('chatMsgs').innerHTML = '<div class="empty">ما اخترت محادثة بعد.</div>';
+        document.getElementById('chatForm').hidden = true;
+        document.getElementById('chatShortcutsWrap').hidden = true;
+        document.getElementById('closeThreadBtn').hidden = true;
+        document.getElementById('reopenThreadBtn').hidden = true;
+        document.getElementById('deleteThreadBtn').hidden = true;
+        FalkAdmin.toast('تم حذف المحادثة');
+        loadChat();
+      }
+
+      document.getElementById('deleteThreadBtn').addEventListener('click', function () {
+        if (!chatState.threadId) return;
+        document.getElementById('deleteConfirmModal').hidden = false;
+      });
+      document.getElementById('deleteConfirmCancel').addEventListener('click', hideDeleteModal);
+      document.getElementById('deleteConfirmOk').addEventListener('click', confirmDeleteThread);
+      document.getElementById('deleteConfirmModal').addEventListener('click', function (e) {
+        if (e.target === this) hideDeleteModal();
+      });
+
+      async function loadView(view) {
+        if (view === 'overview') return loadOverview();
+        if (view === 'chat') return loadChat();
+        if (view === 'serials') return loadSerials();
+        if (view === 'accounts') return loadAccounts();
+        if (view === 'activity') return loadActivity();
+        if (view === 'ratings') return loadRatings();
+        if (view === 'staff') return loadStaff();
+        if (view === 'settings') return loadSettings();
+      }
+
+      function setAdminTyping(on) {
+        const box = document.getElementById('chatMsgs');
+        if (!box) return;
+        let el = document.getElementById('adminTyping');
+        if (on) {
+          if (!el) {
+            el = document.createElement('div');
+            el.id = 'adminTyping';
+            el.className = 'chat-typing';
+            el.innerHTML = '<span></span><span></span><span></span>';
+          }
+          box.appendChild(el);
+          requestAnimationFrame(function () { box.scrollTop = box.scrollHeight; });
+        } else if (el) el.remove();
+      }
+
+      var adminTypingTimer = null;
+      document.getElementById('chatInput').addEventListener('input', function () {
+        if (!chatState.threadId) return;
+        if (adminTypingTimer) return;
+        adminTypingTimer = setTimeout(function () { adminTypingTimer = null; }, 900);
+        FalkAdmin.api('/chat/threads/' + chatState.threadId + '/typing', { method: 'POST', body: '{}' });
+      });
+
+      var listRefreshing = false;
+      var msgRefreshing = false;
+      setInterval(async function () {
+        if (current !== 'chat' || listRefreshing || document.hidden) return;
+        listRefreshing = true;
+        try { await loadChat({ soft: true }); } finally { listRefreshing = false; }
+      }, 10000);
+      setInterval(async function () {
+        if (current !== 'chat' || !chatState.threadId || msgRefreshing || document.hidden) return;
+        msgRefreshing = true;
+        try {
+          const { data } = await FalkAdmin.api('/chat/threads/' + chatState.threadId + '/messages?afterId=' + chatState.lastId);
+          if (!data || !data.ok) return;
+          if (data.messages && data.messages.length) renderChatMessages(data.messages, true);
+          setAdminTyping(data.typing === 'user');
+        } finally { msgRefreshing = false; }
+      }, 2500);
+      setInterval(async function () {
+        if (document.hidden) return;
+        // الشات يحدّث الشارة بنفسه؛ هنا احتياط خفيف
+        if (current === 'chat') return;
+        const m = await FalkAdmin.api('/me');
+        if (m.data && m.data.ok) setBadges(m.data.openChats || 0);
+      }, 20000);
+
+      showView(current);
+    })();
+  </script>
+</body>
+</html>

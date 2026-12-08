@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-dash-zoom>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <script>(function(){document.documentElement.setAttribute('data-force-theme','light');document.documentElement.setAttribute('data-theme','light');})();</script>
+  <title>الأدوات | FirsBi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/theme-common.css">
+  <style>
+    :root {
+      --bg: #F9F7F2; --surface: #FFFFFF; --text: #0A0A0A; --text-muted: #6B6B6B;
+      --border: #E4E0D8; --primary: #111111; --accent: #8ccff2; --accent-ink: #3D84A8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { -webkit-text-size-adjust: 100%; overflow-x: clip; scroll-behavior: smooth; }
+    body {
+      font-family: "Cairo", "Segoe UI", Tahoma, Arial, sans-serif; background: var(--bg); color: var(--text);
+      min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; overflow-x: clip; line-height: 1.7;
+    }
+    button, input, textarea { font-family: inherit; }
+    button { font-weight: 600; }
+    a { color: inherit; }
+    :focus-visible { outline: 2px solid var(--accent-ink); outline-offset: 2px; border-radius: 8px; }
+
+    .topbar {
+      position: relative; z-index: 20; width: 100%;
+      padding: calc(14px + env(safe-area-inset-top, 0px)) 20px 14px;
+      background: rgba(249,247,242,.92); border-bottom: 1px solid var(--border); backdrop-filter: blur(10px);
+    }
+    .topbar-inner {
+      display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 12px;
+      width: min(1120px, 100%); margin-inline: auto; direction: ltr;
+    }
+    .menu-btn { justify-self: start; width: 44px; height: 44px; display: grid; place-items: center; align-content: center; gap: 3px; background: none; border: none; cursor: pointer; }
+    .menu-btn span { display: block; width: 22px; height: 1.5px; background: var(--text); }
+    .brand { justify-self: center; display: grid; place-items: center; text-decoration: none; }
+    .brand img { display: block; max-width: min(160px, 42vw); height: auto; max-height: 42px; }
+    @media (min-width: 900px) { .brand img { max-height: 48px; } }
+    .top-cta { justify-self: end; display: inline-flex; align-items: center; min-height: 44px; padding: 0 4px; font-size: clamp(.82rem,1.4vw,.95rem); color: var(--text); text-decoration: none; direction: rtl; white-space: nowrap; }
+    .top-cta:hover { color: var(--accent-ink); }
+
+    .nav-overlay {
+      position: fixed; inset: 0; z-index: 1000; display: flex; flex-direction: column; width: 100%; height: 100dvh;
+      padding: calc(20px + env(safe-area-inset-top, 0px)) max(20px, calc(50vw - 560px)) calc(20px + env(safe-area-inset-bottom, 0px));
+      background: var(--bg); overflow-y: auto; overscroll-behavior: contain;
+      visibility: hidden; pointer-events: none; clip-path: inset(0 0 100%);
+    }
+    .nav-overlay.open { visibility: visible; pointer-events: auto; animation: menu-open .55s cubic-bezier(.22,1,.36,1) both; }
+    .nav-overlay.closing { visibility: visible; pointer-events: none; animation: menu-close .45s cubic-bezier(.4,0,.2,1) both; }
+    @keyframes menu-open { from { clip-path: inset(0 0 100%); } to { clip-path: inset(0); } }
+    @keyframes menu-close { from { clip-path: inset(0); } to { clip-path: inset(0 0 100%); } }
+    .nav-overlay-top { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding-bottom: 16px; border-bottom: 1px solid var(--border); font-size: .8rem; color: var(--text-muted); }
+    .nav-close { display: grid; place-items: center; min-width: 44px; min-height: 44px; margin-inline-start: auto; background: none; border: none; cursor: pointer; color: var(--text); }
+    .nav-close svg { width: 22px; height: 22px; }
+    .nav-body { flex: 1; display: grid; grid-template-columns: minmax(0,1fr); gap: 28px; padding: 24px 0; align-items: center; }
+    @media (min-width: 860px) { .nav-body { grid-template-columns: minmax(0,1.4fr) minmax(0,1fr); gap: 72px; } }
+    .nav-list { list-style: none; display: flex; flex-direction: column; justify-content: center; }
+    .nav-list a {
+      --order: 0; display: grid; grid-template-columns: auto minmax(0,1fr) auto; align-items: center; gap: 14px; padding: 6px 0;
+      color: var(--text); text-decoration: none; font-weight: 700; font-size: clamp(1.35rem,3vw,2.2rem); line-height: 1.4;
+      opacity: 0; transform: translateY(18px);
+    }
+    .nav-overlay.open .nav-list a { animation: menu-link .5s cubic-bezier(.22,1,.36,1) both; animation-delay: calc(var(--order) * 45ms + 120ms); }
+    @keyframes menu-link { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+    .nav-list a:hover, .nav-list a.active { color: var(--accent-ink); }
+    .nav-list .num { font-weight: 400; font-size: .85rem; color: var(--text-muted); min-width: 1.6em; font-variant-numeric: tabular-nums; }
+    .nav-list .menu-arrow { width: 22px; height: 22px; opacity: 0; transform: translate(4px,4px); transition: opacity .2s ease, transform .2s ease; }
+    .nav-list a:hover .menu-arrow { opacity: 1; transform: none; }
+    .nav-side { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; text-align: start; }
+    .nav-side .eyebrow-plain { font-size: 1rem; color: var(--text-muted); }
+    .nav-side h2 { font-size: clamp(1.9rem,3.8vw,3rem); line-height: 1.25; }
+    .nav-wa { color: var(--accent-ink); text-decoration: none; font-size: .95rem; }
+    .nav-wa:hover { text-decoration: underline; }
+    @media (min-width: 860px) { .nav-side { padding-inline-start: 40px; border-inline-start: 1px solid var(--border); } }
+    .nav-bottom { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 24px; padding-top: 16px; border-top: 1px solid var(--border); font-size: .82rem; color: var(--text-muted); }
+    .nav-socials { display: flex; flex-wrap: wrap; gap: 8px 18px; }
+    .nav-socials a { color: var(--text-muted); text-decoration: none; }
+    .nav-socials a:hover { color: var(--accent-ink); }
+
+    .site-foot { position: relative; z-index: 1; width: 100%; padding: 28px 20px calc(24px + env(safe-area-inset-bottom, 0px)); background: rgba(249,247,242,.92); border-top: 1px solid var(--border); }
+    .foot-inner { width: min(1120px,100%); margin-inline: auto; }
+    .foot-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 24px; padding-bottom: 20px; border-bottom: 1px solid var(--border); }
+    .foot-brand img { display: block; max-height: 36px; width: auto; max-width: 140px; }
+    .foot-links { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; font-size: .95rem; }
+    .foot-links span { color: var(--text-muted); }
+    .foot-links a { color: var(--text); text-decoration: none; }
+    .foot-links a:hover { color: var(--accent-ink); }
+    .foot-bottom { display: grid; gap: 10px; padding-top: 18px; font-size: .88rem; color: var(--text-muted); text-align: center; }
+    .foot-bottom a { color: var(--text-muted); text-decoration: none; }
+    .foot-bottom a:hover { color: var(--accent-ink); }
+    @media (min-width: 760px) {
+      .foot-bottom { grid-template-columns: 1fr auto 1fr; align-items: center; text-align: start; }
+      .foot-bottom .foot-mail { text-align: center; }
+      .foot-bottom .foot-place { text-align: end; }
+    }
+
+
+    /* ===== صفحة الأدوات ===== */
+    [hidden] { display: none !important; }
+    .dash-main { flex: 1; width: 100%; background: var(--surface); padding: clamp(40px,8vw,96px) 20px clamp(40px,7vw,88px); }
+    .page { width: min(860px, 100%); margin-inline: auto; }
+    .tt h1 { font-size: clamp(2.1rem,6.5vw,3.6rem); font-weight: 700; line-height: 1.2; letter-spacing: -.02em; }
+    .tt p { margin-top: 14px; max-width: 30em; font-size: 1.1rem; color: var(--text-muted); }
+
+    .tabs { display: flex; flex-wrap: wrap; gap: 2px 22px; margin-top: 40px; }
+    .tabs button { position: relative; min-height: 44px; padding: 0 2px; background: none; border: none; cursor: pointer; font-size: 1rem; font-weight: 600; color: var(--text-muted); transition: color .2s ease; }
+    .tabs button::after { content: ""; position: absolute; inset-inline: 0; bottom: 6px; height: 1.5px; background: var(--accent-ink); transform: scaleX(0); transition: transform .35s cubic-bezier(.22,1,.36,1); }
+    .tabs button[aria-selected="true"] { color: var(--text); }
+    .tabs button[aria-selected="true"]::after { transform: scaleX(1); }
+
+    .tl-list { list-style: none; margin-top: 12px; border-top: 1px solid var(--border); }
+    .tl { border-bottom: 1px solid var(--border); transition: opacity .35s ease; }
+    .tl-list.has-open .tl:not(.open) { opacity: .45; }
+    .tl-list.has-open .tl:not(.open):hover { opacity: .85; }
+    .th { width: 100%; display: grid; grid-template-columns: minmax(0,1fr) auto auto; align-items: center; gap: 18px; padding: 22px 4px; background: none; border: none; cursor: pointer; text-align: start; color: var(--text); }
+    .th b { display: block; font-size: clamp(1.25rem,3.4vw,1.7rem); font-weight: 600; line-height: 1.4; transition: color .25s ease; }
+    .th small { display: block; font-size: .95rem; font-weight: 400; color: var(--text-muted); }
+    .th:hover b, .tl.open .th b { color: var(--accent-ink); }
+    .tc { font-size: .85rem; font-weight: 400; color: var(--text-muted); }
+    @media (max-width: 560px) { .tc { display: none; } .th { grid-template-columns: minmax(0,1fr) auto; } }
+    .plus { position: relative; width: 22px; height: 22px; }
+    .plus::before, .plus::after { content: ""; position: absolute; inset-inline: 2px; top: 50%; height: 1.5px; background: currentColor; transition: transform .4s cubic-bezier(.22,1,.36,1); }
+    .plus::after { transform: rotate(90deg); }
+    .tl.open .plus::after { transform: rotate(0); }
+    .tpn { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows .5s cubic-bezier(.22,1,.36,1), visibility 0s .5s; }
+    .tl.open .tpn { grid-template-rows: 1fr; visibility: visible; transition-delay: 0s; }
+    .tin { min-height: 0; overflow: hidden; }
+    .tb { display: grid; gap: 22px; padding: 4px 4px 36px; }
+
+    .fs { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px,1fr)); gap: 4px 28px; }
+    .lab { display: block; font-size: .9rem; font-weight: 600; color: var(--text-muted); }
+    .fld input, .fld select, .fld textarea { width: 100%; min-height: 48px; padding: 8px 0; font: inherit; font-size: 16px; color: var(--text); background: var(--surface); border: none; border-bottom: 1px solid var(--border); border-radius: 0; }
+    .fld input:focus, .fld select:focus { outline: none; border-bottom-color: var(--accent-ink); }
+    .rs { display: grid; border-top: 1px solid var(--border); }
+    .rs > div { display: flex; align-items: baseline; justify-content: space-between; gap: 14px; padding: 13px 0; border-bottom: 1px solid var(--border); }
+    .rs span { color: var(--text-muted); font-size: .95rem; }
+    .rs b { font-weight: 600; cursor: pointer; text-align: end; }
+    .rs > div:first-child b { font-size: 1.5rem; }
+    .out { width: 100%; padding: 14px 0; font: inherit; font-size: 16px; line-height: 1.9; color: var(--text); background: none; border: none; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); resize: vertical; }
+    .note { font-size: .9rem; color: var(--text-muted); }
+    .note a { color: var(--accent-ink); }
+    .acts { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    .go { display: inline-flex; align-items: center; justify-content: center; min-height: 50px; padding: 0 30px; background: var(--text); color: var(--surface); border: none; border-radius: 999px; font-size: 1rem; cursor: pointer; text-decoration: none; transition: background .25s ease, transform .25s ease; }
+    .go:hover { background: var(--accent-ink); transform: translateY(-2px); }
+    .go:disabled { opacity: .4; pointer-events: none; }
+    .go.ghost { background: none; color: var(--text); box-shadow: inset 0 0 0 1px var(--border); gap: 10px; }
+    .go.ghost:hover { background: none; box-shadow: inset 0 0 0 1px var(--text); }
+    .dots { display: flex; flex-wrap: wrap; margin-inline: -5px; }
+    .dot { width: 44px; height: 44px; border-radius: 50%; border: 5px solid var(--surface); cursor: pointer; }
+    .dot[aria-pressed="true"] { box-shadow: 0 0 0 1.5px var(--text); }
+    input[type="color"] { width: 32px; height: 32px; padding: 0; border: none; border-radius: 50%; background: none; cursor: pointer; }
+    .qrbox { display: grid; place-items: center; min-height: 220px; }
+    .qrbox img, .qrbox canvas { width: 220px; height: 220px; border-radius: 12px; box-shadow: 0 0 0 1px var(--border); }
+    .rbout { display: flex; flex-wrap: wrap; gap: 14px; }
+    .rbout img { max-width: min(100%, 320px); max-height: 320px; border-radius: 12px; box-shadow: 0 0 0 1px var(--border); }
+    .rbout .chk { background: repeating-conic-gradient(var(--border) 0 25%, transparent 0 50%) 0 0 / 16px 16px; }
+    .pr { display: grid; grid-template-columns: auto minmax(0,1fr); align-items: center; gap: 14px; padding: 8px 0; border-bottom: 1px solid var(--border); }
+    .pr:first-child { border-top: 1px solid var(--border); }
+    .pr .sw { width: 36px; height: 36px; border-radius: 50%; box-shadow: 0 0 0 1px var(--border); }
+    .pr .cp { min-height: 44px; display: flex; justify-content: space-between; gap: 10px; background: none; border: none; cursor: pointer; color: var(--text); font-size: 1rem; text-align: start; }
+    .pr .hex { color: var(--text-muted); direction: ltr; font-variant-numeric: tabular-nums; }
+    .pick-wrap { position: relative; width: 100%; max-width: 520px; margin-inline: auto; border-radius: 16px; overflow: hidden; box-shadow: 0 0 0 1px var(--border); background: repeating-conic-gradient(var(--border) 0 25%, transparent 0 50%) 0 0 / 16px 16px; cursor: crosshair; touch-action: none; }
+    .pick-wrap canvas { display: block; width: 100%; height: auto; }
+    .pick-wrap .pin { position: absolute; width: 18px; height: 18px; margin: -9px 0 0 -9px; border: 2px solid #fff; border-radius: 50%; box-shadow: 0 0 0 1px rgba(0,0,0,.45); pointer-events: none; display: none; }
+    .pick-empty { display: grid; place-items: center; min-height: 180px; padding: 24px; text-align: center; color: var(--text-muted); font-size: .95rem; }
+
+    .back-wrap { display: flex; justify-content: center; }
+    .back-dash { display: inline-flex; align-items: center; gap: 8px; margin-top: 64px; min-height: 44px; padding: 0 4px; color: var(--text-muted); text-decoration: none; font-size: .95rem; border-bottom: 1px solid transparent; transition: color .2s ease, border-color .2s ease; }
+    .back-dash:hover { color: var(--accent-ink); border-bottom-color: var(--accent-ink); }
+    .toast { position: fixed; z-index: 1100; inset-inline: 0; bottom: calc(24px + env(safe-area-inset-bottom, 0px)); margin-inline: auto; width: max-content; max-width: 90vw; padding: 10px 20px; background: var(--text); color: var(--surface); border-radius: 999px; font-size: .95rem; opacity: 0; pointer-events: none; transition: opacity .2s ease; }
+    .toast.show { opacity: 1; }
+    @media (prefers-reduced-motion: reduce) {
+      .tpn, .plus::before, .plus::after, .tl, .go, .toast { transition: none; }
+      .nav-overlay.open { animation: none; clip-path: inset(0); }
+      .nav-overlay.closing { animation: none; clip-path: inset(0 0 100%); }
+      .nav-overlay.open .nav-list a { animation: none; opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body data-page="tools">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <button class="menu-btn" id="menuBtn" type="button" aria-label="فتح القائمة" aria-expanded="false" aria-controls="navOverlay"><span></span><span></span></button>
+      <a class="brand" href="/dashboard.html" aria-label="اللوحة"><img src="/images/brand/logoo.png?v=3" alt="شعار الموقع"></a>
+      <a class="top-cta" href="/dashboard.html">لوحة التحكم</a>
+    </div>
+  </header>
+
+  <nav class="nav-overlay" id="navOverlay" role="dialog" aria-modal="true" aria-label="قائمة الموقع" aria-hidden="true">
+    <div class="nav-overlay-top">
+      <p>FirsBi · من الفكرة إلى متجرك</p>
+      <button class="nav-close" id="navClose" type="button" aria-label="إغلاق القائمة">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <div class="nav-body">
+      <ul class="nav-list" id="navList"></ul>
+      <div class="nav-side">
+        <p class="eyebrow-plain">تحتاج مساعدة؟</p>
+        <h2>إحنا معك.</h2>
+        <a class="nav-wa" href="https://wa.me/" target="_blank" rel="noopener">تواصل واتساب ↖</a>
+      </div>
+    </div>
+    <div class="nav-bottom">
+      <p>© 2026 FirsBi</p>
+      <div class="nav-socials"><a href="#" target="_blank" rel="noopener">Instagram</a><a href="#" target="_blank" rel="noopener">Behance</a></div>
+    </div>
+  </nav>
+
+
+  <main class="dash-main">
+    <div class="page">
+      <header class="tt">
+        <h1>أدوات التاجر</h1>
+        <p>حاسبات وأدوات صغيرة تختصر عليك وقت إدارة متجرك. افتح أي أداة وابدأ.</p>
+      </header>
+      <div class="tabs" id="tabs" role="tablist" aria-label="تصنيف الأدوات"></div>
+      <ul class="tl-list" id="tl"></ul>
+      <div class="back-wrap"><a class="back-dash" href="/dashboard.html"><span aria-hidden="true">→</span> العودة إلى لوحة التحكم</a></div>
+    </div>
+  </main>
+
+<footer class="site-foot">
+    <div class="foot-inner">
+      <div class="foot-top">
+        <a class="foot-brand" href="/dashboard.html" aria-label="اللوحة"><img src="/images/brand/logoo.png?v=3" alt="شعار الموقع"></a>
+        <div class="foot-links">
+          <span>من الفكرة إلى متجرك</span>
+          <a href="#" target="_blank" rel="noopener">Instagram ↗</a>
+          <a href="#" target="_blank" rel="noopener">Behance ↗</a>
+        </div>
+      </div>
+      <div class="foot-bottom">
+        <p>© 2026 FirsBi. كل الحقوق محفوظة</p>
+        <a class="foot-mail" href="mailto:support@example.com">support@example.com</a>
+        <p class="foot-place">السعودية</p>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="/js/section-common.js"></script>
+  <script src="/js/theme-common.js"></script>
+  <script>
+
+  (function(){
+    /* ===== إعدادات تعدّلها ===== */
+    var CFG = {
+      REMOVEBG: ''   // رابط الخادم عندك الذي يستدعي remove.bg (POST، الحقل image_file) ويرجع الصورة
+    };
+    var BASES = ['#111111','#3D84A8','#2E7D5B','#C0392B','#D9822B','#7B4FA3','#8B5E3C','#D86A8F'];
+
+    var $ = function(s,r){ return (r||document).querySelector(s); }, $$ = function(s,r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); };
+    function ar(n,d){ return (isFinite(n)?n:0).toLocaleString('ar-SA',{maximumFractionDigits:d==null?2:d}); }
+    function num(s){ var x = parseFloat(String(s).replace(/[٠-٩]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'.indexOf(d);}).replace(/[,٬]/g,'').replace(/٫/g,'.').replace(/[^\d.\-]/g,'')); return isFinite(x)?x:0; }
+    function money(n){ return ar(n)+' ر.س'; }
+    function pct(n){ return ar(n,1)+'٪'; }
+    function toast(m){ var t=$('#toast'); t.textContent=m; t.classList.add('show'); clearTimeout(toast.i); toast.i=setTimeout(function(){t.classList.remove('show')},1800); }
+    function copy(txt){
+      function ok(){ toast('تم النسخ'); }
+      function fb(){ var a=document.createElement('textarea'); a.value=txt; a.style.cssText='position:fixed;opacity:0'; document.body.appendChild(a); a.select(); try{document.execCommand('copy');ok();}catch(e){toast('انسخ النص يدوياً');} a.remove(); }
+      if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(txt).then(ok,fb); } else fb();
+    }
+    function dots(el,cols,sel,cb){
+      el.innerHTML='';
+      cols.forEach(function(c){ var b=document.createElement('button'); b.type='button'; b.className='dot'; b.style.background=c; b.setAttribute('aria-label',c); b.setAttribute('aria-pressed',c.toLowerCase()===String(sel).toLowerCase()); b.onclick=function(){cb(c);}; el.appendChild(b); });
+    }
+    function toHex(r,g,b){
+      return '#'+[r,g,b].map(function(x){ return Math.max(0,Math.min(255,x|0)).toString(16).padStart(2,'0'); }).join('').toUpperCase();
+    }
+
+    /* ===== أسعار الصرف (تقريبية، تتحدث من الإنترنت إن توفر) ===== */
+    var RATES = [3.75,4.35,0.52,0.09], CODES = ['USD','EUR','CNY','TRY'], LIVE = false;
+    fetch('https://open.er-api.com/v6/latest/SAR').then(function(r){return r.json();}).then(function(j){
+      if(!j||!j.rates) return;
+      CODES.forEach(function(c,i){ if(j.rates[c]) RATES[i]=1/j.rates[c]; });
+      LIVE = true;
+      var e=$('#i-fx-cur'); if(e){ $('#i-fx-rate').value=RATES[e.value].toFixed(4); e.dispatchEvent(new Event('change',{bubbles:true})); }
+    }).catch(function(){});
+
+    /* ===== السياسات ===== */
+    function today(){ return new Date().toLocaleDateString('ar-SA-u-ca-gregory',{year:'numeric',month:'long',day:'numeric'}); }
+    function policy(v){
+      var s=v.name||'متجرنا', ct=[v.mail&&('البريد: '+v.mail), v.phone&&('جوال/واتساب: '+v.phone)].filter(Boolean).join(' — ')||'عبر قنوات التواصل في المتجر',
+          cr2=v.cr?'\nالسجل التجاري / وثيقة العمل الحر: '+v.cr:'';
+      if(v.t===0){
+        var d=Math.max(7,Math.round(v.days)), rf=Math.min(14,Math.max(1,Math.round(v.refund)));
+        return 'سياسة الاستبدال والاسترجاع — '+s+'\nآخر تحديث: '+today()+'\n\n'+
+        '١. حق الاسترجاع\nيحق لك إلغاء الطلب وإرجاع المنتج خلال '+ar(d,0)+' أيام من تاريخ استلامه دون إبداء الأسباب، بشرط إبلاغنا كتابياً عبر قنوات التواصل أدناه.\n\n'+
+        '٢. شروط قبول المنتج المرتجع\n- أن يكون بحالته الأصلية وغير مستخدم، مع غلافه وملحقاته.\n- أن يكون مرفقاً برقم الطلب أو إثبات الشراء.\n\n'+
+        '٣. المنتجات المستثناة\nلا ينطبق الاسترجاع على المنتجات المصنوعة حسب طلب العميل، والمنتجات سريعة التلف، والمنتجات الشخصية أو الصحية بعد فتحها، والمحتوى الرقمي بعد تنزيله، وذلك وفق الاستثناءات النظامية.\n\n'+
+        '٤. الاستبدال\nيمكنك طلب استبدال المنتج بمقاس أو لون أو منتج آخر خلال نفس المدة، حسب التوفر.\n\n'+
+        '٥. المنتج التالف أو المختلف عن الطلب\nإذا استلمت منتجاً تالفاً أو مختلفاً عمّا طلبته، تواصل معنا فور الاستلام وسنستبدله أو نرد قيمته، وتكلفة الشحن علينا في هذه الحالة.\n\n'+
+        '٦. تكلفة شحن المرتجع\n'+(v.pay===0?'يتحمل العميل تكلفة شحن المنتج المرتجع ما لم يكن السبب من جهتنا.':'يتحمل المتجر تكلفة شحن المنتج المرتجع.')+'\n\n'+
+        '٧. رد المبلغ\nنرد المبلغ بنفس وسيلة الدفع الأصلية خلال '+ar(rf,0)+' يوماً من إبلاغك لنا بالإلغاء، وقد نعلّق الرد حتى نستلم المنتج المرتجع أو يثبت إرساله إلينا.\n\n'+
+        '٨. التواصل\n'+ct+cr2;
+      }
+      return 'سياسة الخصوصية — '+s+'\nآخر تحديث: '+today()+'\n\nنحترم خصوصيتك ونلتزم بحماية بياناتك الشخصية وفق نظام حماية البيانات الشخصية في المملكة العربية السعودية.\n\n'+
+      '١. البيانات التي نجمعها\nالاسم، رقم الجوال، البريد الإلكتروني، عنوان التوصيل، وتفاصيل طلباتك. وقد نجمع بيانات تقنية بسيطة مثل نوع الجهاز والمتصفح لتحسين تجربتك.\n\n'+
+      '٢. كيف نستخدم بياناتك\nلمعالجة الطلبات وتوصيلها، والتواصل معك بخصوص طلبك، وتحسين خدماتنا، وإرسال عروضنا إذا وافقت على ذلك.\n\n'+
+      '٣. مشاركة البيانات\nلا نبيع بياناتك. نشاركها فقط مع الجهات اللازمة لإتمام طلبك مثل شركات الشحن وبوابات الدفع، أو عندما تطلب جهة رسمية ذلك نظاماً.\n\n'+
+      '٤. الحماية والاحتفاظ\nنتخذ إجراءات تقنية وتنظيمية لحماية بياناتك، ونحتفظ بها للمدة اللازمة لتقديم الخدمة أو التي تتطلبها الأنظمة.\n\n'+
+      '٥. حقوقك\nيحق لك طلب الاطلاع على بياناتك أو تصحيحها أو حذفها، وسحب موافقتك على الرسائل التسويقية في أي وقت.\n\n'+
+      '٦. ملفات الارتباط (الكوكيز)\nنستخدمها لتذكر سلتك وتفضيلاتك وقياس أداء المتجر، ويمكنك تعطيلها من إعدادات المتصفح.\n\n'+
+      '٧. التواصل\nلأي استفسار عن بياناتك: '+ct+cr2;
+    }
+
+    /* ===== تعريف الأدوات =====
+       حقل: [المفتاح, العنوان, القيمة الافتراضية, خيارات القائمة, شرط الظهور, نص؟, اتجاه LTR؟] */
+    var T = [
+      { id:'margin', n:'هامش الربح', d:'اعرف ربحك والسعر المناسب لهامشك المطلوب.', c:'حسابات',
+        f:[['cost','تكلفة المنتج',40],['price','سعر البيع',100],['want','الهامش المطلوب ٪',30]],
+        r:function(v){ var p=v.price-v.cost; return [['الربح للقطعة',money(p)],['هامش الربح',pct(v.price?p/v.price*100:0)],['نسبة الإضافة على التكلفة',pct(v.cost?p/v.cost*100:0)],['السعر لتحقيق الهامش المطلوب',money(v.want<100?v.cost/(1-v.want/100):0)]]; } },
+      { id:'vat', n:'حساب الضريبة', d:'أضف ضريبة القيمة المضافة أو استخرجها من السعر.', c:'حسابات',
+        f:[['a','المبلغ',100],['t','الحالة',0,['السعر قبل الضريبة','السعر شامل الضريبة']],['rate','نسبة الضريبة ٪',15]],
+        r:function(v){ var k=v.rate/100, net=v.t?v.a/(1+k):v.a, tax=net*k; return [['الإجمالي شامل الضريبة',money(net+tax)],['السعر قبل الضريبة',money(net)],['قيمة الضريبة',money(tax)]]; } },
+      { id:'net', n:'حاسبة صافي الربح', d:'مبيعاتك ناقص كل المصاريف، كم يبقى لك فعلاً.', c:'حسابات',
+        f:[['rev','إجمالي المبيعات',10000],['cogs','تكلفة البضاعة',4000],['ship','الشحن',500],['ads','الإعلانات',1500],['fee','رسوم الدفع والمنصة ٪',3],['oth','مصاريف أخرى',300]],
+        r:function(v){ var fe=v.rev*v.fee/100, tot=v.cogs+v.ship+v.ads+fe+v.oth, np=v.rev-tot; return [['صافي الربح',money(np)],['هامش الربح الصافي',pct(v.rev?np/v.rev*100:0)],['إجمالي المصاريف',money(tot)],['رسوم الدفع والمنصة',money(fe)]]; } },
+      { id:'fx', n:'تحويل العملات', d:'دولار ويورو ويوان وليرة تركية إلى ريال سعودي.', c:'حسابات',
+        f:[['a','المبلغ',100],['cur','العملة',0,['دولار أمريكي','يورو','يوان صيني','ليرة تركية']],['rate','سعر الصرف (ر.س)',RATES[0]]],
+        on:function(v,tg,b){ if(tg&&tg.id==='i-fx-cur'){ v.rate=RATES[v.cur]; $('#i-fx-rate',b).value=RATES[v.cur].toFixed(4); } },
+        r:function(v){ return [['القيمة بالريال',money(v.a*v.rate)],['سعر الصرف','١ '+['دولار','يورو','يوان','ليرة'][v.cur]+' = '+ar(v.rate,4)+' ر.س'],['المصدر',LIVE?'سعر مباشر':'سعر تقريبي، حدّثه يدوياً قبل الاعتماد عليه']]; } },
+      { id:'disc', n:'حساب الخصم', d:'السعر بعد الخصم بنسبة أو بمبلغ.', c:'عروض',
+        f:[['price','السعر الأصلي',200],['k','نوع الخصم',0,['نسبة ٪','مبلغ']],['val','قيمة الخصم',20]],
+        r:function(v){ var sv=v.k?v.val:v.price*v.val/100; return [['السعر بعد الخصم',money(v.price-sv)],['قيمة الخصم',money(sv)],['نسبة الخصم',pct(v.price?sv/v.price*100:0)]]; } },
+      { id:'dbl', n:'الخصم المزدوج', d:'خصمان متتاليان لا يجمعان، هذا هو الخصم الفعلي.', c:'عروض',
+        f:[['price','السعر الأصلي',200],['d1','الخصم الأول ٪',20],['d2','الخصم الثاني ٪',10]],
+        r:function(v){ var a=v.price*(1-v.d1/100), fin=a*(1-v.d2/100), sv=v.price-fin; return [['السعر النهائي',money(fin)],['الخصم الفعلي الكلي',pct(v.price?sv/v.price*100:0)+' ('+money(sv)+')'],['بعد الخصم الأول',money(a)],['لو جمعتهما',pct(v.d1+v.d2)+' (غير صحيح)']]; } },
+      { id:'bundle', n:'عروض الباقات (Bundle & BOGO)', d:'اشترِ وخذ مجاناً أو باقة بسعر ثابت، وتأكد أنها تربحك.', c:'عروض',
+        f:[['m','نوع العرض',0,['اشترِ وخذ مجاناً (BOGO)','باقة بسعر ثابت']],['p','سعر القطعة',100],
+           ['x','اشترِ (عدد)',2,0,function(v){return v.m===0;}],['y','وخذ مجاناً (عدد)',1,0,function(v){return v.m===0;}],
+           ['q','عدد القطع في الباقة',3,0,function(v){return v.m===1;}],['bp','سعر الباقة',250,0,function(v){return v.m===1;}],
+           ['c','تكلفة القطعة (اختياري)',0]],
+        r:function(v){ var m=v.m===0, n=m?v.x+v.y:v.q, pay=m?v.p*v.x:v.bp, full=v.p*n, sv=full-pay,
+            r=[['السعر الفعلي للقطعة',money(n?pay/n:0)],['الخصم الفعلي',pct(full?sv/full*100:0)],['يوفّر العميل',money(sv)],['إجمالي ما يدفعه',money(pay)]];
+          if(v.c>0){ var pf=pay-v.c*n; r.push(['ربحك من العرض',money(pf)],['هامش الربح',pct(pay?pf/pay*100:0)]); } return r; } },
+      { id:'carton', n:'حاسبة الكراتين', d:'كم كرتون تطلب من عدد القطع المطلوبة.', c:'حسابات',
+        f:[['need','عدد القطع المطلوبة',250],['per','عدد القطع في الكرتون',24],['price','سعر الكرتون (اختياري)',0]],
+        r:function(v){ var n=v.per>0?Math.ceil(v.need/v.per):0, tot=n*v.per; return [['عدد الكراتين',ar(n,0)],['إجمالي القطع المستلمة',ar(tot,0)],['قطع زائدة عن المطلوب',ar(Math.max(0,tot-v.need),0)],v.price>0&&['تكلفة الكراتين',money(n*v.price)]]; } },
+      { id:'qr', n:'مولد QR Code', d:'رمز لرابط متجرك أو حسابك أو واتساب، جاهز للطباعة.', c:'تصميم', x:qrx },
+      { id:'rembg', n:'حذف خلفية الصورة', d:'فرّغ خلفية صور المنتجات بضغطة.', c:'تصميم', x:rbx },
+      { id:'color', n:'كود اللون من صورة', d:'ارفع صورة، اضغط على أي مكان فيها، وخذ كود اللون.', c:'تصميم', x:colx },
+      { id:'policy', n:'مولد السياسات', d:'استبدال واسترجاع وخصوصية، بصياغة تناسب أنظمة المملكة.', c:'المتجر',
+        f:[['t','السياسة',0,['الاستبدال والاسترجاع','الخصوصية']],['name','اسم المتجر','',0,0,1],['mail','البريد الإلكتروني','',0,0,1,1],['phone','الجوال أو واتساب (اختياري)','',0,0,1,1],['cr','السجل التجاري أو وثيقة العمل الحر (اختياري)','',0,0,1],
+           ['days','مدة الاسترجاع بالأيام (٧ كحد أدنى)',7,0,function(v){return v.t===0;}],['refund','مدة رد المبلغ بالأيام (حتى ١٤)',14,0,function(v){return v.t===0;}],['pay','شحن المرتجع على',0,['العميل','المتجر'],function(v){return v.t===0;}]],
+        ta:policy, rows:14, cp:'نسخ النص', note:'نموذج استرشادي مبني على نظام حماية المستهلك ونظام حماية البيانات الشخصية، وليس استشارة قانونية. عدّله بحسب نشاطك وراجع مختصاً قبل نشره.' }
+    ];
+
+    /* ===== لوحة الحاسبات العامة ===== */
+    function panel(t,b){
+      b.innerHTML='<div class="fs">'+t.f.map(function(f){
+        var id='i-'+t.id+'-'+f[0], inp;
+        if(f[3]) inp='<select id="'+id+'">'+f[3].map(function(o,i){return '<option value="'+i+'"'+(i===f[2]?' selected':'')+'>'+o+'</option>';}).join('')+'</select>';
+        else inp='<input id="'+id+'" '+(f[5]?'type="text"':'inputmode="decimal"')+' autocomplete="off" value="'+f[2]+'"'+(f[6]?' dir="ltr"':'')+'>';
+        return '<div class="fld" data-k="'+f[0]+'"><label class="lab" for="'+id+'">'+f[1]+'</label>'+inp+'</div>';
+      }).join('')+'</div><div class="rs"></div>'+
+      (t.ta?'<textarea class="out" readonly dir="auto" rows="'+t.rows+'" placeholder="تظهر النتيجة هنا" aria-label="النتيجة"></textarea><div class="acts"><button class="go" type="button">'+t.cp+'</button></div>':'')+
+      (t.note?'<p class="note">'+t.note+'</p>':'');
+      function upd(e){
+        var v={};
+        t.f.forEach(function(f){ var el=$('#i-'+t.id+'-'+f[0],b); v[f[0]]=f[3]?+el.value:f[5]?el.value.trim():num(el.value); });
+        if(t.on) t.on(v,e&&e.target,b);
+        t.f.forEach(function(f){ $('.fld[data-k="'+f[0]+'"]',b).style.display=(f[4]&&!f[4](v))?'none':''; });
+        if(t.r) $('.rs',b).innerHTML=t.r(v).filter(Boolean).map(function(x){return '<div><span>'+x[0]+'</span><b>'+x[1]+'</b></div>';}).join('');
+        else $('.rs',b).hidden=true;
+        if(t.ta) $('.out',b).value=t.ta(v);
+      }
+      b.addEventListener('input',upd); b.addEventListener('change',upd);
+      b.addEventListener('click',function(e){ var x=e.target.closest('.rs b'); if(x) copy(x.textContent); });
+      if(t.ta) $('.acts .go',b).onclick=function(){ var s=$('.out',b).value; if(s) copy(s); };
+      upd();
+    }
+
+    /* ===== QR ===== */
+    function qrx(b){
+      b.innerHTML='<div class="fld"><label class="lab" for="qrT">الرابط أو النص</label><input id="qrT" type="text" dir="ltr" placeholder="https://" autocomplete="off"></div><div class="dots" id="qrC" role="group" aria-label="لون الرمز"></div><div class="qrbox" id="qrB"></div><div class="acts"><button class="go" type="button" id="qrS" disabled>تنزيل PNG</button></div>';
+      var col=BASES[0];
+      function draw(){
+        var box=$('#qrB',b), v=$('#qrT',b).value.trim(); box.innerHTML=''; $('#qrS',b).disabled=!v;
+        if(!v){ box.innerHTML='<span class="note">اكتب الرابط وتظهر لك الصورة هنا</span>'; return; }
+        if(!window.QRCode){ toast('تعذّر تحميل مكتبة QR'); return; }
+        new QRCode(box,{text:v,width:512,height:512,colorDark:col,colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.M});
+      }
+      function cols(){ dots($('#qrC',b),BASES,col,function(c){ col=c; cols(); draw(); }); }
+      cols(); draw();
+      $('#qrT',b).oninput=draw;
+      if(!window.QRCode){ var s=document.createElement('script'); s.src='https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js'; s.onload=draw; document.head.appendChild(s); }
+      $('#qrS',b).onclick=function(){ var c=$('canvas',$('#qrB',b)); if(!c) return; c.toBlob(function(bl){ var a=document.createElement('a'); a.href=URL.createObjectURL(bl); a.download='qr.png'; document.body.appendChild(a); a.click(); a.remove(); toast('تم الحفظ'); }); };
+    }
+
+    /* ===== حذف الخلفية ===== */
+    function rbx(b){
+      b.innerHTML='<div class="acts"><label class="go ghost" for="rbF">اختر صورة</label><input type="file" id="rbF" accept="image/*" hidden><button class="go" type="button" id="rbG" disabled>احذف الخلفية</button><a class="go ghost" id="rbD" download="no-bg.png" hidden>تنزيل PNG</a></div><div class="rbout" id="rbO"></div><p class="note" id="rbN"></p>';
+      var f=null, n=$('#rbN',b), g=$('#rbG',b);
+      $('#rbF',b).onchange=function(){ f=this.files[0]; g.disabled=!f; $('#rbD',b).hidden=true; n.textContent=''; $('#rbO',b).innerHTML=f?'<img alt="الصورة الأصلية" src="'+URL.createObjectURL(f)+'">':''; };
+      g.onclick=function(){
+        if(!CFG.REMOVEBG){ n.innerHTML='الأداة تحتاج ربطاً بخدمة remove.bg عبر خادمك حتى لا ينكشف مفتاح الخدمة. إلى ذلك الحين <a href="https://www.remove.bg/ar/upload" target="_blank" rel="noopener">جرّبها مباشرة من الموقع ↗</a>'; return; }
+        var fd=new FormData(); fd.append('image_file',f); n.textContent='جارٍ حذف الخلفية…'; g.disabled=true;
+        fetch(CFG.REMOVEBG,{method:'POST',body:fd}).then(function(r){ if(!r.ok) throw 0; return r.blob(); }).then(function(bl){
+          var u=URL.createObjectURL(bl); $('#rbO',b).innerHTML='<img class="chk" alt="الصورة بدون خلفية" src="'+u+'">'; var d=$('#rbD',b); d.href=u; d.hidden=false; n.textContent='';
+        }).catch(function(){ n.textContent='تعذّرت المعالجة. تأكد من الصورة وحاول مرة ثانية.'; }).then(function(){ g.disabled=false; });
+      };
+    }
+
+    /* ===== كود اللون من صورة ===== */
+    function colx(b){
+      b.innerHTML=
+        '<div class="acts"><label class="go ghost" for="cpF">ارفع صورة</label><input type="file" id="cpF" accept="image/*" hidden></div>'+
+        '<div class="pick-wrap" id="cpWrap" hidden><canvas id="cpCv"></canvas><i class="pin" id="cpPin" aria-hidden="true"></i></div>'+
+        '<div class="pick-empty" id="cpEmpty">ارفع صورة، ثم اضغط على أي مكان فيها عشان نطلع لك كود اللون.</div>'+
+        '<div class="pr" id="cpRes" hidden><i class="sw" id="cpSw"></i><button class="cp" type="button" id="cpHex"><span>كود اللون</span><span class="hex" id="cpCode">—</span></button></div>'+
+        '<div class="acts"><button class="go" type="button" id="cpCopy" disabled>نسخ الكود</button></div>'+
+        '<p class="note">اضغط مباشرة على الصورة. كل ضغطة تحدّث اللون.</p>';
+
+      var wrap=$('#cpWrap',b), empty=$('#cpEmpty',b), cv=$('#cpCv',b), pin=$('#cpPin',b), ctx=cv.getContext('2d',{willReadFrequently:true});
+      var hex='', ready=false;
+
+      function showColor(r,g,bb,px,py){
+        hex=toHex(r,g,bb);
+        $('#cpSw',b).style.background=hex;
+        $('#cpCode',b).textContent=hex;
+        $('#cpRes',b).hidden=false;
+        $('#cpCopy',b).disabled=false;
+        pin.style.display='block';
+        pin.style.left=(px/cv.width*100)+'%';
+        pin.style.top=(py/cv.height*100)+'%';
+        pin.style.background=hex;
+      }
+
+      function pickAt(clientX, clientY){
+        if(!ready) return;
+        var rect=cv.getBoundingClientRect();
+        if(!rect.width||!rect.height) return;
+        var x=Math.floor((clientX-rect.left)/rect.width*cv.width);
+        var y=Math.floor((clientY-rect.top)/rect.height*cv.height);
+        x=Math.max(0,Math.min(cv.width-1,x));
+        y=Math.max(0,Math.min(cv.height-1,y));
+        var p=ctx.getImageData(x,y,1,1).data;
+        showColor(p[0],p[1],p[2],x,y);
+      }
+
+      function loadFile(file){
+        if(!file||!/^image\//.test(file.type)){ toast('اختر صورة صحيحة'); return; }
+        var img=new Image();
+        img.onload=function(){
+          var max=900, w=img.naturalWidth, h=img.naturalHeight, s=Math.min(1,max/Math.max(w,h));
+          cv.width=Math.max(1,Math.round(w*s));
+          cv.height=Math.max(1,Math.round(h*s));
+          ctx.clearRect(0,0,cv.width,cv.height);
+          ctx.drawImage(img,0,0,cv.width,cv.height);
+          wrap.hidden=false; empty.hidden=true; ready=true;
+          pin.style.display='none'; hex='';
+          $('#cpRes',b).hidden=true; $('#cpCopy',b).disabled=true; $('#cpCode',b).textContent='—';
+          URL.revokeObjectURL(img.src);
+        };
+        img.onerror=function(){ toast('ما قدرنا نقرأ الصورة'); URL.revokeObjectURL(img.src); };
+        img.src=URL.createObjectURL(file);
+      }
+
+      $('#cpF',b).onchange=function(){ if(this.files&&this.files[0]) loadFile(this.files[0]); };
+      wrap.addEventListener('click',function(e){ pickAt(e.clientX,e.clientY); });
+      wrap.addEventListener('pointerdown',function(e){
+        if(e.pointerType==='touch'){ e.preventDefault(); pickAt(e.clientX,e.clientY); }
+      });
+      $('#cpHex',b).onclick=function(){ if(hex) copy(hex); };
+      $('#cpCopy',b).onclick=function(){ if(hex) copy(hex); };
+    }
+
+    /* ===== القائمة والتصنيفات ===== */
+    var list=$('#tl'), cats=['الكل','حسابات','عروض','تصميم','المتجر'];
+    list.innerHTML=T.map(function(t){ return '<li class="tl" id="t-'+t.id+'" data-c="'+t.c+'"><button class="th" type="button" aria-expanded="false" aria-controls="p-'+t.id+'"><span><b>'+t.n+'</b><small>'+t.d+'</small></span><span class="tc">'+t.c+'</span><span class="plus" aria-hidden="true"></span></button><div class="tpn" id="p-'+t.id+'"><div class="tin"><div class="tb"></div></div></div></li>'; }).join('');
+    function setOpen(li,on){
+      li.classList.toggle('open',on); $('.th',li).setAttribute('aria-expanded',on);
+      if(on&&!li.dataset.b){ li.dataset.b=1; var t=T.filter(function(x){return 't-'+x.id===li.id;})[0], b=$('.tb',li); if(t.x) t.x(b); else panel(t,b); }
+    }
+    list.addEventListener('click',function(e){
+      var h=e.target.closest('.th'); if(!h) return;
+      var li=h.parentNode, on=!li.classList.contains('open');
+      $$('.tl.open',list).forEach(function(x){ setOpen(x,false); });
+      setOpen(li,on); list.classList.toggle('has-open',on);
+      history.replaceState(null,'',on?'#'+li.id.slice(2):location.pathname+location.search);
+    });
+    var tabs=$('#tabs');
+    cats.forEach(function(c,i){
+      var b=document.createElement('button'); b.type='button'; b.textContent=c; b.setAttribute('role','tab'); b.setAttribute('aria-selected',i===0);
+      b.onclick=function(){ $$('button',tabs).forEach(function(x){x.setAttribute('aria-selected',x===b);}); $$('.tl',list).forEach(function(li){ li.hidden=!(i===0||li.getAttribute('data-c')===c); }); };
+      tabs.appendChild(b);
+    });
+    var h0=location.hash.slice(1), li0=h0&&$('#t-'+h0);
+    if(li0){ setOpen(li0,true); list.classList.add('has-open'); }
+  })();
+  </script>
+</body>
+</html>

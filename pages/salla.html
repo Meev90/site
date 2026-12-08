@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-dash-zoom>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <script>(function(){document.documentElement.setAttribute('data-force-theme','light');document.documentElement.setAttribute('data-theme','light');})();</script>
+  <title>متجر سلة | FirsBi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/theme-common.css">
+  <style>
+    :root {
+      --bg: #F9F7F2; --surface: #FFFFFF; --text: #0A0A0A; --text-muted: #6B6B6B;
+      --border: #E4E0D8; --primary: #111111; --accent: #8ccff2; --accent-ink: #3D84A8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { -webkit-text-size-adjust: 100%; overflow-x: clip; scroll-behavior: smooth; scroll-padding-top: 90px; }
+    body {
+      font-family: "Cairo", "Segoe UI", Tahoma, Arial, sans-serif; background: var(--bg); color: var(--text);
+      min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; overflow-x: clip; line-height: 1.7;
+    }
+    button { font-family: inherit; font-weight: 600; }
+    a { color: inherit; }
+    :focus-visible { outline: 2px solid var(--accent-ink); outline-offset: 2px; border-radius: 8px; }
+
+    /* ===== header / nav / footer (same as the other pages) ===== */
+    .topbar { position: relative; z-index: 20; width: 100%; padding: calc(14px + env(safe-area-inset-top, 0px)) 20px 14px; background: rgba(249,247,242,.92); border-bottom: 1px solid var(--border); backdrop-filter: blur(10px); }
+    .topbar-inner { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 12px; width: min(1120px, 100%); margin-inline: auto; direction: ltr; }
+    .menu-btn { justify-self: start; width: 44px; height: 44px; display: grid; place-items: center; align-content: center; gap: 3px; background: none; border: none; cursor: pointer; }
+    .menu-btn span { display: block; width: 22px; height: 1.5px; background: var(--text); }
+    .brand { justify-self: center; display: grid; place-items: center; text-decoration: none; }
+    .brand img { display: block; max-width: min(160px, 42vw); height: auto; max-height: 42px; }
+    @media (min-width: 900px) { .brand img { max-height: 48px; } }
+    .top-cta { justify-self: end; display: inline-flex; align-items: center; min-height: 44px; padding: 0 4px; font-size: clamp(.82rem,1.4vw,.95rem); color: var(--text); text-decoration: none; direction: rtl; white-space: nowrap; }
+    .top-cta:hover { color: var(--accent-ink); }
+
+    .nav-overlay { position: fixed; inset: 0; z-index: 1000; display: flex; flex-direction: column; width: 100%; height: 100dvh; padding: calc(20px + env(safe-area-inset-top, 0px)) max(20px, calc(50vw - 560px)) calc(20px + env(safe-area-inset-bottom, 0px)); background: var(--bg); overflow-y: auto; overscroll-behavior: contain; visibility: hidden; pointer-events: none; clip-path: inset(0 0 100%); }
+    .nav-overlay.open { visibility: visible; pointer-events: auto; animation: menu-open .55s cubic-bezier(.22,1,.36,1) both; }
+    .nav-overlay.closing { visibility: visible; pointer-events: none; animation: menu-close .45s cubic-bezier(.4,0,.2,1) both; }
+    @keyframes menu-open { from { clip-path: inset(0 0 100%); } to { clip-path: inset(0); } }
+    @keyframes menu-close { from { clip-path: inset(0); } to { clip-path: inset(0 0 100%); } }
+    .nav-overlay-top { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding-bottom: 16px; border-bottom: 1px solid var(--border); font-size: .8rem; color: var(--text-muted); }
+    .nav-close { display: grid; place-items: center; min-width: 44px; min-height: 44px; margin-inline-start: auto; background: none; border: none; cursor: pointer; color: var(--text); }
+    .nav-close svg { width: 22px; height: 22px; }
+    .nav-body { flex: 1; display: grid; grid-template-columns: minmax(0,1fr); gap: 28px; padding: 24px 0; align-items: center; }
+    @media (min-width: 860px) { .nav-body { grid-template-columns: minmax(0,1.4fr) minmax(0,1fr); gap: 72px; } }
+    .nav-list { list-style: none; display: flex; flex-direction: column; justify-content: center; }
+    .nav-list a { --order: 0; display: grid; grid-template-columns: auto minmax(0,1fr) auto; align-items: center; gap: 14px; padding: 6px 0; color: var(--text); text-decoration: none; font-weight: 700; font-size: clamp(1.35rem,3vw,2.2rem); line-height: 1.4; opacity: 0; transform: translateY(18px); }
+    .nav-overlay.open .nav-list a { animation: menu-link .5s cubic-bezier(.22,1,.36,1) both; animation-delay: calc(var(--order) * 45ms + 120ms); }
+    @keyframes menu-link { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+    .nav-list a:hover, .nav-list a.active { color: var(--accent-ink); }
+    .nav-list .num { font-weight: 400; font-size: .85rem; color: var(--text-muted); min-width: 1.6em; font-variant-numeric: tabular-nums; }
+    .nav-list .menu-arrow { width: 22px; height: 22px; opacity: 0; transform: translate(4px,4px); transition: opacity .2s ease, transform .2s ease; }
+    .nav-list a:hover .menu-arrow { opacity: 1; transform: none; }
+    .nav-side { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; text-align: start; }
+    .nav-side .eyebrow-plain { font-size: 1rem; color: var(--text-muted); }
+    .nav-side h2 { font-size: clamp(1.9rem,3.8vw,3rem); line-height: 1.25; }
+    .nav-wa { color: var(--accent-ink); text-decoration: none; font-size: .95rem; }
+    .nav-wa:hover { text-decoration: underline; }
+    @media (min-width: 860px) { .nav-side { padding-inline-start: 40px; border-inline-start: 1px solid var(--border); } }
+    .nav-bottom { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 24px; padding-top: 16px; border-top: 1px solid var(--border); font-size: .82rem; color: var(--text-muted); }
+    .nav-socials { display: flex; flex-wrap: wrap; gap: 8px 18px; }
+    .nav-socials a { color: var(--text-muted); text-decoration: none; }
+    .nav-socials a:hover { color: var(--accent-ink); }
+
+    .site-foot { position: relative; z-index: 1; width: 100%; padding: 28px 20px calc(24px + env(safe-area-inset-bottom, 0px)); background: rgba(249,247,242,.92); border-top: 1px solid var(--border); }
+    .foot-inner { width: min(1120px,100%); margin-inline: auto; }
+    .foot-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 24px; padding-bottom: 20px; border-bottom: 1px solid var(--border); }
+    .foot-brand img { display: block; max-height: 36px; width: auto; max-width: 140px; }
+    .foot-links { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; font-size: .95rem; }
+    .foot-links span { color: var(--text-muted); }
+    .foot-links a { color: var(--text); text-decoration: none; }
+    .foot-links a:hover { color: var(--accent-ink); }
+    .foot-bottom { display: grid; gap: 10px; padding-top: 18px; font-size: .88rem; color: var(--text-muted); text-align: center; }
+    .foot-bottom a { color: var(--text-muted); text-decoration: none; }
+    .foot-bottom a:hover { color: var(--accent-ink); }
+    @media (min-width: 760px) {
+      .foot-bottom { grid-template-columns: 1fr auto 1fr; align-items: center; text-align: start; }
+      .foot-bottom .foot-mail { text-align: center; }
+      .foot-bottom .foot-place { text-align: end; }
+    }
+
+    /* ===== page ===== */
+    .dash-main { flex: 1; width: 100%; background: var(--surface); }
+    .wrap { width: min(1120px, 100%); margin-inline: auto; padding-inline: 20px; }
+
+    /* hero */
+    .hero { padding: clamp(48px,9vw,110px) 0 clamp(36px,6vw,64px); border-bottom: 1px solid var(--border); }
+    .hero-grid { display: grid; gap: 40px; align-items: end; }
+    @media (min-width: 900px) { .hero-grid { grid-template-columns: minmax(0,1.5fr) minmax(0,1fr); gap: 72px; } }
+    .kicker { display: block; margin-bottom: 14px; font-size: .9rem; color: var(--text-muted); }
+    .hero h1 { font-size: clamp(2.6rem,7.5vw,5.6rem); font-weight: 900; line-height: 1.1; letter-spacing: -.02em; }
+    .hero h1 .mark { background: linear-gradient(transparent 62%, var(--accent) 62% 92%, transparent 92%); padding-inline: .08em; }
+    .hero p { margin-top: 20px; max-width: 32em; font-size: 1.08rem; color: var(--text-muted); }
+    .hero-facts { list-style: none; display: grid; gap: 0; border-top: 1px solid var(--border); }
+    .hero-facts li { display: flex; justify-content: space-between; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--border); font-size: .98rem; }
+    .hero-facts li span:first-child { color: var(--text-muted); }
+    .hero-facts li span:last-child { font-weight: 700; }
+
+    /* ===== app layout ===== */
+    .app-sec { padding-block: clamp(32px,5vw,64px) clamp(48px,7vw,88px); }
+    .app { display: grid; gap: 24px; align-items: start; }
+    @media (min-width: 960px) { .app { grid-template-columns: 270px minmax(0,1fr); gap: 48px; } }
+
+    /* sidebar */
+    .side { min-width: 0; }
+    @media (min-width: 960px) { .side { position: static; } }
+    .side-title { display: none; font-size: .85rem; color: var(--text-muted); margin-bottom: 12px; }
+    @media (min-width: 960px) { .side-title { display: block; } }
+    .rail { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; padding-bottom: 4px; }
+    .rail::-webkit-scrollbar { display: none; }
+    @media (min-width: 960px) { .rail { flex-direction: column; gap: 2px; overflow: visible; padding: 0; } }
+    .node { flex: none; display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 12px; text-align: start; background: none; border: 1px solid var(--border); border-radius: 999px; padding: 8px 16px; cursor: pointer; color: var(--text-muted); font-size: .92rem; white-space: nowrap; min-height: 44px; }
+    .node i { font-style: normal; font-size: .82rem; font-variant-numeric: tabular-nums; width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; border: 1px solid var(--border); }
+    .node small { display: none; }
+    .node.past i { background: var(--text); border-color: var(--text); color: var(--surface); }
+    .node.on { border-color: var(--text); color: var(--text); font-weight: 700; }
+    .node.on i { background: var(--text); border-color: var(--text); color: var(--surface); }
+    @media (min-width: 960px) {
+      .node { border: none; border-radius: 14px; padding: 12px 14px; white-space: normal; align-items: start; }
+      .node i { margin-top: 2px; }
+      .node span { display: grid; gap: 0; line-height: 1.45; }
+      .node small { display: block; font-weight: 400; font-size: .8rem; color: var(--text-muted); }
+      .node.on { background: var(--bg); }
+      .node:hover { background: var(--bg); color: var(--text); }
+    }
+    .side-prog { display: none; margin-top: 22px; padding: 0 14px; font-size: .88rem; color: var(--text-muted); }
+    .side-prog strong { color: var(--text); }
+    @media (min-width: 960px) { .side-prog { display: block; } }
+
+    /* panel */
+    .panel { border: 1px solid var(--border); border-radius: 24px; padding: clamp(22px,4vw,48px); min-width: 0; background: var(--surface); }
+    .stage { animation: swap .4s ease both; }
+    .stage[hidden] { display: none; }
+    @keyframes swap { from { opacity: 0; } to { opacity: 1; } }
+    .stage-grid { display: block; }
+    .stage-grid > div, .stage-grid > .check-card { display: block; }
+    .stage-grid .chip { display: block; font-size: .88rem; color: var(--text-muted); margin-bottom: 8px; }
+    .stage h3 { font-size: clamp(1.8rem,4.5vw,2.8rem); line-height: 1.2; font-weight: 800; letter-spacing: -.015em; }
+    .stage .lead { color: var(--text-muted); font-size: 1.03rem; margin: 10px 0 0; max-width: 34em; }
+    .stage-media { margin-top: 28px; }
+    .stage-grid > div:not(.stage-media) > :not(.chip):not(h3):not(.lead) { margin-top: 28px; }
+
+    .video { position: relative; aspect-ratio: 16/9; width: 100%; border-radius: 16px; overflow: hidden; background: var(--bg); }
+    .video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+    .video[hidden] { display: none; }
+    .video-ph { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 10px; text-align: center; padding: 20px; }
+    .play { width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; background: var(--primary); color: #fff; }
+    .play svg { width: 20px; height: 20px; margin-inline-start: -3px; }
+    .video-ph b { font-size: 1rem; }
+    .video-ph small { color: var(--text-muted); font-size: .85rem; }
+    .video-tabs { display: flex; gap: 8px; margin-top: 12px; }
+    .video-tabs button { background: none; border: 1px solid var(--border); border-radius: 999px; padding: 6px 18px; cursor: pointer; color: var(--text-muted); font-size: .88rem; min-height: 40px; }
+    .video-tabs button.on { color: var(--surface); background: var(--text); border-color: var(--text); }
+
+    /* rows: number | title | description */
+    .tiles { border-top: 1px solid var(--border); }
+    .tile { display: grid; grid-template-columns: 2em minmax(0,1fr); gap: 2px 8px; padding: 16px 0; border-bottom: 1px solid var(--border); }
+    .tile .ico { grid-row: span 2; color: var(--text-muted); font-size: .88rem; padding-top: 4px; font-variant-numeric: tabular-nums; }
+    .tile b { font-size: 1.03rem; line-height: 1.5; }
+    .tile span:not(.ico) { color: var(--text-muted); font-size: .95rem; line-height: 1.65; }
+    @media (min-width: 720px) {
+      .tile { grid-template-columns: 2em minmax(9em,13em) minmax(0,1fr); gap: 0 20px; align-items: baseline; }
+      .tile .ico { grid-row: auto; padding-top: 0; }
+    }
+    .stage-grid > div:not(.stage-media) > .tip, .stage-grid > div:not(.stage-media) > .more { margin-top: 18px; }
+    .stage-grid > div:not(.stage-media) > .more + .more { margin-top: 12px; }
+    .tip { padding: 14px 18px; border-radius: 14px; background: var(--bg); color: var(--text-muted); font-size: .96rem; }
+    .tip b { color: var(--text); margin-inline-end: 6px; }
+    .more { display: block; width: fit-content; color: var(--text); text-decoration: none; border-bottom: 1px solid var(--accent-ink); padding-bottom: 1px; font-size: .97rem; }
+    .more:hover { color: var(--accent-ink); }
+
+    /* accordions */
+    .acc { border-top: 1px solid var(--border); }
+    .acc details, .qa details { border-bottom: 1px solid var(--border); }
+    .acc summary, .qa summary { list-style: none; display: flex; align-items: center; gap: 14px; cursor: pointer; font-weight: 700; font-size: 1.03rem; padding: 16px 0; min-height: 58px; }
+    .acc summary::-webkit-details-marker, .qa summary::-webkit-details-marker { display: none; }
+    .acc summary small { margin-inline-start: auto; color: var(--text-muted); font-weight: 400; font-size: .85rem; }
+    .acc summary::after, .qa summary::after { content: "+"; flex: none; font-size: 1.4rem; font-weight: 300; line-height: 1; transition: transform .25s ease; }
+    .qa summary::after { margin-inline-start: auto; }
+    .acc details[open] summary::after, .qa details[open] summary::after { transform: rotate(45deg); }
+    .acc ol { list-style: none; counter-reset: s; padding: 0 0 12px; }
+    .acc li { counter-increment: s; display: grid; grid-template-columns: 2em 1fr; padding: 8px 0; }
+    .acc li::before { content: counter(s); grid-row: span 2; color: var(--text-muted); font-size: .88rem; padding-top: 3px; font-variant-numeric: tabular-nums; }
+    .acc li b { font-size: .98rem; }
+    .acc li span { color: var(--text-muted); font-size: .93rem; }
+
+    /* checklist */
+    .check-card { border-top: none; }
+    .check-bar { height: 2px; background: transparent; }
+    .check-bar i { display: block; height: 100%; width: 0; background: var(--text); transition: width .35s ease; }
+    .check-item { display: flex; align-items: center; gap: 16px; padding: 16px 0; border-bottom: 1px solid var(--border); cursor: pointer; min-height: 58px; }
+    .check-item input { position: absolute; opacity: 0; pointer-events: none; }
+    .box { flex: none; width: 24px; height: 24px; border: 1.5px solid var(--text); border-radius: 50%; display: grid; place-items: center; transition: background .2s ease; }
+    .box svg { width: 13px; height: 13px; stroke: var(--surface); opacity: 0; transition: opacity .2s ease; }
+    .check-item input:checked + .box { background: var(--text); }
+    .check-item input:checked + .box svg { opacity: 1; }
+    .check-item input:focus-visible + .box { outline: 2px solid var(--accent-ink); outline-offset: 2px; }
+    .check-item input:checked ~ .lbl { color: var(--text-muted); text-decoration: line-through; }
+
+    /* mistakes + faq merged */
+    .seg { display: inline-flex; gap: 4px; padding: 4px; border: 1px solid var(--border); border-radius: 999px; }
+    .seg button { background: none; border: none; border-radius: 999px; padding: 6px 18px; cursor: pointer; color: var(--text-muted); font-size: .9rem; min-height: 36px; }
+    .seg button.on { background: var(--text); color: var(--surface); }
+    .qa { border-top: 1px solid var(--border); }
+    .qa details[hidden] { display: none; }
+    .qa p { padding: 0 0 18px; color: var(--text-muted); max-width: 36em; }
+
+    /* pager */
+    .pager { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: clamp(32px,5vw,48px); padding-top: 22px; border-top: 1px solid var(--border); }
+    .pager.no-line { border-top: none; padding-top: 0; }
+    .pbtn { display: inline-flex; align-items: center; min-height: 48px; padding: 0 4px; background: none; border: none; cursor: pointer; font-size: 1rem; color: var(--text-muted); }
+    .pbtn:hover { color: var(--text); }
+    .pbtn.next { padding: 0 28px; border-radius: 999px; background: var(--primary); color: #fff; margin-inline-start: auto; }
+    .pbtn.next:hover { opacity: .88; color: #fff; }
+    .pbtn[hidden] { display: none; }
+
+    /* support */
+    .help-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 24px; margin-top: clamp(32px,5vw,56px); padding: 24px 0 0; border-top: 1px solid var(--border); }
+    .help-bar h2 { font-size: 1.3rem; font-weight: 800; }
+    .help-bar p { color: var(--text-muted); font-size: .96rem; }
+    .btns { display: flex; flex-wrap: wrap; gap: 10px; }
+    .btn { display: inline-flex; align-items: center; min-height: 46px; padding: 0 24px; border-radius: 999px; text-decoration: none; font-weight: 600; font-size: .96rem; border: 1px solid var(--text); color: var(--text); }
+    .btn.solid { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .btn:hover { opacity: .85; }
+
+    @media (prefers-reduced-motion: reduce) { .stage { animation: none; } }
+
+    .reveal-hero { animation: rise .8s cubic-bezier(.22,1,.36,1) both; }
+    @keyframes rise { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: none; } }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .reveal-hero { animation: none; }
+      .nav-overlay.open { animation: none; clip-path: inset(0); }
+      .nav-overlay.closing { animation: none; clip-path: inset(0 0 100%); }
+      .nav-overlay.open .nav-list a { animation: none; opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body data-page="salla">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <button class="menu-btn" id="menuBtn" type="button" aria-label="فتح القائمة" aria-expanded="false" aria-controls="navOverlay"><span></span><span></span></button>
+      <a class="brand" href="/dashboard.html" aria-label="اللوحة"><img src="/images/brand/logoo.png?v=3" alt="شعار الموقع"></a>
+      <a class="top-cta" href="/dashboard.html">لوحة التحكم</a>
+    </div>
+  </header>
+
+  <nav class="nav-overlay" id="navOverlay" role="dialog" aria-modal="true" aria-label="قائمة الموقع" aria-hidden="true">
+    <div class="nav-overlay-top">
+      <p>FirsBi · من الفكرة إلى متجرك</p>
+      <button class="nav-close" id="navClose" type="button" aria-label="إغلاق القائمة">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <div class="nav-body">
+      <ul class="nav-list" id="navList"></ul>
+      <div class="nav-side">
+        <p class="eyebrow-plain">تحتاج مساعدة؟</p>
+        <h2>إحنا معك.</h2>
+        <a class="nav-wa" href="https://wa.me/" target="_blank" rel="noopener">تواصل واتساب ↖</a>
+      </div>
+    </div>
+    <div class="nav-bottom">
+      <p>© 2026 FirsBi</p>
+      <div class="nav-socials"><a href="#" target="_blank" rel="noopener">Instagram</a><a href="#" target="_blank" rel="noopener">Behance</a></div>
+    </div>
+  </nav>
+
+  <main class="dash-main">
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div class="reveal-hero">
+          <h1>متجرك في <span class="mark">سلة</span>، من الصفر.</h1>
+          <p>سلة منصة سعودية تفتح فيها متجرك الإلكتروني بدون برمجة، وفيها الدفع والشحن والقوالب في مكان واحد. اخترناها لمسارك لأنها بالعربي، وتدعم الدفع والشحن المحلي، وسهلة على المبتدئ.</p>
+        </div>
+        <ul class="hero-facts reveal-hero" style="animation-delay:.12s">
+          <li><span>تحتاج برمجة؟</span><span>لا</span></li>
+          <li><span>اللغة</span><span>عربي بالكامل</span></li>
+          <li><span>الدفع والشحن</span><span>جاهز محلياً</span></li>
+          <li><span>كل قسم هنا</span><span>فيديو + شرح + خطوات</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="app-sec">
+      <div class="wrap">
+        <div class="app">
+
+          <aside class="side">
+            <p class="side-title">محطات فتح المتجر</p>
+            <div class="rail" id="rail" role="tablist" aria-label="محطات فتح المتجر">
+              <button class="node" data-go="0" role="tab"><i>١</i><span>الشروط<small>الوثائق اللي تجهزها</small></span></button>
+              <button class="node" data-go="1" role="tab"><i>٢</i><span>اسم المتجر<small>٦ قواعد للاختيار</small></span></button>
+              <button class="node" data-go="2" role="tab"><i>٣</i><span>الباقات<small>وش تقارن بينها</small></span></button>
+              <button class="node" data-go="3" role="tab"><i>٤</i><span>الإعدادات<small>منتج ودفع وشحن</small></span></button>
+              <button class="node" data-go="4" role="tab"><i>٥</i><span>التصميم<small>قالب وهوية بسيطة</small></span></button>
+              <button class="node" data-go="5" role="tab"><i>٦</i><span>مراجعة سريعة<small>الأولويات قبل الإطلاق</small></span></button>
+              <button class="node" data-go="6" role="tab"><i>٧</i><span>أخطاء وأسئلة<small>اللي يتكرر عند المبتدئين</small></span></button>
+            </div>
+            <p class="side-prog">مراجعتك: <strong id="sideProg">٠ من ٦</strong></p>
+          </aside>
+
+          <div class="panel">
+            <div id="stages">
+
+              <article class="stage" data-stage="0" hidden><div class="stage-grid">
+                <div><h3>شروط متجر سلة</h3>
+                <p class="lead">أول عائق يوقف المبتدئ الأوراق والوثائق. جهّزها من بدري</p></div>
+                <div class="stage-media"><div class="video" data-video="terms"><div class="video-ph"><span class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4l14 8-14 8z"/></svg></span><b>وش تحتاج عشان تفتح متجرك؟</b><small>الفيديو قريباً · ٣–٥ دقايق</small></div></div></div>
+                <div><div class="tiles">
+                  <div class="tile"><span class="ico">١</span><b>وثيقة تجارية</b><span>سجل تجاري أو وثيقة عمل حر</span></div>
+                  <div class="tile"><span class="ico">٢</span><b>الهوية الوطنية أو الإقامة</b><span>لصاحب المتجر</span></div>
+                  <div class="tile"><span class="ico">٣</span><b>جوال وإيميل شغالين</b><span>يوصلك عليهم رمز التحقق</span></div>
+                  <div class="tile"><span class="ico">٤</span><b>حساب بنكي</b><span>شهادة آيبان معتمدة من البنك يطابق اسم المالك</span></div>
+                  <div class="tile"><span class="ico">٥</span><b>اسم المتجر</b><span>جاهز، وفي المحطة الجاية نختاره سوا.</span></div>
+                </div>
+                <p class="tip"><b>انتبه:</b>اسم صاحب الحساب البنكي لازم يطابق صاحب الوثيقة، وهذا من أكثر أسباب الرفض.</p>
+                <a class="more" href="/documents.html">ما عندك وثيقة؟ شوف كيف تطلعها ←</a></div>
+              </div></article>
+
+              <article class="stage" data-stage="1" hidden><div class="stage-grid">
+                <div><h3>كيف تختار اسم المتجر</h3>
+                <p class="lead">اختيار اسم المتجر يعتمد على فكرتك وجمهورك من البداية.</p></div>
+                <div class="stage-media"><div class="video" data-video="name"><div class="video-ph"><span class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4l14 8-14 8z"/></svg></span><b>٦ قواعد لاسم يعلق في الذهن</b><small>الفيديو قريباً · ٢–٣ دقايق</small></div></div></div>
+                <div><div class="tiles">
+                  <div class="tile"><span class="ico">١</span><b>قصير وسهل النطق</b><span>كلمتين كحد أقصى، بدون رموز أو أرقام.</span></div>
+                  <div class="tile"><span class="ico">٢</span><b>سهل الكتابة</b><span>لو احتاج العميل يسأل كيف تكتبونه، فالاسم ما ينفع.</span></div>
+                  <div class="tile"><span class="ico">٣</span><b>ما يحصرك</b><span>عطور الرياض يضيّق عليك لو وسّعت أو غيّرت المنتج.</span></div>
+                  <div class="tile"><span class="ico">٤</span><b>متاح في كل مكان</b><span>في سلة، وانستقرام، وتيك توك، وسناب.</span></div>
+                  <div class="tile"><span class="ico">٥</span><b>غير مسجّل علامة تجارية</b><span>ابحث في منصة سعادة قبل ما تعتمده.</span></div>
+                  <div class="tile"><span class="ico">٦</span><b>جرّب النطق</b><span>اسمعه لشخص ثالث، وإذا فهمه من أول مرة فهو جيد.</span></div>
+                </div></div>
+              </div></article>
+
+              <article class="stage" data-stage="2" hidden><div class="stage-grid">
+                <div><h3>الفرق بين الباقات</h3>
+                <p class="lead">ما كتبنا أرقام لأن سلة تغيّرها. اسأل هذي الأسئلة الخمسة وقارن بالصفحة الرسمية.</p></div>
+                <div class="stage-media"><div class="video" data-video="plans"><div class="video-ph"><span class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4l14 8-14 8z"/></svg></span><b>أي باقة تناسبك؟</b><small>الفيديو قريباً · ٣–٤ دقايق</small></div></div></div>
+                <div><div class="tiles">
+                  <div class="tile"><span class="ico">١</span><b>الرسوم والعمولة</b><span>اشتراك الباقة، ونسبة العمولة على الطلبات إن وجدت.</span></div>
+                  <div class="tile"><span class="ico">٢</span><b>القوالب</b><span>هل القوالب المميزة متاحة في الباقة؟</span></div>
+                  <div class="tile"><span class="ico">٣</span><b>عدد المنتجات</b><span>هل في حد أقصى؟ مهم لو كتالوجك كبير.</span></div>
+                  <div class="tile"><span class="ico">٤</span><b>الأدوات التسويقية</b><span>كوبونات، سلات متروكة، تقارير.</span></div>
+                  <div class="tile"><span class="ico">٥</span><b>الدومين</b><span>هل تقدر تربط دومين خاص فيك؟</span></div>
+                </div>
+                <p class="tip"><b>نصيحة:</b>ابدأ بأبسط باقة تكفيك وارفع لاحقاً. الدفع على باقة ما تستخدمها أسوأ من الترقية بعدين.</p>
+                <a class="more" href="https://salla.sa" target="_blank" rel="noopener">شوف الأسعار الحالية في سلة ↗</a>
+                <a class="more" href="/product.html">منتجاتك كثيرة؟ شوف صفحة اختيار المنتج ←</a></div>
+              </div></article>
+
+              <article class="stage" data-stage="3" hidden><div class="stage-grid">
+                <div><h3>الإعدادات الأساسية</h3>
+                <p class="lead">خمس مجموعات تخلي متجرك جاهز للبيع. افتح وحدة كل مرة، وما تحتاج تخلصها بيوم.</p></div>
+                <div class="stage-media">
+                  <div class="video" data-video="setup-a"><div class="video-ph"><span class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4l14 8-14 8z"/></svg></span><b>بيانات المتجر وأول منتج</b><small>الفيديو قريباً · ٣–٤ دقايق</small></div></div>
+                  <div class="video" hidden data-video="setup-b"><div class="video-ph"><span class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4l14 8-14 8z"/></svg></span><b>الدفع والشحن والسياسات</b><small>الفيديو قريباً · ٣–٤ دقايق</small></div></div>
+                  <div class="video-tabs" id="setupTabs"><button class="on" data-v="setup-a">الجزء الأول</button><button data-v="setup-b">الجزء الثاني</button></div>
+                </div>
+                <div><div class="acc">
+                  <details open><summary>بيانات المتجر<small>٣ خطوات</small></summary><ol><li><b>ارفع الشعار</b><span>بصيغة PNG وبخلفية شفافة.</span></li><li><b>اكتب وصفاً قصيراً</b><span>يوضح وش تبيع ولمن.</span></li><li><b>أضف روابط التواصل</b><span>واتساب، إنستقرام، إيميل.</span></li></ol></details>
+                  <details><summary>أول منتج<small>٤ خطوات</small></summary><ol><li><b>الصور</b><span>خلفية نظيفة وإضاءة جيدة، ونفس المقاس لكل المنتجات.</span></li><li><b>الوصف</b><span>وش هو، من أي مادة، المقاس، وطريقة الاستخدام.</span></li><li><b>السعر</b><span>احسب التكلفة والشحن والعمولة قبل ما تحدد السعر.</span></li><li><b>التصنيفات</b><span>قسّم المنتجات بتصنيفات واضحة مثل رجالي ونسائي وأطفال.</span></li></ol></details>
+                  <details><summary>الدفع<small>خطوتين</small></summary><ol><li><b>فعّل الطرق اللي يستخدمها عميلك</b><span>مثل مدى وفيزا وأبل باي، والدفع عند الاستلام إن رغبت.</span></li><li><b>اربط حسابك البنكي</b><span>نفس اسم صاحب الوثيقة.</span></li></ol></details>
+                  <details><summary>الشحن<small>خطوتين</small></summary><ol><li><b>اختر شركات الشحن</b><span>وحدّد المدن والأسعار.</span></li><li><b>حدّد وقت التجهيز</b><span>العميل لازم يعرف متى يتوقع طلبه.</span></li></ol></details>
+                  <details><summary>السياسات<small>خطوتين</small></summary><ol><li><b>الاسترجاع والاستبدال</b><span>مطلوبة نظاماً، لا تتركها فاضية.</span></li><li><b>الخصوصية وشروط الاستخدام</b><span>اكتبها بلغة بسيطة وبدون تعقيد.</span></li></ol></details>
+                </div></div>
+              </div></article>
+
+              <article class="stage" data-stage="4" hidden><div class="stage-grid">
+                <div><h3>تجهيز التصاميم</h3>
+                <p class="lead">البساطة تبيّن الاحترافية. خمس قرارات وتخلص.</p></div>
+                <div class="stage-media"><div class="video" data-video="design"><div class="video-ph"><span class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4l14 8-14 8z"/></svg></span><b>من اختيار القالب إلى متجر يشبهك</b><small>الفيديو قريباً · ٤–٦ دقايق</small></div></div></div>
+                <div><div class="tiles">
+                  <div class="tile"><span class="ico">١</span><b>القالب</b><span>اختره حسب منتجك: الأزياء صور كبيرة، الإلكترونيات مواصفات، العطور فخامة وبساطة.</span></div>
+                  <div class="tile"><span class="ico">٢</span><b>الهوية البصرية</b><span>لونين أو ثلاثة، وخط واحد، لا تزيد.</span></div>
+                  <div class="tile"><span class="ico">٣</span><b>الصفحة الرئيسية</b><span>بانر، ثم التصنيفات، ثم الأكثر مبيعاً، ثم مميزات المتجر.</span></div>
+                  <div class="tile"><span class="ico">٤</span><b>نسخة الجوال</b><span>راجعها أول، لأن أغلب عملائك يتسوقون منه.</span></div>
+                  <div class="tile"><span class="ico">٥</span><b>المساحات الفاضية</b><span>لا تحشر كل شي في الشاشة.</span></div>
+                </div>
+                <a class="more" href="/design.html">تحتاج هوية وشعار؟ روح لصفحة التصميم ←</a></div>
+              </div></article>
+
+              <article class="stage" data-stage="5" hidden><div class="stage-grid">
+                <div><h3>مراجعة سريعة على الأولويات</h3>
+                <p class="lead">علّم على اللي خلصته قبل ما تفتح المتجر.</p></div>
+                <div class="check-card" id="checkCard" style="margin-top:28px">
+                  <div class="check-bar"><i id="checkBar"></i></div>
+                  <label class="check-item"><input type="checkbox"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></span><span class="lbl">أضفت منتجاتي مع الأوصاف والأسعار</span></label><label class="check-item"><input type="checkbox"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></span><span class="lbl">رفعت صور واضحة بنفس المقاس</span></label><label class="check-item"><input type="checkbox"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></span><span class="lbl">فعّلت طرق الدفع وربطت حسابي البنكي</span></label><label class="check-item"><input type="checkbox"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></span><span class="lbl">ضبطت الشحن والمدن ووقت التجهيز</span></label><label class="check-item"><input type="checkbox"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></span><span class="lbl">كتبت سياسة الاسترجاع والخصوصية</span></label><label class="check-item"><input type="checkbox"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></span><span class="lbl">سويت طلب تجريبي وتأكدت من الدفع والشحن</span></label>
+                </div>
+              </div></article>
+
+              <article class="stage" data-stage="6" hidden><div class="stage-grid">
+                <div><h3>أخطاء وأسئلة شائعة</h3>
+                <p class="lead">مأخوذة من أكثر اللي يسأل عنه المبتدئون في سلة، ومن أسباب الرفض اللي تتكرر في التوثيق والدفع والشحن.</p>
+                <div class="seg" id="seg"><button class="on" data-f="q">أسئلة</button><button data-f="e">أخطاء</button></div></div>
+                <div><div class="qa" id="qa">
+                  <details data-k="q"><summary>هل أحتاج سجل تجاري؟</summary><p>إذا أنت فرد سعودي، غالباً تكفيك وثيقة عمل حر سارية باسمك + أبشر + حساب بنكي. السجل التجاري مطلوب للمؤسسة أو الشركة. شوف التفاصيل في صفحة الوثائق.</p></details>
+                  <details data-k="q"><summary>أقدر أبيع قبل ما يكتمل التوثيق؟</summary><p>تقدر تجهّز المتجر والمنتجات. لاستقبال الدفع الإلكتروني وتحويل فلوسك لازم تكمل توثيق المرحلة الأولى على الأقل. بدونها الدفع والتحويل يتوقفون.</p></details>
+                  <details data-k="q"><summary>كم يأخذ التوثيق؟</summary><p>غالباً خلال ٢٤ إلى ٤٨ ساعة إذا الوثائق واضحة وسارية. لو تأخر أكثر، تواصل مع دعم سلة من لوحة التحكم.</p></details>
+                  <details data-k="q"><summary>كيف أستلم أرباحي؟ ومتى توصل؟</summary><p>بعد التوثيق وربط الحساب البنكي، تطلب سحب من المحفظة. طلبات السحب تُعالج صباح الاثنين وتتحول عادة يوم الثلاثاء. المبالغ أقل من ١٠٠ ريال تتجمّع لين توصل الحد الأدنى.</p></details>
+                  <details data-k="q"><summary>كم تكلف الباقة؟ وهل الدفع الإلكتروني في كل الباقات؟</summary><p>الأسعار تتغير، شوفها من صفحة سلة الرسمية. المدفوعات الإلكترونية (مدى / فيزا / أبل باي) تحتاج باقة مدفوعة مناسبة + توثيق المتجر. الباقة الأساسية غالباً فيها تحويل بنكي ودفع عند الاستلام فقط.</p></details>
+                  <details data-k="q"><summary>كيف أفعّل الدفع عند الاستلام؟</summary><p>فعّل شركة شحن من بوليصات سلة تدعم الخدمة، ثم فعّل الخيار وحدد الرسوم. ما يظهر للعميل إذا قيمة السلة أقل من ٢٠ ريال، حتى لو كان مفعّلاً.</p></details>
+                  <details data-k="q"><summary>ليش ما تطلع بوليصة الشحن؟</summary><p>غالباً لأن الشركة مو مفعّلة، أو رصيد المحفظة فاضي، أو ما اخترت طريقة خصم رسوم البوليصة، أو الرمز البريدي أقل من ٦ أرقام. تأكد من الثلاثة قبل ما تعيد المحاولة.</p></details>
+                  <details data-k="q"><summary>وش الفرق بين حساب التوثيق وحساب التحويل البنكي في طرق الدفع؟</summary><p>حساب التوثيق لاستلام مستحقاتك من سلة، وما يظهر للعميل. حساب طرق الدفع هو اللي يشوفه العميل لو اختار التحويل البنكي، وتقدر تضيف أكثر من واحد.</p></details>
+                  <details data-k="q"><summary>هل وثيقة العمل الحر للمقيمين؟</summary><p>لا. وثيقة العمل الحر للمواطنين السعوديين فقط. المقيم يحتاج سجل تجاري (مؤسسة أو شركة) باسم المالك المسجّل.</p></details>
+                  <details data-k="q"><summary>هل أقدر أغيّر اسم المتجر لاحقاً؟</summary><p>غالباً نعم من الإعدادات، لكن تغييره بعد ما يبدأ الناس يعرفونك يربك العملاء والسوشال. اختَره صح من البداية.</p></details>
+
+                  <details data-k="e"><summary>اسم صاحب الحساب البنكي ما يطابق الوثيقة</summary><p>أكثر سبب لرفض التوثيق وتأخر التحويل. انسخ الاسم حرفياً من شهادة الآيبان، مو من بطاقة الصراف، وخله يطابق هوية مالك المتجر أو اسم المنشأة.</p></details>
+                  <details data-k="e"><summary>حساب شخصي لمؤسسة أو حساب تجاري لفرد بالغلط</summary><p>الفرد يحتاج حساب شخصي باسمه (أو تجاري مربوط بوثيقة العمل الحر). المؤسسة/الشركة تحتاج حساب تجاري باسم الكيان ومرتبط بالسجل. الخلط يرفض الطلب.</p></details>
+                  <details data-k="e"><summary>رفع وثائق منتهية أو مقصوصة أو مو واضحة</summary><p>الهوية والسجل ووثيقة العمل الحر وشهادة الآيبان لازم تكون سارية، كاملة الحواف، وبجودة عالية. القص والتعديل والصور الضبابية من أسباب الرفض المتكررة.</p></details>
+                  <details data-k="e"><summary>وثائق باسم شخص ثاني غير مالك المتجر</summary><p>كل المستندات لازم تكون باسم مالك المتجر نفسه. وثيقة أو سجل باسم شخص آخر قد يرفض الطلب بشكل نهائي.</p></details>
+                  <details data-k="e"><summary>انتظار الفلوس بدون ما تكمّل التوثيق</summary><p>بدون التوثيق يبقى رصيد المدفوعات معلّق وما تقدر تسحب. كمّل المرحلة الأولى عشان تستقبل الدفع، ثم أضف الحساب البنكي عشان تحول المستحقات.</p></details>
+                  <details data-k="e"><summary>تفعيل الدفع عند الاستلام بدون ضبط الشحن</summary><p>الخيار ما يشتغل لوحده. لازم شركة شحن تدعمه من بوليصات سلة، وتسعيرة واضحة، وشروط الحد الأدنى/الأقصى. وإلا العميل ما يشوفه أو تتحمل رسوم زيادة.</p></details>
+                  <details data-k="e"><summary>تسعير بدون حساب الشحن والعمولة والضريبة</summary><p>احسب تكلفة المنتج + الشحن + عمولة الدفع + أي ضريبة قبل ما تحط السعر. كثير يبيعون ويكتشفون بعدين إنهم خسرانين على كل طلب.</p></details>
+                  <details data-k="e"><summary>نسيان سياسة الاسترجاع والاستبدال</summary><p>نظام التجارة الإلكترونية يعطي العميل حق الاسترجاع خلال ٧ أيام في حالات كثيرة. اكتب السياسة بوضوح قبل الإطلاق، وخلّها ظاهرة في المتجر.</p></details>
+                  <details data-k="e"><summary>صور ضعيفة أو وصف ناقص</summary><p>العميل ما يلمس المنتج. نفس المقاس والإضاءة لكل الصور، ووصف يوضح المادة والمقاس والاستخدام. الوصف الضعيف يرفع الإرجاع ويقلّل الثقة.</p></details>
+                  <details data-k="e"><summary>فتح المتجر بدون طلب تجريبي</summary><p>سوِّ طلب تجريبي بنفسك: أضف للسلة، ادفع، وطلّع بوليصة إن قدرت. لا تخلي أول عميل هو اللي يكتشف إن الدفع أو الشحن معطّل.</p></details>
+                </div>
+                </div>
+              </div></article>
+
+            </div>
+
+            <div class="pager">
+              <button class="pbtn" id="prevBtn" type="button">→ السابق</button>
+              <button class="pbtn next" id="nextBtn" type="button">التالي ←</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="help-bar">
+          <div><h2>علقت في خطوة؟</h2><p>مركز مساعدة سلة يجاوب على أغلب الأسئلة، وإذا ما لقيت جوابك إحنا معك.</p></div>
+          <div class="btns"><a class="btn" href="https://help.salla.sa" target="_blank" rel="noopener">مركز المساعدة في سلة ↗</a><a class="btn solid" href="https://wa.me/" target="_blank" rel="noopener">تواصل واتساب</a></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-foot">
+    <div class="foot-inner">
+      <div class="foot-top">
+        <a class="foot-brand" href="/dashboard.html" aria-label="اللوحة"><img src="/images/brand/logoo.png?v=3" alt="شعار الموقع"></a>
+        <div class="foot-links">
+          <span>من الفكرة إلى متجرك</span>
+          <a href="#" target="_blank" rel="noopener">Instagram ↗</a>
+          <a href="#" target="_blank" rel="noopener">Behance ↗</a>
+        </div>
+      </div>
+      <div class="foot-bottom">
+        <p>© 2026 FirsBi. كل الحقوق محفوظة</p>
+        <a class="foot-mail" href="mailto:support@example.com">support@example.com</a>
+        <p class="foot-place">السعودية</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/js/section-common.js"></script>
+  <script src="/js/theme-common.js"></script>
+  <script>
+  (function () {
+    /* ===== الفيديوهات: حط رابط التضمين (embed) لكل قسم، وإذا تركته فاضي يبقى المكان الأنيق =====
+       مثال يوتيوب: "https://www.youtube.com/embed/VIDEO_ID" */
+    var VIDEOS = { "terms": "", "name": "", "plans": "", "setup-a": "", "setup-b": "", "design": "" };
+    Object.keys(VIDEOS).forEach(function (k) {
+      var url = VIDEOS[k], box = document.querySelector('[data-video="' + k + '"]');
+      if (!url || !box) return;
+      box.innerHTML = '<iframe src="' + url + '" title="فيديو" loading="lazy" allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen></iframe>';
+    });
+
+    /* ===== المحطات ===== */
+    var stages = [].slice.call(document.querySelectorAll('.stage'));
+    var nodes = [].slice.call(document.querySelectorAll('.node'));
+    var prev = document.getElementById('prevBtn'), next = document.getElementById('nextBtn');
+    var rail = document.getElementById('rail'), panel = document.querySelector('.panel');
+    var cur = 0, ids = ['terms', 'name', 'plans', 'setup', 'design', 'launch', 'faq'];
+    function go(i, scroll) {
+      cur = Math.max(0, Math.min(stages.length - 1, i));
+      stages.forEach(function (s, k) { s.hidden = k !== cur; });
+      nodes.forEach(function (n, k) { n.classList.toggle('on', k === cur); n.classList.toggle('past', k < cur); n.setAttribute('aria-selected', k === cur); });
+      prev.hidden = cur === 0;
+      next.hidden = cur === stages.length - 1;
+      document.querySelector('.pager').classList.toggle('no-line', cur >= 5);
+      var on = nodes[cur];
+      if (on && rail.scrollWidth > rail.clientWidth) { try { rail.scrollTo({ left: on.offsetLeft - rail.clientWidth / 2 + on.clientWidth / 2, behavior: scroll ? 'smooth' : 'auto' }); } catch (e) {} }
+      try { history.replaceState(null, '', '#' + ids[cur]); } catch (e) {}
+      if (scroll) { var top = (window.innerWidth < 960 ? rail : panel).getBoundingClientRect().top + window.scrollY - 24; window.scrollTo({ top: top, behavior: 'smooth' }); }
+    }
+    nodes.forEach(function (n) { n.addEventListener('click', function () { go(+n.dataset.go, true); }); });
+    prev.addEventListener('click', function () { go(cur - 1, true); });
+    next.addEventListener('click', function () { go(cur + 1, true); });
+    var start = ids.indexOf((location.hash || '').slice(1));
+    go(start > -1 ? start : 0, false);
+
+
+    /* فيديو الإعدادات */
+    var tabs = document.querySelectorAll('#setupTabs button');
+    tabs.forEach(function (b) {
+      b.addEventListener('click', function () {
+        tabs.forEach(function (x) { x.classList.toggle('on', x === b); });
+        ['setup-a', 'setup-b'].forEach(function (k) { document.querySelector('[data-video="' + k + '"]').hidden = k !== b.dataset.v; });
+      });
+    });
+
+    /* فلتر الأخطاء والأسئلة */
+    var segBtns = document.querySelectorAll('#seg button'), items = document.querySelectorAll('#qa details');
+    segBtns.forEach(function (b) {
+      b.addEventListener('click', function () {
+        segBtns.forEach(function (x) { x.classList.toggle('on', x === b); });
+        items.forEach(function (d) { d.hidden = d.dataset.k !== b.dataset.f; d.open = false; });
+      });
+    });
+
+    items.forEach(function (d) { d.hidden = d.dataset.k !== 'q'; });
+
+    /* ===== قائمة الإطلاق ===== */
+    var KEY = 'falkSallaChecklist', card = document.getElementById('checkCard');
+    var boxes = [].slice.call(card.querySelectorAll('input'));
+    var ar = function (n) { return String(n).replace(/\d/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'[d]; }); };
+    function save() { try { localStorage.setItem(KEY, JSON.stringify(boxes.map(function (b) { return b.checked; }))); } catch (e) {} }
+    function paint() {
+      var n = boxes.filter(function (b) { return b.checked; }).length, t = boxes.length;
+      document.getElementById('checkBar').style.width = (n / t * 100) + '%';
+      document.getElementById('sideProg').textContent = ar(n) + ' من ' + ar(t);
+    }
+    try { var s = JSON.parse(localStorage.getItem(KEY) || '[]'); boxes.forEach(function (b, i) { b.checked = !!s[i]; }); } catch (e) {}
+    boxes.forEach(function (b) { b.addEventListener('change', function () { save(); paint(); }); });
+    paint();
+  })();
+  </script>
+</body>
+</html>
