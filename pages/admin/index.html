@@ -45,6 +45,7 @@
     </div>
 
     <main class="ad-main">
+      <div id="bootStatus" style="margin:8px 0 12px;padding:10px 12px;border-radius:10px;background:#fff;border:1px solid #E6E6E3;color:#6B6B6B;font-size:.86rem;font-weight:600">جاري فتح لوحة التحكم...</div>
       <div class="ad-top">
         <div>
           <h1 id="pageTitle">نظرة عامة</h1>
@@ -204,10 +205,18 @@
     </main>
   </div>
 
-  <script src="/js/admin-common.js"></script>
+  <script src="/js/admin-common.js?v=4"></script>
   <script>
     (async function () {
       function bootFail(msg) {
+        var box = document.getElementById('bootStatus');
+        if (box) {
+          box.style.borderColor = 'rgba(192,18,44,.35)';
+          box.style.color = '#C0122C';
+          box.innerHTML = (msg || 'صار خلل مؤقت.') +
+            ' <a href="/admin/login.html" style="color:inherit;font-weight:800;margin-inline-start:6px">تسجيل الدخول</a>';
+          return;
+        }
         var main = document.querySelector('.ad-main') || document.body;
         main.innerHTML = '<div style="max-width:420px;margin:48px auto;padding:20px;background:#fff;border:1px solid #E6E6E3;border-radius:14px;text-align:center">' +
           '<h1 style="font-size:1.2rem;margin-bottom:8px">ما قدرنا نفتح اللوحة</h1>' +
@@ -216,15 +225,21 @@
         '</div>';
       }
 
+      function bootOk() {
+        var box = document.getElementById('bootStatus');
+        if (box) box.remove();
+      }
+
       try {
       if (!window.FalkAdmin) { bootFail('ملف لوحة التحكم ما تحمّل. حدّث الصفحة.'); return; }
       if (!FalkAdmin.getToken()) { location.replace('/admin/login.html'); return; }
       const me = await FalkAdmin.api('/me');
       if (!me.data || !me.data.ok) {
+        bootFail((me.data && me.data.message) || 'الحساب مو مصرّح له أو الجلسة انتهت.');
         FalkAdmin.clearSession();
-        location.replace('/admin/login.html');
         return;
       }
+      bootOk();
 
       const role = me.data.role || 'support';
       const isAdmin = role === 'admin';

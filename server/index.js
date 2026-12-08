@@ -80,6 +80,10 @@ app.use((req, res) => {
   if (req.path.startsWith('/api/')) {
     return res.status(404).json({ ok: false, error: 'not_found' });
   }
+  // لا نرجع HTML لملفات ثابتة ناقصة (يكسر JS/CSS ويطلع صفحة بيضا)
+  if (/\.(js|css|map|png|jpe?g|webp|gif|svg|ico|woff2?|ttf|otf)$/i.test(req.path)) {
+    return res.status(404).type('text/plain').send('not found');
+  }
   res.status(404).sendFile(path.join(PAGES, 'index.html'));
 });
 

@@ -2,26 +2,38 @@
   var TOKEN_KEY = 'falkAdminToken';
   var EMAIL_KEY = 'falkAdminEmail';
 
+  function storageGet(key) {
+    try {
+      return localStorage.getItem(key) || sessionStorage.getItem(key) || '';
+    } catch (e) { return ''; }
+  }
+
+  function storageSet(key, value) {
+    try { localStorage.setItem(key, value || ''); } catch (e) {}
+    try { sessionStorage.setItem(key, value || ''); } catch (e) {}
+  }
+
+  function storageDel(key) {
+    try { localStorage.removeItem(key); } catch (e) {}
+    try { sessionStorage.removeItem(key); } catch (e) {}
+  }
+
   function getToken() {
-    try { return sessionStorage.getItem(TOKEN_KEY) || ''; } catch (e) { return ''; }
+    return storageGet(TOKEN_KEY);
   }
 
   function getEmail() {
-    try { return sessionStorage.getItem(EMAIL_KEY) || ''; } catch (e) { return ''; }
+    return storageGet(EMAIL_KEY);
   }
 
   function setSession(token, email) {
-    try {
-      sessionStorage.setItem(TOKEN_KEY, token || '');
-      sessionStorage.setItem(EMAIL_KEY, email || '');
-    } catch (e) {}
+    storageSet(TOKEN_KEY, token || '');
+    storageSet(EMAIL_KEY, email || '');
   }
 
   function clearSession() {
-    try {
-      sessionStorage.removeItem(TOKEN_KEY);
-      sessionStorage.removeItem(EMAIL_KEY);
-    } catch (e) {}
+    storageDel(TOKEN_KEY);
+    storageDel(EMAIL_KEY);
   }
 
   async function api(path, options) {
