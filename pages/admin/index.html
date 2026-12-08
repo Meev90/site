@@ -207,9 +207,24 @@
   <script src="/js/admin-common.js"></script>
   <script>
     (async function () {
+      function bootFail(msg) {
+        var main = document.querySelector('.ad-main') || document.body;
+        main.innerHTML = '<div style="max-width:420px;margin:48px auto;padding:20px;background:#fff;border:1px solid #E6E6E3;border-radius:14px;text-align:center">' +
+          '<h1 style="font-size:1.2rem;margin-bottom:8px">ما قدرنا نفتح اللوحة</h1>' +
+          '<p style="color:#6B6B6B;font-size:.9rem;line-height:1.7;margin-bottom:16px">' + (msg || 'صار خلل مؤقت.') + '</p>' +
+          '<a href="/admin/login.html" style="display:inline-block;padding:10px 16px;border-radius:10px;background:#141414;color:#fff;font-weight:700;text-decoration:none">رجوع لتسجيل الدخول</a>' +
+        '</div>';
+      }
+
+      try {
+      if (!window.FalkAdmin) { bootFail('ملف لوحة التحكم ما تحمّل. حدّث الصفحة.'); return; }
       if (!FalkAdmin.getToken()) { location.replace('/admin/login.html'); return; }
       const me = await FalkAdmin.api('/me');
-      if (!me.data || !me.data.ok) { location.replace('/admin/login.html'); return; }
+      if (!me.data || !me.data.ok) {
+        FalkAdmin.clearSession();
+        location.replace('/admin/login.html');
+        return;
+      }
 
       const role = me.data.role || 'support';
       const isAdmin = role === 'admin';
@@ -428,8 +443,11 @@
           FalkAdmin.api('/chat/threads'),
           FalkAdmin.api('/serials')
         ]);
-        if (!statsRes.data.ok) { FalkAdmin.toast(statsRes.data.message || 'فشل الإحصائيات', true); return; }
-        const s = statsRes.data.stats;
+        if (!statsRes.data || !statsRes.data.ok) {
+          FalkAdmin.toast((statsRes.data && statsRes.data.message) || 'فشل الإحصائيات', true);
+          return;
+        }
+        const s = statsRes.data.stats || {};
         const online = s.onlineNow || 0;
         document.getElementById('statsGrid').innerHTML =
           '<div class="stat"><b>' + (s.openChats || 0) + '</b><span>دردشة مفتوحة</span></div>' +
@@ -1038,6 +1056,10 @@
       }, 20000);
 
       showView(current);
+      } catch (err) {
+        console.error(err);
+        bootFail('حصل خطأ أثناء فتح اللوحة. حدّث الصفحة أو سجّل دخولك مرة ثانية.');
+      }
     })();
   </script>
 </body>

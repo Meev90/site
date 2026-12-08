@@ -103,7 +103,7 @@
       if (FalkAdmin.getToken()) {
         const check = await FalkAdmin.api('/me');
         if (check.data && check.data.ok) {
-          location.replace('/admin/');
+          location.replace('/admin/index.html');
           return;
         }
       }
@@ -155,7 +155,7 @@
           }
 
           setMsg('تم. ندخلك الحين.', true);
-          location.replace('/admin/');
+          location.replace('/admin/index.html');
         } catch (err) {
           setMsg('صار خلل مؤقت. جرّب مرة ثانية.');
           go.disabled = false;

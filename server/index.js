@@ -66,6 +66,16 @@ const staticOpts = {
 app.use(express.static(ASSETS, staticOpts));
 app.use(express.static(PAGES, { ...staticOpts, extensions: ['html'], index: 'index.html' }));
 
+// مسارات الأدمن صريحة عشان ما تطلع صفحة فاضية على الاستضافة
+app.get(['/admin', '/admin/'], (_req, res) => {
+  res.setHeader('Cache-Control', 'no-store');
+  res.sendFile(path.join(PAGES, 'admin', 'index.html'));
+});
+app.get('/admin/login', (_req, res) => {
+  res.setHeader('Cache-Control', 'no-store');
+  res.sendFile(path.join(PAGES, 'admin', 'login.html'));
+});
+
 app.use((req, res) => {
   if (req.path.startsWith('/api/')) {
     return res.status(404).json({ ok: false, error: 'not_found' });

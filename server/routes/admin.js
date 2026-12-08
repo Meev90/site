@@ -122,7 +122,7 @@ function createAdminRouter() {
     });
   });
 
-  router.get('/stats', requireAdminOnly, limiter(120), async (_req, res) => {
+  router.get('/stats', requireAny, limiter(120), async (_req, res) => {
     try {
       const serials = await db.listSerials();
       const counts = await db.countDevicesBySerial();
