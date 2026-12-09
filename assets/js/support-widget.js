@@ -632,7 +632,7 @@
         (state.topic ? state.topic.label : 'محادثة الدعم') +
       '</div>' +
       '<p class="falk-sub" style="margin-bottom:12px">' +
-        (opening ? 'جاري فتح المحادثة...' : 'فريق الدعم بيرد عليك قريب. تقدر ترسل صورة كمان.') +
+        (opening ? 'جاري فتح المحادثة...' : 'فريق الدعم بيرد عليك قريب.') +
       '</p>' +
       '<div class="falk-msgs" id="falkSupportMsgs"></div>';
     input.focus();
@@ -658,6 +658,24 @@
     }
   }
 
+  function closeToIdentity() {
+    state.threadId = null;
+    state.topic = null;
+    state.lastId = 0;
+    state.name = '';
+    state.email = state.registered ? state.email : '';
+    state.step = 'identity';
+    saveStoreNow({ threadId: null, lastId: 0, ratedThreadId: null });
+    renderIdentity();
+  }
+
+  function bindClosedActions() {
+    var newBtn = document.getElementById('falkNewChat');
+    var closeBtn = document.getElementById('falkCloseChat');
+    if (newBtn) newBtn.onclick = startNewChatFlow;
+    if (closeBtn) closeBtn.onclick = closeToIdentity;
+  }
+
   function renderClosed(list, alreadyRated) {
     var closedThreadId = state.threadId;
     form.hidden = true;
@@ -672,10 +690,6 @@
 
     body.innerHTML =
       '<div class="falk-closed-view">' +
-        '<div class="falk-hello" style="font-size:1.2rem;margin-bottom:4px">' +
-          (state.topic ? state.topic.label : 'محادثة الدعم') +
-        '</div>' +
-        '<p class="falk-sys-note falk-sys-note-inline">تم إغلاق هذه المحادثة من قبل الدعم</p>' +
         '<div class="falk-closed-actions" id="falkClosedBox"></div>' +
       '</div>';
 
@@ -686,8 +700,9 @@
         '<p class="falk-sub" style="margin-bottom:12px;text-align:center">تم استلام رأيك، ونشتغل دايم على تحسين الخدمة.</p>' +
         '<div class="falk-list">' +
           '<button type="button" class="primary" id="falkNewChat">فتح محادثة جديدة</button>' +
+          '<button type="button" class="soft" id="falkCloseChat">إغلاق</button>' +
         '</div>';
-      document.getElementById('falkNewChat').onclick = startNewChatFlow;
+      bindClosedActions();
       return;
     }
 
@@ -704,6 +719,7 @@
       '<div class="falk-list" style="margin-top:10px">' +
         '<button type="button" class="primary" id="falkSendRate">إرسال التقييم</button>' +
         '<button type="button" class="soft" id="falkNewChat">فتح محادثة جديدة</button>' +
+        '<button type="button" class="soft" id="falkCloseChat">إغلاق</button>' +
       '</div>';
 
     var selected = 0;
@@ -716,7 +732,7 @@
       });
     });
 
-    document.getElementById('falkNewChat').onclick = startNewChatFlow;
+    bindClosedActions();
     document.getElementById('falkSendRate').onclick = async function () {
       var err = document.getElementById('falkRateErr');
       if (!selected) { err.textContent = 'اختر عدد النجوم أول.'; return; }
